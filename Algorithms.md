@@ -12,3 +12,4 @@ Topics
 * Pattern Searching
 * Branch and Bound
 * Geometrical Algorithms
+* String Algorithms
