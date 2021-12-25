@@ -9,3 +9,6 @@ Topics
 * DFS
 * Greedy Algorithms
 * Dynamic Programming
+* Pattern Searching
+* Branch and Bound
+* Geometrical Algorithms
