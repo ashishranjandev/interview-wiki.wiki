@@ -1,12 +1,13 @@
 Topics
 
+
+* HashMap and Sets
 * Arrays
-* Stacks
-* Queues
-* Tree
+* Stacks and Queues
+* Trees
 * Binary Search Tree
 * Linked List
 * Heap
-* Trie
+* Tries
 * Graphs
 * Hashing
