@@ -1,5 +1,20 @@
 ### Topics
 
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+| Analysis of Algorithms| - [ ]| - [ ]| - [ ]|- [ ]|
+| Arrays| - [ ]| - [ ]| - [ ]|- [ ]|
+| Hashing| - [ ]| - [ ]| - [ ]|- [ ]|
+| Stack| - [ ]| - [ ]| - [ ]|- [ ]|
+| Binary Search| - [ ]| - [ ]| - [ ]|- [ ]|
+| Linked List| - [ ]| - [ ]| - [ ]|- [ ]|
+| Trees| - [ ]| - [ ]| - [ ]|- [ ]|
+| Tries| - [ ]| - [ ]| - [ ]|- [ ]|
+| Heap/Priority Queues| - [ ]| - [ ]| - [ ]|- [ ]|
+| Backtracking| - [ ]| - [ ]| - [ ]|- [ ]|
+| Graphs| - [ ]| - [ ]| - [ ]|- [ ]|
+| Advanced Graphs| - [ ]| - [ ]| - [ ]|- [ ]|
+
 ## Data Structures
 
 - [x] Analysis of Algorithms
