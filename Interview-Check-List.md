@@ -1,31 +1,115 @@
 ### Topics
 
-* Data Structures
+## Data Structures
+
 - [x] Analysis of Algorithms
+- [ ] Arrays
+- [ ] Hashing
+- [ ] Stack
+- [ ] Binary Search
+- [ ] Linked List
+- [ ] Trees
+- [ ] Tries
+- [ ] Heap/Priority Queues
+- [ ] Backtracking
+- [ ] Graphs
+- [ ] Advanced Graphs
+
+## Algorithms
+
 - [ ] Two Pointers
 - [ ] Sliding Window
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
-- [ ] Stack
+- [ ] 1-D Dynamic Programming
+- [ ] 2-D Dynamic Programming
+- [ ] Greedy
+- [ ] Intervals
+- [ ] Math and Geometry
+- [ ] Bit Manipulation
 
-* Algorithms
+## Java Language
+
+- [ ] Basic OOPS
+- [ ] Loops and Datatypes
+- [ ] Strings
+- [ ] Collections
+- [ ] Multithreading
+- [ ] Generics
+- [ ] Synchronisation
+- [ ] Concurrent Collections
+
+## Design Patterns
+
+### Creational
+
+- [ ] Abstract Factory Pattern
+- [ ] Factory Pattern
+- [ ] Singleton Pattern
+- [ ] Prototype Pattern
+- [ ] Builder Pattern
+- [ ] Object Pool Pattern
+- [ ] Structural Pattern
+
+### Structural
+
+- [ ] Adapter Pattern
+- [ ] Bridge Pattern
+- [ ] Composite Pattern
+- [ ] Decorator Pattern
+- [ ] Facade Pattern
+- [ ] Flyweight Pattern
+- [ ] Proxy Pattern
+
+### Behavioral
+
+- [ ] Chain of Responsibility
+- [ ] Command Pattern
+- [ ] Interpreter Pattern
+- [ ] Iterator Pattern
+- [ ] Mediator Pattern
+- [ ] Memento Pattern
+- [ ] Observer Pattern
+- [ ] State Pattern
+- [ ] Strategy Pattern
+- [ ] Template Pattern
+
+### JEE or J2EE Design Patterns
+
+- [ ] Intercepting Filter Pattern
+- [ ] Front Controller Pattern
+- [ ] View Helper Pattern
+- [ ] Composite View Pattern
+- [ ] Business Layer Design Pattern
+- [ ] Business Delegate Pattern
+- [ ] Service Locator Pattern
+- [ ] Session Facade Pattern
+- [ ] Transfer Object Pattern
+- [ ] Integration Layer Design Pattern
+- [ ] Data Access Object Pattern
+- [ ] Web Service Broker Pattern
 
 
-* Java Language
+## System Design Concepts
 
-* Design Patterns
 
-* System Design
+## System Design Examples
 
-* Databases
+
+## Spring MVC
+
+- [ ] Spring Core
+- [ ] Spring Web MVC
+- [ ] Spring JDBC
+- [ ] Spring Data JPA
+- [ ] Spring Boot
+- [ ] Spring Security
+
+## Low Level Design
+
+## Databases
+
+- [ ] SQL
+- [ ] JOIN
+- [ ] INDEXING
+- [ ] Query
+- [ ] Optimising
+
