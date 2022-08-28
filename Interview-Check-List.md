@@ -123,6 +123,35 @@
 
 ## System Design Examples
 
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Rate Limiter| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Consistent Hashing| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Key-value Store| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Unique Id Generator In Distributed Systems| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Url Shortener| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Web Crawler| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Notification System| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|News Feed System| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Chat System| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Search Autocomplete System| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Youtube| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Google Drive| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Proximity Service| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Nearby Friends| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Google Maps| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Distributed Message Queue| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Metrics Monitoring| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Ad Click Event Aggregation| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Hotel Reservation| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Distributed Email Service| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|S3-like Object Storage| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Real-time Gaming Leaderboard| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Payment System| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Digital Wallet| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Stock Exchange| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+
+
 
 ## Spring MVC
 
@@ -136,6 +165,10 @@
 |Spring Security| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Low Level Design
+
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|BookMyShow| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Databases
 
