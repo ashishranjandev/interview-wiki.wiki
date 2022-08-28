@@ -6,3 +6,7 @@ Topics
 * Design Patterns
 * System Design
 * Databases
+
+Check-list
+
+* [Check List](https://github.com/ashishranjandev/interview-wiki/wiki/check-list)
