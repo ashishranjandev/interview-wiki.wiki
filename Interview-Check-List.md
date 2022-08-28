@@ -2,18 +2,18 @@
 
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
-| Analysis of Algorithms| :white_large_square: | :heavy_check_mark:| - [ ]|- [ ]|
-| Arrays| - [ ]| - [ ]| - [ ]|- [ ]|
-| Hashing| - [ ]| - [ ]| - [ ]|- [ ]|
-| Stack| - [ ]| - [ ]| - [ ]|- [ ]|
-| Binary Search| - [ ]| - [ ]| - [ ]|- [ ]|
-| Linked List| - [ ]| - [ ]| - [ ]|- [ ]|
-| Trees| - [ ]| - [ ]| - [ ]|- [ ]|
-| Tries| - [ ]| - [ ]| - [ ]|- [ ]|
-| Heap/Priority Queues| - [ ]| - [ ]| - [ ]|- [ ]|
-| Backtracking| - [ ]| - [ ]| - [ ]|- [ ]|
-| Graphs| - [ ]| - [ ]| - [ ]|- [ ]|
-| Advanced Graphs| - [ ]| - [ ]| - [ ]|- [ ]|
+| Analysis of Algorithms| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Arrays| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Hashing| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Stack| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Binary Search| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Linked List| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Trees| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Tries| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Heap/Priority Queues| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Backtracking| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Graphs| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| Advanced Graphs| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Data Structures
 
