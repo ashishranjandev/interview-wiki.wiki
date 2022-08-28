@@ -90,7 +90,20 @@
 
 ## System Design Concepts
 
-
+- [ ] Scalability and Reliability
+- [ ] Availability and Efficiency
+- [ ] Serviceability and Manageability
+- [ ] Load balancing
+- [ ] Caching, Invalidation and Eviction
+- [ ] CDN 
+- [ ] Data Partitioning, Criteria and Challeneges
+- [ ] Indexes
+- [ ] Proxy
+- [ ] Proxy Server Types
+- [ ] Redundancy and Replication 
+- [ ] CAP Theorm
+- [ ] Consistent Hashing 
+- [ ] Long Polling vs WebSockets vs Server Sent Events
 
 ## System Design Examples
 
