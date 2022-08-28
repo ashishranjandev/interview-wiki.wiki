@@ -1,5 +1,7 @@
 ### Topics
 
+## Data Structures
+
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
 | Analysis of Algorithms| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
@@ -15,130 +17,133 @@
 | Graphs| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Advanced Graphs| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
-## Data Structures
-
-- [x] Analysis of Algorithms
-- [ ] Arrays
-- [ ] Hashing
-- [ ] Stack
-- [ ] Binary Search
-- [ ] Linked List
-- [ ] Trees
-- [ ] Tries
-- [ ] Heap/Priority Queues
-- [ ] Backtracking
-- [ ] Graphs
-- [ ] Advanced Graphs
-
 ## Algorithms
 
-- [ ] Two Pointers
-- [ ] Sliding Window
-- [ ] 1-D Dynamic Programming
-- [ ] 2-D Dynamic Programming
-- [ ] Greedy
-- [ ] Intervals
-- [ ] Math and Geometry
-- [ ] Bit Manipulation
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Two Pointers| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Sliding Window| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|1-D Dynamic Programming| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|2-D Dynamic Programming| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Greedy| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Intervals| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Math and Geometry| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Bit Manipulation| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Java Language
 
-- [ ] Basic OOPS
-- [ ] Loops and Datatypes
-- [ ] Strings
-- [ ] Collections
-- [ ] Multithreading
-- [ ] Generics
-- [ ] Synchronisation
-- [ ] Concurrent Collections
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Basic OOPS| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Loops and Datatypes| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Strings| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Collections| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Multithreading| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Generics| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Synchronisation| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Concurrent Collections| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Design Patterns
 
 ### Creational
 
-- [ ] Abstract Factory Pattern
-- [ ] Factory Pattern
-- [ ] Singleton Pattern
-- [ ] Prototype Pattern
-- [ ] Builder Pattern
-- [ ] Object Pool Pattern
-- [ ] Structural Pattern
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Abstract Factory Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Factory Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Singleton Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Prototype Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Builder Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Object Pool Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Structural Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ### Structural
 
-- [ ] Adapter Pattern
-- [ ] Bridge Pattern
-- [ ] Composite Pattern
-- [ ] Decorator Pattern
-- [ ] Facade Pattern
-- [ ] Flyweight Pattern
-- [ ] Proxy Pattern
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Adapter Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Bridge Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Composite Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Decorator Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Facade Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Flyweight Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Proxy Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ### Behavioral
 
-- [ ] Chain of Responsibility
-- [ ] Command Pattern
-- [ ] Interpreter Pattern
-- [ ] Iterator Pattern
-- [ ] Mediator Pattern
-- [ ] Memento Pattern
-- [ ] Observer Pattern
-- [ ] State Pattern
-- [ ] Strategy Pattern
-- [ ] Template Pattern
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Chain of Responsibility| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Command Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Interpreter Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Iterator Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Mediator Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Memento Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Observer Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|State Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Strategy Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Template Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ### JEE or J2EE Design Patterns
 
-- [ ] Intercepting Filter Pattern
-- [ ] Front Controller Pattern
-- [ ] View Helper Pattern
-- [ ] Composite View Pattern
-- [ ] Business Layer Design Pattern
-- [ ] Business Delegate Pattern
-- [ ] Service Locator Pattern
-- [ ] Session Facade Pattern
-- [ ] Transfer Object Pattern
-- [ ] Integration Layer Design Pattern
-- [ ] Data Access Object Pattern
-- [ ] Web Service Broker Pattern
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Intercepting Filter Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Front Controller Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|View Helper Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Composite View Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Business Layer Design Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Business Delegate Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Service Locator Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Session Facade Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Transfer Object Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Integration Layer Design Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Data Access Object Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Web Service Broker Pattern| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 
 ## System Design Concepts
 
-- [ ] Scalability and Reliability
-- [ ] Availability and Efficiency
-- [ ] Serviceability and Manageability
-- [ ] Load balancing
-- [ ] Caching, Invalidation and Eviction
-- [ ] CDN 
-- [ ] Data Partitioning, Criteria and Challeneges
-- [ ] Indexes
-- [ ] Proxy
-- [ ] Proxy Server Types
-- [ ] Redundancy and Replication 
-- [ ] CAP Theorm
-- [ ] Consistent Hashing 
-- [ ] Long Polling vs WebSockets vs Server Sent Events
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Scalability and Reliability| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Availability and Efficiency| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Serviceability and Manageability| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Load balancing| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Caching, Invalidation and Eviction| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|CDN | :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Data Partitioning, Criteria and Challeneges| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Indexes| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Proxy| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Proxy Server Types| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Redundancy and Replication | :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|CAP Theorm| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Consistent Hashing | :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Long Polling vs WebSockets vs Server Sent Events| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## System Design Examples
 
 
 ## Spring MVC
 
-- [ ] Spring Core
-- [ ] Spring Web MVC
-- [ ] Spring JDBC
-- [ ] Spring Data JPA
-- [ ] Spring Boot
-- [ ] Spring Security
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|Spring Core| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Spring Web MVC| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Spring JDBC| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Spring Data JPA| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Spring Boot| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Spring Security| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
 ## Low Level Design
 
 ## Databases
 
-- [ ] SQL
-- [ ] JOIN
-- [ ] INDEXING
-- [ ] Query
-- [ ] Optimising
+| Topic | Theory Done | Basic Questions | Popular Questions | Covered|
+|-|-|-|-|-|
+|SQL| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|JOIN| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|INDEXING| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Query| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Optimising| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 
