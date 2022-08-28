@@ -2,7 +2,7 @@
 
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
-| Analysis of Algorithms| [ ]| - [ ]| - [ ]|- [ ]|
+| Analysis of Algorithms| [ ]| :heavy_check_mark:| - [ ]|- [ ]|
 | Arrays| - [ ]| - [ ]| - [ ]|- [ ]|
 | Hashing| - [ ]| - [ ]| - [ ]|- [ ]|
 | Stack| - [ ]| - [ ]| - [ ]|- [ ]|
