@@ -34,7 +34,7 @@
 
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
-|Basic OOPS| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Basic OOPS| :heavy_check_mark: | :white_large_square:| :white_large_square: | :white_large_square: |
 |Loops and Datatypes| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 |Strings| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 |Collections| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
