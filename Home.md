@@ -9,4 +9,4 @@ Topics
 
 Check-list
 
-* [Check List](https://github.com/ashishranjandev/interview-wiki/wiki/check-list)
+* [Check List](https://github.com/ashishranjandev/interview-wiki/wiki/Interview-Check-List)
