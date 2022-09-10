@@ -1,81 +1,81 @@
-Pre-order Traversal - https://leetcode.com/problems/binary-tree-preorder-traversal/
+Pre order Traversal - https://leetcode.com/problems/binary-tree-preorder-traversal/
 
 ```java
-    public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        preorderTraversalIntoList(root, list);
-        return list;
-    }
-    
-    private void preorderTraversalIntoList(TreeNode root, List<Integer> list) {
-        if (root != null) {
-            list.add(root.val);
-            preorderTraversalIntoList(root.left, list);
-            preorderTraversalIntoList(root.right, list);
-        }
-        return;
-    }
+  public List<Integer> preorderTraversal(TreeNode root) {
+      List<Integer> list = new ArrayList<>();
+      preorderTraversalIntoList(root, list);
+      return list;
+  }
+  
+  private void preorderTraversalIntoList(TreeNode root, List<Integer> list) {
+      if (root != null) {
+          list.add(root.val);
+          preorderTraversalIntoList(root.left, list);
+          preorderTraversalIntoList(root.right, list);
+      }
+      return;
+  }
 ```
 
 In order Traversal - https://leetcode.com/problems/binary-tree-inorder-traversal/
 
 ```java
-    public List<Integer> inorderTraversal(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        inorderTraversalIntoList(root, list);
-        return list;
-    }
-    
-    private void inorderTraversalIntoList(TreeNode root, List<Integer> list) {
-        if (root != null) {
-            inorderTraversalIntoList(root.left, list);
-            list.add(root.val);
-            inorderTraversalIntoList(root.right, list);
-        }
-        return;
-    }
+  public List<Integer> inorderTraversal(TreeNode root) {
+      List<Integer> list = new ArrayList<>();
+      inorderTraversalIntoList(root, list);
+      return list;
+  }
+  
+  private void inorderTraversalIntoList(TreeNode root, List<Integer> list) {
+      if (root != null) {
+          inorderTraversalIntoList(root.left, list);
+          list.add(root.val);
+          inorderTraversalIntoList(root.right, list);
+      }
+      return;
+  }
 ```
 
 
 Post Order Traversal - https://leetcode.com/problems/binary-tree-postorder-traversal/
 
 ```java
-    public List<Integer> postorderTraversal(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        postorderTraversalIntoList(root, list);
-        return list;
-    }
-    
-   private void postorderTraversalIntoList(TreeNode root, List<Integer> list) {
-        if (root != null) {
-            postorderTraversalIntoList(root.left, list);
-            postorderTraversalIntoList(root.right, list);
-            list.add(root.val);
-        }
-        return;
-    }
+  public List<Integer> postorderTraversal(TreeNode root) {
+      List<Integer> list = new ArrayList<>();
+      postorderTraversalIntoList(root, list);
+      return list;
+  }
+  
+ private void postorderTraversalIntoList(TreeNode root, List<Integer> list) {
+      if (root != null) {
+          postorderTraversalIntoList(root.left, list);
+          postorderTraversalIntoList(root.right, list);
+          list.add(root.val);
+      }
+      return;
+  }
 ```
 
 
 Insert in a Binary Tree - https://leetcode.com/problems/insert-into-a-binary-search-tree/
 
 ```java
-    private void insert(TreeNode root, int val) {
-        if (val > root.val) {
-            if (root.right == null) {
-                root.right = new TreeNode(val);    
-            } else {
-                insert(root.right, val);
-            }
-        }
-        if (val < root.val) {
-            if (root.left == null) {
-                root.left = new TreeNode(val);    
-            } else {
-                insert(root.left, val);
-            }
-        }
-    }
+  private void insert(TreeNode root, int val) {
+      if (val > root.val) {
+          if (root.right == null) {
+              root.right = new TreeNode(val);    
+          } else {
+              insert(root.right, val);
+          }
+      }
+      if (val < root.val) {
+          if (root.left == null) {
+              root.left = new TreeNode(val);    
+          } else {
+              insert(root.left, val);
+          }
+      }
+  }
 ```
 
 
@@ -83,37 +83,130 @@ Insert in a Binary Tree - https://leetcode.com/problems/insert-into-a-binary-sea
 Search in a Binary Tree - https://leetcode.com/problems/search-in-a-binary-search-tree/
 
 ```java
-    public TreeNode searchBST(TreeNode root, int val) {
-        if (root.val == val) {
-            return root;
-        } else if (val > root.val) {
-            if (root.right != null) {
-                return searchBST(root.right, val);
-            } else {
-                return null;
-            }
-        } else {
-            if (root.left != null) {
-                return searchBST(root.left, val);
-            } else {
-                return null;
-            }
-        }
-    }
+  public TreeNode searchBST(TreeNode root, int val) {
+      if (root.val == val) {
+          return root;
+      } else if (val > root.val) {
+          if (root.right != null) {
+              return searchBST(root.right, val);
+          } else {
+              return null;
+          }
+      } else {
+          if (root.left != null) {
+              return searchBST(root.left, val);
+          } else {
+              return null;
+          }
+      }
+  }
 ```
 
 Invert Binary Tree - https://leetcode.com/problems/invert-binary-tree/ 
 
 ```java
-    public TreeNode invertTree(TreeNode root) {
-        if (root == null) {
-            return null;
-        }
+  public TreeNode invertTree(TreeNode root) {
+      if (root == null) {
+          return null;
+      }
 
-        TreeNode left = root.left,
-        right = root.right;
-        root.left = invertTree(right);
-        root.right = invertTree(left);
-        return root;
-    }
+      TreeNode left = root.left,
+      right = root.right;
+      root.left = invertTree(right);
+      root.right = invertTree(left);
+      return root;
+  }
+```
+
+Maximum Depth - https://leetcode.com/problems/maximum-depth-of-binary-tree/ 
+
+```java
+  public int maxDepth(TreeNode root) {
+      if (root == null) {
+          return 0;
+      }
+      Queue<TreeNode> queue = new LinkedList<>();
+      
+      queue.add(root);
+      int height = 0;
+      
+      while (true) {
+          int nodeSize = queue.size();
+          if (nodeSize == 0) {
+              return height;
+          }
+          height++;
+          
+          while (nodeSize > 0) {
+              TreeNode node = queue.peek();
+              queue.remove();
+              if (node.left != null) {
+                  queue.add(node.left);    
+              }
+              if (node.right != null) {
+                  queue.add(node.right);    
+              }
+              nodeSize--;
+          }
+      }   
+  }
+```
+
+
+Diameter of a Tree - https://leetcode.com/problems/diameter-of-binary-tree
+
+The idea is to use Post order traversal which means make sure the node is there till the left and right children are processed that's the reason you use peek method in the stack to not pop it off without being done with the left and right child nodes. Then for each node calculate the max of the left and right sub trees depth and also simultaneously calculate the overall max of the left and right subtrees count.
+
+```java
+public int diameterOfBinaryTree(TreeNode root) {
+      if( root == null){
+          return 0;
+      }
+      if(root == null){
+          return 0;
+      }
+      int overallNodeMax = 0;
+      Stack<TreeNode> nodeStack = new Stack<>();
+      Map<TreeNode,Integer> nodePathCountMap = new HashMap<>();
+      nodeStack.push(root);
+      while(!nodeStack.isEmpty()){
+          TreeNode node = nodeStack.peek();
+          if(node.left != null && !nodePathCountMap.containsKey(node.left)){
+              nodeStack.push(node.left);
+          }else if(node.right!=null && !nodePathCountMap.containsKey(node.right)){
+              nodeStack.push(node.right);
+          }else {
+              TreeNode rootNodeEndofPostOrder = nodeStack.pop();
+              int leftMax = nodePathCountMap.getOrDefault(rootNodeEndofPostOrder.left,0);
+              int rightMax = nodePathCountMap.getOrDefault(rootNodeEndofPostOrder.right,0);
+              int nodeMax = 1 + Math.max(leftMax,rightMax);
+              nodePathCountMap.put(rootNodeEndofPostOrder,nodeMax);
+              overallNodeMax = Math.max(overallNodeMax,leftMax + rightMax );
+          }
+          
+      }
+      return overallNodeMax;
+      
+  } 
+```
+
+Balanced Binary Tree - https://leetcode.com/problems/balanced-binary-tree
+
+```java
+private boolean result = true;
+
+public boolean isBalanced(TreeNode root) {
+  maxDepth(root);
+  return result;
+}
+
+public int maxDepth(TreeNode root) {
+  if (root == null)
+      return 0;
+  int l = maxDepth(root.left);
+  int r = maxDepth(root.right);
+  if (Math.abs(l - r) > 1)
+      result = false;
+  return 1 + Math.max(l, r);
+}
 ```
