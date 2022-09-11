@@ -5,7 +5,7 @@
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
 | Analysis of Algorithms| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
-| Arrays| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| [Arrays](https://github.com/ashishranjandev/interview-wiki/wiki/Arrays)| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Hashing| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Stack| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Binary Search| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
