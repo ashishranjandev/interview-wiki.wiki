@@ -46,3 +46,24 @@ So you could have two options:
 * [VNet integration](https://docs.microsoft.com/en-us/azure/app-service/web-sites-integrate-with-vnet) and VPN gateway. With these methods, you can access the RabbitMQ service in a private network with a point to site or site to site VPN connection. VNet Integration is used only to make outbound calls from your app into your VNet. It doesn't grant inbound private access to your app from the VNet. In this case, If you want to [use Private Endpoints for Azure Web App](https://docs.microsoft.com/en-us/azure/app-service/networking/private-endpoint), then you need to either integrate with Azure DNS Private Zones or manage the private endpoint in the DNS server used by your app.
 
 
+## Functions
+
+Functions 
+
+* Execution should not take **more than 15 mins**.
+* Storage Account is needed (Backup + Logs)
+
+Function app - Only functions that needs a trigger to go in a Function app.
+
+Plans 
+
+* App Service Plan - same as App Service
+* Consumption - Servless
+* Functions - Premium [Vnet + Unlimited duration of Execution]
+
+In Function app -> When we try to create a function it asks for a trigger.
+It creates 3 files
+* run.css - functions code
+* readMe - Documentation
+* functions.json - Properties
+
