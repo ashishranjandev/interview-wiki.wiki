@@ -18,8 +18,31 @@ All services in a resource group share same lifecycle. Grouping services in a pr
 How to deploy Code?
 Deployment -> Deployment Center -> Source
 
+#### App Service Plans
+* Basic
+* Production
+* Isolated [Will Require App Service Environment]
+
 #### Adding Identity Providers
 
 #### Scaling Out
-* Auto Scale - We can still add a maximum value
+* Auto Scale - We can still add a maximum value. We should keep a minimum value as 1 as well for availability. 
+We can add rules and scaling conditions
 * Fixed Instance Count
+
+#### Networking
+
+* Inbound = IP the load balancer connects to for customer usage
+* Outbound = network ips the app could use to connect to other Azure services
+
+#### Virtual Network - Isolated Virtual Network
+#### Hybrid Connection - Isolated Virtual Network
+
+The outbound IP address of Azure app service might change, see [when it will change](https://docs.microsoft.com/en-us/azure/app-service/overview-inbound-outbound-ips#when-outbound-ips-change).
+
+So you could have two options:
+
+* [Hybrid connection](https://docs.microsoft.com/en-us/azure/app-service/app-service-hybrid-connections). It makes outbound calls to Azure over port 443. Hybrid Connections provides access from your app to a TCP endpoint and does not enable a new way to access your app. As used in App Service, each Hybrid Connection correlates to a single TCP host and port combination.
+* [VNet integration](https://docs.microsoft.com/en-us/azure/app-service/web-sites-integrate-with-vnet) and VPN gateway. With these methods, you can access the RabbitMQ service in a private network with a point to site or site to site VPN connection. VNet Integration is used only to make outbound calls from your app into your VNet. It doesn't grant inbound private access to your app from the VNet. In this case, If you want to [use Private Endpoints for Azure Web App](https://docs.microsoft.com/en-us/azure/app-service/networking/private-endpoint), then you need to either integrate with Azure DNS Private Zones or manage the private endpoint in the DNS server used by your app.
+
+
