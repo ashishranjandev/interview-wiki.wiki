@@ -10,7 +10,7 @@ How I am paying? - Using Subscription.
 
 All services in a resource group share same lifecycle. Grouping services in a project.
 
-### App Services
+## App Services
 
 * Shared Infra
 * We can change app service plan later
@@ -66,4 +66,16 @@ It creates 3 files
 * run.css - functions code
 * readMe - Documentation
 * functions.json - Properties
+
+### Durable Functions Orchestration[They can call each other.] - What about functions using more than 15 mins? 
+
+Types: [Cloud will ask for the type]
+
+* Orchestrator
+* Activity
+* Entity - Retrieving records, allowing customer to change the record, saving the updated record - Output will not change
+* Client - 
+
+Class is Created -> Has 3 functions -> HttpStart -> Runorchestrator -> [Activity function]
+
 
