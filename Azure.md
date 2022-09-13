@@ -79,3 +79,62 @@ Types: [Cloud will ask for the type]
 Class is Created -> Has 3 functions -> HttpStart -> Runorchestrator -> [Activity function]
 
 
+## Storage Account
+
+It can have
+
+* Table
+* File Share
+* Queue
+* Containers - most flexible - We can store whatever we want - Massively Scalable - Highly Secured - Highly Available (Always backed up)
+
+Benefits of Containers
+- most flexible 
+- We can store whatever we want 
+- Massively Scalable 
+- Highly Secured 
+- Highly Available (Always backed up)
+
+BLOB - Binary large objects stored inside container - File, Media, Disk
+
+When we say we need a blob storage account - we are going to create Container 
+
+Region:
+We don't create standalone storage account?
+We are going to connect it to some other service - Function app, Logic Apps (Keep them in same region so that the performance is good)
+
+Performance:
+
+* Premium for High Transactions - Low Storage latency
+ - 2 protocols
+SMB - Server Messaging - Windows
+NFS - Network file sharing - Linux
+
+Redundancy Options:
+
+Hardware Failure
+Disaster
+Power Failure
+
+<img width="949" alt="image" src="https://user-images.githubusercontent.com/7961679/189839891-ad91c3b3-c4d5-4fbf-b59c-a0f45a918d24.png">
+
+
+Questions to ask to select redundancy options
+
+Do I need to have a secondary region to support me? Is the region I chose is not a stable one ?
+
+No 2 options-> LRS & ZRS 
+
+LRS Locally redundant storage account -> Cheapest One -> 
+ZRS Zone Redundant Storage account -> High Availability -> Expensive than LRS -> Different Data centres have copies synchronously
+
+Yes 2 Options -> GRS & GR
+GRS Geo Redundant Storage Accounts -> Locally Copied Synchronously inn One DC -> Files Copied in One DC in another region Asynchronously 
+GZRS Geo Redundant -> Files Copied in different data centres -> Files Copied in different regions in another region Asynchronously 
+
+5th Option
+
+Read Access on 2nd Region -> Trust that another copy is present
+
+
+
