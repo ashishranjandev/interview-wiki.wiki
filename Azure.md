@@ -170,5 +170,8 @@ No one is allowed to modify/delete the file.
 
 ### SAS
 
+Account Key is for access at Storage account level
+and
+SAS is for access at container level
 
 To have same policy for all the SAS -> We can create Access Policy
