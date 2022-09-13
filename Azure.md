@@ -137,4 +137,21 @@ GZRS Geo Redundant -> Files Copied in different data centres -> Files Copied in 
 Read Access on 2nd Region -> Trust that another copy is present
 
 
+Encryption: 
+
+Everything is encrypted. -> We can let MS use its key or we can provide our own key.
+By default everything is encrypted.
+
+Default Container is created. [$logs -> Everything happening inside the storage account.]
+
+
+* Only users registered in my Active Directory.
+* Blob - Only having connection strings -> will have read access
+* User can have access to container setting and read access to the blobs
+
+Blob types while uploading
+
+* Block[Default] -> 190.7 PB -> Saved as Blocks for good scalability
+* Append -> To add data to a block
+* Page 8 TB -> 
 
