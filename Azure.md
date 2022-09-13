@@ -103,10 +103,10 @@ Region:
 We don't create standalone storage account?
 We are going to connect it to some other service - Function app, Logic Apps (Keep them in same region so that the performance is good)
 
-Performance:
+Performance [To have file sharing]:
 
 * Premium for High Transactions - Low Storage latency
- - 2 protocols
+File Sharing is available - 2 protocols
 SMB - Server Messaging - Windows
 NFS - Network file sharing - Linux
 
@@ -152,6 +152,23 @@ Default Container is created. [$logs -> Everything happening inside the storage 
 Blob types while uploading
 
 * Block[Default] -> 190.7 PB -> Saved as Blocks for good scalability
-* Append -> To add data to a block
+* Append -> To add data to a block -> No Access Tier -> Can't be accessed directly
 * Page 8 TB -> 
 
+Access Tiers:
+
+* Hot -> Block is frequently accessed -> Less money for read -> More money for storage
+* Cool -> Block is moderately accessed -> More money for read -> Less money for storage
+* Archive -> Very less money for Storage -> Very High Money for Reading
+
+Moving from Hot to Cool is best Option
+Not recommended to move from Archive(Dusty library) to Cool to High -> Goes to ReHydration -> Copy to Hot -> Takes hours
+
+### Locking a file -> Acquire Lease
+
+No one is allowed to modify/delete the file.
+
+### SAS
+
+
+To have same policy for all the SAS -> We can create Access Policy
