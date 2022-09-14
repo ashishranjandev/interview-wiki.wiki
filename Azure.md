@@ -175,3 +175,53 @@ and
 SAS is for access at container level
 
 To have same policy for all the SAS -> We can create Access Policy
+
+
+
+## Eventing
+
+* [Event Grid] Pub/Sub -> Consumer Subscribers
+* [Event Hub]Event Streaming -> Producers start publishing the events without waiting for consumers.
+
+
+Event Grid System Topic -> Events from only one particular Service
+Event Grid System Topic -> It will have endpoint -> Anyone connected to endpoint can produce
+
+We can create event grid subscription [we can add unlimited no of subscriptions] - add a function
+We can further filter type of updates by adding filters
+
+Dead Lettering -> If event was not sent -> The event will be sent to a storage account.
+Retries Policy -> Either number of times or time to live -> if either is crossed -> pass to dead letter
+
+Enable expiry -> to add expiration time for subscription
+
+Delivery Properties -> Send Header (Can be encrypted.)
+
+Event Grid Domain - Management Tool
+
+
+
+Basic - 1 hub in namespace
+Standard - Recommended
+Premium - Isolation + Vnet
+
+Throughput units vs Processing Units
+
+1 throughput units - 1 Mb/sec Ingress and 2 Mb/Sec Egress i.e. 4096 Events
+1 Processing units - 5-10 Mb/sec Ingress and 10-20 Mb/Sec Egress i.e. 4096 Events
+
+
+Create Event Hub
+
+Partition [upto 32] -> Number of Consumers to support.
+Retention [No of Days]
+
+Capturing -> At a time take all the events of the hub and save it in storage account or Data lake.
+
+
+How to send messages -> Shared Access policies -> Add Key -> Manage/Send/List [Manage = Send + Listen]
+
+
+
+
+
