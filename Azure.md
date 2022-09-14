@@ -218,10 +218,64 @@ Retention [No of Days]
 
 Capturing -> At a time take all the events of the hub and save it in storage account or Data lake.
 
-
 How to send messages -> Shared Access policies -> Add Key -> Manage/Send/List [Manage = Send + Listen]
 
 
+## Service Bus - Different from Event Hub and Event Grid
+
+2 way communication
+Receiver can reply on the messages
+
+It has message broker i.e. it allows communication.
+
+Two ways 
+
+* Queue - FIFO - Timestamped
+* Topic - like a Box - Receivers need to subscribe to a topic - Sending message to more than 1 subscriber
+
+Create Namespace
+
+name
+region
+
+Pricing Tier
+* Basic - Only Queue. No Topics
+* Standard - Variable Throughput. Topics are available. Isolation is not given. Messages less than premium.
+* Premium - Too many messages. Vnet. Isolated.
+
+#### Create queue
+
+Name - 
+Max Queue Size - 2 GB - Size of messages in queue
+Max Delivery Count -  10 messages in the queue - What if I send 15 messages? - 5 will move to Dead Letter Queue
+Message TTL - 14 days - What will happen after 14 days? - Moved to Dead Letter queue
+Lock Duration - 30 seconds - No one would be allowed to read from the queue.
+Dead Letter Queue required?
+Auto-delete? - Delete the messages instead of moving to dead lettering queue
+Expiration on Dead lettering queue - Same as Message TTL - Default is Forever.
+Enabling Partitioning?
+Forward to message/topic
+
+To connect -> Go to Access Policy -> Create a SAS 
+To see messages -> Service Bus Explorer
+
+#### Create Topic - +Topic
+
+To send message I need endpoint -> To get this we can create a shared Access Signature
+
+To get messages from Topic we need to create a new subscription
+
+Create Subscription -> We can add Filters -> Every Subscription has its own dead-lettering.
+To connect -> Go to Shared Access Signature
+
+#### Storage Accounts - Queues - For storing Message.
+
+As a subscriber, There is an option to just read the message and not delete it while in service bus message is deleted when read.
+
+How to connect? Same way -> Shared Access Signature
 
 
+When to use
 
+Service Bus -> whatsapp, Insta DMs -> Don't Store the message
+Storage Accounts - Queues -> Store large number of messages -> Messages are not removed when read.
