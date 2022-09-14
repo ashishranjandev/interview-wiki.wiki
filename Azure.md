@@ -279,3 +279,69 @@ When to use
 
 Service Bus -> whatsapp, Insta DMs -> Don't Store the message
 Storage Accounts - Queues -> Store large number of messages -> Messages are not removed when read.
+
+## Cosmos DB
+
+NoSQL, Multi Modal DB
+
+It supports following APIs
+
+* Gremlin
+* SQL
+* Cassandra -> Supports Drivers
+* Mongo -> Supports Drivers
+* Azure Tables -> Moving table of Storage Account -> Advantage of OLTP Scenarios -> Can't write SQL
+
+We don't just create a DB. We create an Account and it can have multiple databases.
+All DBs will share the same setting of the Account.
+
+Instead of creating tables we are creating containers - Physical Partition.
+It is elastic scale. There is no limitation in creating physical partitions.
+There is no join possible between containers.
+
+In container all data will be called items.
+Items are organised in logical partitions. The location of logical partition is determined by key (not primary key).
+There is a limitation in logical partition. 1 logical partition is allowed only 20 GB of records.
+
+Can we add a unique key in logical partition? Yes
+
+
+Inside Cosmos Container
+
+Items -> All it have id not necessarily the primary key. Cosmos will create primary key - _rid
+_self - Full location information
+_attachment
+_etag - Indexing Information
+_ts
+
+Trigger -> We can integrate Azure Functions
+
+
+```sql
+select * from c 
+```
+Here c is an alias for the container.
+
+How request units are calculated?
+How DB searched for the item to get it from the database. To optimise change the settings of indexing policy.
+
+#### Geo redundancy
+
+Go to Back up and Restore -> Select the regions for the read from the globe 
+-> Order of recovery will be decided based on the order that we selected
+
+How to choose region?
+Replicate Data Globally
+
+
+
+How data will reach other regions?
+Consistency Levels
+
+* Strong - No Delay [High Latency]
+* Bounded-Statelessness - After a fixed Delay - We can handle the delay i.e. time based or no of operations. Default is 50 s or 100 operations.
+* Session - 
+* Constant Prefix - There is a delay even in primary region. Order is preserved.
+* Eventual - It doesnt care about order availability. Okay to have delay. 
+
+To export data from Cosmos DB ? - Data Factory.
