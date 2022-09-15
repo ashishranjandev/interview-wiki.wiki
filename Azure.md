@@ -345,3 +345,118 @@ Consistency Levels
 * Eventual - It doesnt care about order availability. Okay to have delay. 
 
 To export data from Cosmos DB ? - Data Factory.
+
+
+## Virtual Machine
+
+Ready on demand scalable - Team mates decided on an environment.
+
+We use VM when we want control of Virtual machine. Constant environment across the developers.
+
+name -  15 characters for windows - 64 characters for Linux 
+region -
+Availability Options - SLA %  - Do I specify number of VMs? Yes
+* Availability Set - 99.95%
+* Availability Zone - 99.99% 
+
+#### Availability Sets
+
+* Fault Domains - Functioning racks of servers with your VMs. There is another fault domain in the same network. Protection from accidental failure.
+* Update Domains - To update machine without machine going down.
+When update happens? MS will not update automatically.
+This is used for OS updates.
+
+
+<img width="989" alt="image" src="https://user-images.githubusercontent.com/7961679/190339412-c6f0f8c4-67e5-4aaa-9878-be3730029df4.png">
+
+#### Availability Zones
+
+<img width="816" alt="image" src="https://user-images.githubusercontent.com/7961679/190340473-50c54571-d39d-48ab-b0ca-d6c474bb7a43.png">
+
+#### Virtual Machine Scale Set
+
+VMs across zones and a Load Balances in front of them.
+
+### Security Type -
+
+Standard - 
+
+Trust Launch - 
+
+Confidential VM - 
+
+
+### Image (We can attach our own image)
+
+URN is the full name of images
+It has 3 things
+
+* Publisher - Name of Organisation that offers the image -> -> 
+*  SKU (instance of the offer)
+* Version
+
+```shell
+az vm image list-publishers --location eastus
+
+## To get images of Microsoft 
+az vm image list-offers --location Eastus --publisher MicrosoftWindowsServer
+
+## To get SKUs
+az vm image list-skus --location eastus --publisher MicrosoftWindowsServer --offer windowsServer
+
+## To get all the list of all the versions of images - get the URN
+az vm image list --all --location Eastus --publisher MicrosoftWindowsServer --offer WindowsServer --sku 2022-Datacenter
+
+```
+
+### Size - 
+
+D and B family - General Purpose - means good CPU performance - Not consistent CPU
+E family - Memory Optimisation
+F Family - Compute Optimisation
+L family - High thru , Low latency - Storage
+
+### Azure on Spot Discount
+
+If we want to pay for used size only. 
+
+What happens to unused one ?
+* Capacity - Only pay what you use. The unused will get allocated to another VM. If our machine needs more capacity it gets evicted.
+* Price/Capacity - If our machine needs more capacity or exceeds the capacity it gets evicted.
+
+### Inbound Ports
+
+### Disks
+
+Disks are always encrypted. MS will give the key or we can use our own key or both.
+Types -
+
+* Managed Disks - MS will manage it e.g. RBAC Authorisation.
+* Unmanaged
+
+Disk Type -
+
+* Premium SSD
+* Standard SSD
+* HDD
+
+## Delete the disk when VM is deleted?
+* Yes
+* No
+
+Attach the disk -
+
+* Snapshot
+* Storage Blob - has to be of page type
+* Create a new disk
+
+#### Performance Diagnostics
+
+We can send the logs of the VM to a Virtual machine.
+Go to Performance Diagnostics -> Perfln Sights - Visualised Eye for Performance Diagnostics of the VM.
+
+### To create a similar VM Machine
+
+Go to VM -> Go to Automation -> Go to Export Template -> Copy or download the Template. -> We can see the summary in Resource Visualiser.
+Template -> Custom Deploy Templates -> Run the Template.
+
