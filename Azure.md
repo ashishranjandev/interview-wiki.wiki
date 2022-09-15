@@ -357,7 +357,7 @@ name -  15 characters for windows - 64 characters for Linux
 region -
 Availability Options - SLA %  - Do I specify number of VMs? Yes
 * Availability Set - 99.95%
-* Availability Zone - 99.99% 
+* Availability Zone - 99.99%  - Addition Protection from Natural Disasters.
 
 #### Availability Sets
 
@@ -459,4 +459,37 @@ Go to Performance Diagnostics -> Perfln Sights - Visualised Eye for Performance 
 
 Go to VM -> Go to Automation -> Go to Export Template -> Copy or download the Template. -> We can see the summary in Resource Visualiser.
 Template -> Custom Deploy Templates -> Run the Template.
+
+## Docker Containers
+
+Container hold images. kind of like standard package - It contains software i.e. Bundle of libraries, dependencies, configurations, system, etc to run your application.
+
+Why containers are better than VM?
+
+I don't need to create Disk. I don't need to specify Kernel.
+Light weight package of Infrastructure. It contains software + my code. 
+
+* Agility -> If someone uses same container as mine then we don't need to worry. It is stable and consistent. 
+
+* Portable -> Across multiple developers. Everything will work fine.
+
+Docker containers are most widely type of containers. 
+
+### Container Registries
+
+It is used to store container images.
+Container Registry is like a big box. Images are not directly stored in the box.
+Images will be added in repositories. Each repo holds a version of same image.
+
+#### Create Registry
+
+Name of the outer box that contains repositories
+
+Basic -> We can store only 1 image with its versions.
+Standard -> Basic + Facility to add as many repositories as we want.
+Premium -> We can store + Redundancy so we can add availability zones + Isolation + Virtual Networks
+
+By Default admin user permission is not available.
+
+After admin access -> We can run instance -> Create a Container Instance (We can run a container without creating a VM . It creates a small hosting instance.)
 
