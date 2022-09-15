@@ -493,3 +493,50 @@ By Default admin user permission is not available.
 
 After admin access -> We can run instance -> Create a Container Instance (We can run a container without creating a VM . It creates a small hosting instance.)
 
+## Microsoft Identity Platform
+
+Active Directory cannot handle other emails like facebook, gmail.
+
+It has 2 gates
+
+* Authenticate/Authorisation - 
+* OAuth - 
+
+6 flows of authentication
+
+Can I use MIP in our code? using MSAL i.e. Microsoft Authentication Library.
+We can restrict for a companies or for other Auth Providers like Facebook. It has logging as well.
+
+How can we integrate with MS office 365 Auth API? MS Graph.
+
+### Microsoft Graph
+
+
+<img width="948" alt="image" src="https://user-images.githubusercontent.com/7961679/190399160-d7ddb753-7ff2-49b9-b4bc-f20c2c03ebce.png">
+
+
+## Key Vault
+
+- Standard
+- Premium - HSM + Vnet + Isolation
+
+Delete Policy [We cant change later] - with or without Purge Protection
+
+Keys will not be masked and encrypted. Secret will be masked and encrypted.
+
+Whitelist KeyVault for an application? 2 ways - 
+
+* Service Principal for applications - It will register in Active Directory (Then we need to rotate the passwords).
+* Access Identity - Creating an Id of your service. 
+
+2 types of MS identity (We can switch later)
+
+* System assigned - Id lives and dies with the web application. Kinda like govt assigning an id to a person.
+* User assigned - Managed Id and then set it using identity -> user assigned . Does not share lifecycle with the services.
+
+If workload is spread across the services user assigned is recommended.
+
+
+* User assigned
+
+
