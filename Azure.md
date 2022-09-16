@@ -540,3 +540,43 @@ If workload is spread across the services user assigned is recommended.
 * User assigned
 
 
+## API Management Service
+
+To handle our APIs. Acts like Front gate. To Control what request comes in. What response goes out.
+
+Organisation Name - 
+Add email - Act like administrator in case something goes wrong.
+ 
+
+Pricing Tier -
+
+* Developer -
+* Basic - 1 DB with 3 copies - only 1 API with all Verbs
+* Standard - Basic + As many APIs as we want
+* Premium - Vnet + Isolation - High Transactions
+* Consumption - Vnet + Isolation + For Prod - Operations are easy
+
+
+We can control the incoming request  - Use Inbound Policies
+
+Policies are written in xml way.
+
+<img width="767" alt="image" src="https://user-images.githubusercontent.com/7961679/190580230-ce72a2df-9db6-4920-89d5-e6bdb8d7b8ee.png">
+
+
+<img width="787" alt="image" src="https://user-images.githubusercontent.com/7961679/190580393-657b62d6-fa99-4cd8-b76e-8d86380b2ff8.png">
+
+<img width="755" alt="image" src="https://user-images.githubusercontent.com/7961679/190580454-605c319f-826f-456e-b4c9-9054849a41dd.png">
+<img width="755" alt="image" src="https://user-images.githubusercontent.com/7961679/190580490-eb390241-2cc3-4c5a-82b9-ad23ed01e36a.png">
+
+We can add policies between front end or back end.
+
+How about the response API gives? - Outbound Policies.
+
+<img width="731" alt="image" src="https://user-images.githubusercontent.com/7961679/190580752-e941322c-1295-440e-a5f3-e3f6767c7e49.png">
+
+
+
+
+
+
