@@ -626,6 +626,7 @@ Get location using DNS and look for a location near the user . All copy of stati
 
 What about dynamic content?
 We can trick the CDN. We can ask to accelerate the delivery of dynamic content without prioritising.
+MS can hop effectively as it knows your address. It has a dedicated network (provided by CDN provider) for CDN users.
 CDN will also check for the update for the static content.
 
 how to use CDN?
@@ -636,5 +637,11 @@ how to use CDN?
 and move all the static content to the CDN.
 and add the url of the application for dynamic acceleration.
 
+Comparing Offerings -
 
+By default - CDN providers are not added.
 
+Front Door - 
+CDN 
+Standard - Premium - Media Streaming is lower
+Akamai - Network is distributed around the world. (Most recommended)
