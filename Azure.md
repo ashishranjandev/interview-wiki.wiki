@@ -563,7 +563,6 @@ Policies are written in xml way.
 
 <img width="767" alt="image" src="https://user-images.githubusercontent.com/7961679/190580230-ce72a2df-9db6-4920-89d5-e6bdb8d7b8ee.png">
 
-
 <img width="787" alt="image" src="https://user-images.githubusercontent.com/7961679/190580393-657b62d6-fa99-4cd8-b76e-8d86380b2ff8.png">
 
 <img width="755" alt="image" src="https://user-images.githubusercontent.com/7961679/190580454-605c319f-826f-456e-b4c9-9054849a41dd.png">
@@ -575,8 +574,67 @@ How about the response API gives? - Outbound Policies.
 
 <img width="731" alt="image" src="https://user-images.githubusercontent.com/7961679/190580752-e941322c-1295-440e-a5f3-e3f6767c7e49.png">
 
+How to use API Management?
+
+Go to App Serice -> API -> Select Api Management Service that was created.
+
+To get access to the APIs in the api -> We can add a subscription and add everyone's email so they can login from landing page.
+to give access to only one 1 -> In Subscription -> Select API instead of APIs
+
+To group APIs to give access ? -> Add Product and add the 3 APIs to group and now we can give access. In Subscription -> Select Product.
 
 
+## Cache and CDN
+
+To improve performance.
+
+What MS offers in cache?
+Redis (an open source software) - used outside cloud as DB, Message Broker and Cache.
+
+We can create cache for Redis - In memory datastore + Low latency + High Throughput.
+
+2 type of Cache - 
+
+Node - Where we add data in key value way.
+Cluster - Replicas
+
+2 ways of creating Cache
+
+Azure Cache for Redis
+
+DNS name
+Region
+Pricing 
+
+* Basic - c0 to c6 - Size of Cache and how many connnections can be done. You will have a node and no cluster. Working in Dev and Test. No SLA and No backup. We can change between c0 to c6 but not from basic to standard.
+* Standard - For Production Environment. Normal workloads.
+* Premium - 5 levels - Standard + Offers Vnet and isolation. Best performance ever. Enhancements in DR and security. We can take snapshots.
+
+To enable full redis software - 
+
+* Enterprise - 3 levels - Benefits of having Cache + Having Redis Software - Powered by Redis Labs - Full capacity of redis software. Offered highest availability.
+* Enterprise Flash - 3 levels - Not normal cache. Non volatile memory storage - Cheaper than creating a Dynamic Random Access Memory. We can use it in the VM.
+
+### Attaching a DB to Redis Database
+
+## Azure CDN
+
+To get content as if server is near me.
+Using **POP**
+Get location using DNS and look for a location near the user . All copy of static contents will be near him e.g. videos, css.
+
+
+What about dynamic content?
+We can trick the CDN. We can ask to accelerate the delivery of dynamic content without prioritising.
+CDN will also check for the update for the static content.
+
+how to use CDN?
+
+* Create a CDN
+* Choose a Provide - akamai, MS.
+
+and move all the static content to the CDN.
+and add the url of the application for dynamic acceleration.
 
 
 
