@@ -645,3 +645,13 @@ Front Door -
 CDN 
 Standard - Premium - Media Streaming is lower
 Akamai - Network is distributed around the world. (Most recommended)
+
+
+## Exam tips
+
+How to create service?
+- How to connect? Endpoints, connection strings, key-vault - service principal and access policy.
+- MSAL Library
+- AAD does not have a library.
+
+Website - examtopics
