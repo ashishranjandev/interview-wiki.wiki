@@ -59,7 +59,7 @@ Downside
 2. Stateful
 3. 3rd Party Integration
 
-[Design](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/chat-applications/chat.png)
+![Design](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/chat-applications/chat.png)
 
 #### Stateless Services
 
