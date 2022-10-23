@@ -112,3 +112,29 @@ We select **Key-Store Database** based on features -
 |content| text|
 |created_at| timestamp|
 
+
+|group_message ||
+|-|-|
+|message_id| bigint|
+|channel_id| bigint|
+|user_id| bigint|
+|content| text|
+|created_at| timestamp|
+
+message_id requirements:
+
+* unique
+* sortable by time
+
+Solutions:
+* Global 64-bit sequence number generator - Snowflake
+* local sequence number generator - we can have local generator as it needs to be unique just for channel
+
+### Flows in the System
+
+#### Service Discovery
+
+Responisibility - e.g. Apache Zookeeper
+
+* recommend best chat server for a client on criteria like geolocation, server capacity
+* 
