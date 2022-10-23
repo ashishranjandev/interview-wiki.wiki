@@ -4,7 +4,7 @@ Examples
 
 ## Chat System
 
-#### Points to clarify
+### Points to clarify
 
 * 1 on 1 or Group Based
 * Clients - Mobile or Desktop - Single or Multiclient?
@@ -13,7 +13,7 @@ Examples
 * e2e encryption?
 * Chat history retention?
 
-#### Basic Features 
+### Basic Features 
 
 * 1 on 1 Chat -> low delivery latency
 * Small Group Chat
@@ -21,9 +21,9 @@ Examples
 * Multiple Device Support
 * Push Notifications
 
-#### Proposal
+### Proposal
 
-##### Chat Server between Client
+#### Chat Server between Client
 
 Sender -message-> Chat Service -message-> Receiver
 
@@ -51,7 +51,7 @@ Downside
 
 * Efficient connection management - As websockets connections are persistent.
 
-#### High Level Design
+### High Level Design
 
 3 categories 
 
@@ -59,17 +59,17 @@ Downside
 2. Stateful
 3. 3rd Party Integration
 
-##### Stateless Services
+#### Stateless Services
 
 Services like login, signup, user profile, etc. These services will be behind load balancer.
 Most important - **Service Discovery** - It gives the client a list of DNS host names of chat servers that the client could connect to.
 
-##### Stateful Services
+#### Stateful Services
 
 Chat Service - Client would not switch the chat server as long as the server is still available. 
 Service Discovery coordinates to avoid server overloading.
 
-##### Third Party Integration - Push notification Integration
+#### Third Party Integration - Push notification Integration
 
 
 
