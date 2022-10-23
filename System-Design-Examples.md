@@ -59,6 +59,9 @@ Downside
 2. Stateful
 3. 3rd Party Integration
 
+
+
+
 #### Stateless Services
 
 Services like login, signup, user profile, etc. These services will be behind load balancer.
@@ -70,6 +73,10 @@ Chat Service - Client would not switch the chat server as long as the server is 
 Service Discovery coordinates to avoid server overloading.
 
 #### Third Party Integration - Push notification Integration
+
+### Scalability
+
+Limiting Factor - Number of concurrent connections that a server can handle.
 
 
 
