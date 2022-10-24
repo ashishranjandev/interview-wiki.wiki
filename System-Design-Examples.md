@@ -134,7 +134,78 @@ Solutions:
 
 #### Service Discovery
 
-Responisibility - e.g. Apache Zookeeper
+Responsibility - e.g. Apache Zookeeper
 
 * recommend best chat server for a client on criteria like geolocation, server capacity
-* 
+* registers all the servers and picks the best chat server for a client based on a criteria.
+
+![login](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/chat-applications/login.png)
+
+#### Message Flows
+
+![message_flow](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/chat-applications/login.png)
+
+#### Synchronisation Across Devices
+
+
+* All Devices are connected to same chat server.
+* All Devices maintain a variable curr_max_message_id -> latest message id on the device
+* new message if message_id > curr_max_message_id
+
+
+#### Small Group Chat flow
+
+**We Chat follows this** - limits people in groups to 500
+When user A sends a message in a group -> Message is copied to each group member's message sync queue.
+
+* It is useful as user needs to check only their message queue for  new message
+* If group is small, storing a copy in each recipient's inbox is not too expensive.
+
+#### Online Presence
+
+##### When user logs in we can mark the user as online
+
+##### When user logs out -> we can mark user as offline
+
+##### User disconnection
+
+We can't make user offline every time websocket connection is lost -> As internet connections are not reliable marking user online/offline every-time will put load on presence servers -> bad user experience.
+
+Solution: 
+
+* HeartBeat Mechanism with a threshold
+* Online Status Fanout
+Presence servers use a publish-subscribe model, in which each friend pair maintains a channel. 
+When user A's online status changes, it publishes the events to every channel e.g. A-B, A-C, A-D.
+So every friend will get online/offline status update. (Works for Small groups e.g. around 500)
+
+
+
+
+### Components
+
+* Chat Servers
+* Presence Servers
+* Push notifications
+* Key-Value Stores
+* API Servers
+
+Additional Topics
+
+* Support Media Files - Since size is huge. We need to consider -> Compression, cloud storage and thumbnails.
+* E2E Encryption
+* Caching messages
+* Improve load time - Slack uses geo distributed network to cache user's data, channels, etc.
+
+Error Handling - 
+1. If chat server goes offline. Service Discovery will give new servers.
+2. Message Retry and Queuing.
+
+
+
+
+
+
+
+
+
