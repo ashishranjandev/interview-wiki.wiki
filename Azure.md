@@ -1,3 +1,11 @@
+## AZ-204 Skills
+
+* Develop Azure compute solutions (25-30%)
+* Develop for Azure storage (15-20%)
+* Implement Azure security (20-25%)
+* Monitor, troubleshoot, and optimise Azure solutions (15-20%)
+* Connect to and consume Azure services and third-party services (15-20%)
+
 ### Two way to pay
 
 * Pay as you go
