@@ -56,6 +56,42 @@ private void postorderTraversalIntoList(TreeNode root, List<Integer> list) {
 }
 ```
 
+### Iterative Pre-order
+
+```java
+    void printIterativePreOrder(Node node) {
+        Stack<Node> nodeStack = new Stack<>();
+        nodeStack.push(node);
+        while (!nodeStack.isEmpty()) {
+            Node poppedNode = nodeStack.pop();
+            System.out.print(poppedNode.key + " ");
+            if (poppedNode.right != null) {
+                nodeStack.push(poppedNode.right);
+            }
+            if (poppedNode.left != null) {
+                nodeStack.push(poppedNode.left);
+            }
+        }
+    }
+```
+
+### Iterative In-order
+
+```java
+    void printIterativeInOrder(Node node) {
+        Stack<Node> nodeStack = new Stack<>();
+        Node current = node;
+        while (current != null || nodeStack.size() > 0) {
+            while (current != null) {
+                nodeStack.push(current);
+                current = current.left;
+            }
+            current = nodeStack.pop();
+            System.out.print(current.key + " ");
+            current = current.right;
+        }
+    }
+```
 
 ### Insert in a Binary Tree - https://leetcode.com/problems/insert-into-a-binary-search-tree/
 
