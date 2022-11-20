@@ -135,7 +135,8 @@ void printIterativePostOrderUsingTwoStacks(Node node) {
      *          else
      *              Pop the top of Stack -> Print it
      *              while the popped element is the right of element on top of stack
-     *                  Keep popping from the stack and keep Printing them (as there is nothing left to traverse for those nodes)
+     *                  Keep popping from the stack and keep Printing them
+     *                  (as there is nothing left to traverse for those nodes)
      *
      * @param node
      */
