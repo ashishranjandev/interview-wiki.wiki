@@ -395,3 +395,77 @@ public List<List<Integer>> levelOrder(TreeNode root) {
     return list;
 }
 ```
+
+### Maximum Path Sum in Binary Tree -
+
+### Check it two trees are Identical or Not - 
+
+### Zig-Zag or Spiral Traversal in Binary Tree - 
+
+### Boundary Traversal in Binary Tree -
+
+### Vertical Order Traversal of Binary Tree - 
+
+### Top View of Binary Tree 
+
+### Bottom View of Binary Tree
+
+### Right/Left View of Binary Tree
+
+### Check for Symmetrical Binary Trees 
+
+### Print Root to Node Path in Binary Tree
+
+### Lowest Common Ancestor in Binary Tree
+
+### Maximum Width of Binary Tree
+
+### Children Sum Property in Binary Tree
+
+### Print all the Nodes at a distance of K in Binary Tree
+
+### Minimum time taken to BURN the Binary Tree from a Node
+
+### Count total Nodes in a COMPLETE Binary Tree
+
+### Requirements needed to construct a Unique Binary Tree
+
+### Construct a Binary Tree from Preorder and Inorder Traversal
+
+### Construct the Binary Tree from Postorder and Inorder Traversal
+
+### Serialize and De-serialize Binary Tree
+
+### Morris Traversal
+
+### Flatten a Binary Tree to Linked List
+
+### Introduction to Binary Search Tree
+
+### Search in a Binary Search Tree
+
+### Ceil in a Binary Search Tree 
+
+### Floor in a Binary Search Tree
+
+### Insert a given Node in Binary Search Tree
+
+### Delete a Node in Binary Search Tree 
+
+### K-th Smallest/Largest Element in BST
+
+### Check if a tree is a BST or BT
+
+### LCA in Binary Search Tree
+
+### Construct a BST from a preorder traversal
+
+### Inorder Successor/Predecessor in BST
+
+### Binary Search Tree Iterator
+
+### Two Sum In BST | Check if there exists a pair with Sum K
+
+### Recover BST | Correct BST with two nodes swapped
+
+### Largest BST in Binary Tree
