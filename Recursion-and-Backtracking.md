@@ -17,3 +17,9 @@ Initially, we start the backtracking from one possible option and if the problem
 
 In recursion, the function calls itself until it reaches a base case. In backtracking, we use recursion to explore all the possibilities until we get the best result for the problem.
 
+#### Two types
+
+* Parameterised
+
+* Functional Recursion
+
