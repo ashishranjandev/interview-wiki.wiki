@@ -39,7 +39,7 @@ One function can lead to more than 1 recursion call.
 
 ```java
 // To avoid saving the sum in global variable during recursive function call.
-//It can be passed as parameter.
+// It can be passed as parameter.
 int f(n, sum) 
 ```
 
