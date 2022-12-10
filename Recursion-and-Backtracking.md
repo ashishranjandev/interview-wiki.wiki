@@ -17,9 +17,39 @@ Initially, we start the backtracking from one possible option and if the problem
 
 In recursion, the function calls itself until it reaches a base case. In backtracking, we use recursion to explore all the possibilities until we get the best result for the problem.
 
-#### Two types
+#### Types
+
+* Tail Recursion
+The recursive call statement is last statement of the function.
+
+* Head Recursion
+The recursive call statement is first statement of the function.
+
+* Tree Recursion
+
+One function can lead to more than 1 recursion call.
+
+* Nested Recursion
+
+* Indirect Recursion
+
+## Two ways of writing Recursive function.
 
 * Parameterised
 
-* Functional Recursion
+```java
+// To avoid saving the sum in global variable during recursive function call.
+//It can be passed as parameter.
+int f(n, sum) 
+```
+
+* Functional
+
+If we have to return the solution instead of just printing them.
+```java
+if (n == 0) {
+    return 0;
+}
+f(n) = n + f(n - 1);
+```
 
