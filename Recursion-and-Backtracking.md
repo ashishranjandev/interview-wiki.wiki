@@ -29,6 +29,10 @@ The recursive call statement is first statement of the function.
 
 One function can lead to more than 1 recursion call.
 
+* Multiple Recursion call
+
+in 1 function call we have more than 1 recursion call. It results in exponential time complexity. If 2 recursion calls -> Math.pow(2, n)
+
 * Nested Recursion
 
 * Indirect Recursion
@@ -53,3 +57,19 @@ if (n == 0) {
 f(n) = n + f(n - 1);
 ```
 
+### Sub-sequences - Which follows an order of the parent array
+
+Two types -
+
+* contiguous - Sub-Array can only be contiguous 
+* non contiguous 
+
+For array [3,1,2]
+
+[3], [2], [1], [3,1], [1,2] are contiguous sub-sequences
+
+[3,2] is a non contiguous sub-sequence
+
+[2,3] is not a valid sub-sequence as order has not been maintained
+
+Q -> Print all sub-sequences
