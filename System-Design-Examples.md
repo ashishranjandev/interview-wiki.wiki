@@ -1,5 +1,23 @@
 Examples
 
+## Rate limiting
+
+Server Side or API Gateway
+
+| Server Side | API Gateway |
+|-|-|
+| Full Control of Algorithm for rate limiting| Prog language of servers is not efficient|
+| | Already using 3rd Party for Something else|
+| | Not enough engineering resources to implement |
+
+**Algorithms for rate limiting**
+
+* Token Bucket
+* Leaky Bucket
+* Fixed Window Counter
+* Sliding Window log
+* Sliding Window Counter
+
 
 
 ## Chat System
