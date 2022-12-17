@@ -107,5 +107,28 @@ public static void printSubsequences(int start, List<Integer> originalList, List
 
 Modified Question? - Print only 1 subsequence where sum is equal to k.
 
-Whenever we need just 1 answer we can modify base case to return the answer or true.
-We proceed if return is null or false.
+**Whenever we need just 1 answer we can modify base case to return the answer or true. We proceed if return is null or false.**
+
+
+Modified Question? - Print count of subsequences where sum is equal to k.
+
+**Whenever we need the count, just change the structure**
+```java
+static int function() {
+  base case;
+    return 1; -- If Condition Satisfies
+  else
+    return 0; -- If Condition is not Satisfied
+  // for 2 branches 
+  l = function();
+  r = function();
+  return l + r;
+  
+  // for multiple branches
+  s = 0;
+  for (i -> n) {
+    s+= function();
+  }
+  return s;
+}
+```
