@@ -46,5 +46,63 @@ Web servers-> Cache -> DBs -> Other persistence stores.
 ## Redundancy and Replication
 ## CAP Theorem 
 ## Consistent Hashing
+
+In distributed system data has to stored on multiple servers to enable horizontal scaling.
+
+How to distribute data evenly among servers?
+Common Answer is - Simple Hashing
+
+Here We pass key through Hash function to find out server number.
+```
+serverIndex = hash(key) % N 
+where N is size of server pool
+```
+A good hashing function distributes the key **evenly** across entire range.
+
+Assumption: As long as number of servers remain the same. An object key will always map to the server.
+
+Problem is when a server is added or if a server is removed.
+
+To keep the environment consistent all the records would need to be moved even if they did not belong to the server which went down.
+
+If the addition/removal of the server happens frequently because of cache missed the system would be unusable.
+
+Hence we need a system which would not be impacted so much by frequent addition and removal of servers.
+
+Consistent hashing is a special kind of hashing such that when a hash table is re-sized and consistent hashing is used, only k/n keys need to be remapped on average, where k is the number of keys, and n is the number of slots.
+
+**Along with Hashing Object Key we hash server names as well.**
+
+We chose a hash function which results is a range of values - x0 to xn e.g. for SHA-1 it is 0 to 2^160. So x0 =0 and xn = 2^160-1.
+
+We connect x0 and xN to create a ring.
+
+Now we place all the keys and servers on the ring based on the hash output.
+
+
+In which server the key will be stored? - We go clockwise.
+
+In this way if a new server is removed. We just need to move the keys that were stored on the server.
+In this way if a new server is added. We just need to move the keys which are just anti-clockwise of the server till an existing server.
+Other keys are not effected.
+
+Problem with the design? The server and the keys might not get distributed evenly.
+Solution? Virtual Nodes.
+
+We create multiple nodes for a single server on the ring. 
+More the nodes - More even distribution but more space need to store metadata . Hence a tradeoff.
+
+Uses:
+
+| Product | Use |
+|-|-|
+|Dynamo DB, Cassandra | Data Partitioning |
+| CDN | Distribute Web Content Evenly |
+| Google Load Balancers| Distribute Persistent Connections evenly among backend servers|
+
+
+
+
+
 ## Long Polling vs WebSockets vs Server Sent Events
 
