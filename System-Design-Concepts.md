@@ -77,8 +77,11 @@ We chose a hash function which results is a range of values - x0 to xn e.g. for 
 
 We connect x0 and xN to create a ring.
 
+![Hash Space](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design-Concepts/Consistent-Hashing/Hash%20Space.png)
+
 Now we place all the keys and servers on the ring based on the hash output.
 
+![Server Distribution](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design-Concepts/Consistent-Hashing/Server-Distribution.png)
 
 In which server the key will be stored? - We go clockwise.
 
@@ -86,11 +89,17 @@ In this way if a new server is removed. We just need to move the keys that were 
 In this way if a new server is added. We just need to move the keys which are just anti-clockwise of the server till an existing server.
 Other keys are not effected.
 
+![Server-Addition](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design-Concepts/Consistent-Hashing/Server-Addition.png)
+
+![Server-Removal](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design-Concepts/Consistent-Hashing/Server-Removal.png)
+
 Problem with the design? The server and the keys might not get distributed evenly.
 Solution? Virtual Nodes.
 
 We create multiple nodes for a single server on the ring. 
 More the nodes - More even distribution but more space need to store metadata . Hence a tradeoff.
+
+![Nodes](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design-Concepts/Consistent-Hashing/Virtual-Nodes.png)
 
 Uses:
 
