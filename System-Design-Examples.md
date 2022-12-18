@@ -2,7 +2,16 @@ Examples
 
 ## Rate limiting
 
-Server Side or API Gateway
+Points to ponder
+
+* Server side or Client Side - Server Side as Client can be forged
+* Throttling based on IP, user Id, etc.
+* Scale?
+* Distributed?
+* Separated Service or in Application Code?
+* Response code for throttled? 429?
+
+#### Server Side or API Gateway
 
 | Server Side | API Gateway |
 |-|-|
@@ -19,13 +28,103 @@ Server Side or API Gateway
 * Sliding Window Counter
 
 
+#### Token bucket
+
+Token bucket is created and refilled with tokens every minute. 
+Every request consumes one token.
+If token is not there, request is throttled.
+
+Based on user, ip we might need separate buckets and a global bucket.
+
+Pros -
+* Algorithm is easy to implement.
+* Memory Efficient.
+* Token bucket allows a burst of traffic for short periods. A request can go through as long as there are tokens left.
+
+Cons - 
+* 2 parameters to tune - Bucket size and refill rate. Tuning could be challenging.
+
+#### Leaking Bucket Algorithm
+
+Same as Token bucket + Requests are processed at a fixed rate. 
+
+Instead of bucket a queue is used. If queue is full -> 429. Request is dropped.
+
+Pros - 
+* Memory Efficient - fixed queue size.
+* Requests processed at a fixed rate - suitable when a stable outflow rate is needed.
+
+Cons - 
+* Burst of Traffic can fill up the queue.
+* 2 parameters to tune - Bucket size and outflow rate. Tuning could be challenging.
+
+#### Fixed window counter algorithm
+
+Divide the time in chunks and assign counter to them. After counter reaches threshold requests are dropped.
+
+Pros - Memory Efficient.
+Cons - Spike traffic at the edges could not be controlled.
+
+#### Sliding Window log Algo
+
+* Keep track of request timestamps.
+* When new request comes, remove old timestamps outside the window.
+* If the old timestamps are not outside window. Don't remove them.
+* If the size of log is lower than threshold . Allow the new request.
+
+Pros - Limit is not breached ever.
+Cons - Memory Consumption
+
+#### Sliding Window Counter Algorithm
+
+### High level Design
+
+Where to save counters? 
+
+**Frequent read and write and low data size -> Redis is better than Database**
+Redis is fast.
+Redis support time based expiration strategy.
+
+Redis has 2 commands - INCR and EXPIRE.
+
+### Deep Dive
+
+##### Response to Client
+* 429
+* X-Ratelimit-Remaining
+* X-Ratelimit-Limit
+* X-Ratelimit-Retry-After
+
+Where are rules stored? - Can be stored in Disk and cached in Redis.
+
+### Rate Limiter Challenges in a distributed Environment??
+
+* Race Condition - We can use locks - it makes system slower. We can use Lua script or sorted set datastructure in Redis.
+* Synchronisation - As we use multiple rate limiter - We can use redis as centralised data store (not sticky sessions).
+
+Multi data centre is located but the location should not be far.
+
+#### Monitoring and Tuning
+
+* Hard
+* Soft - e.g. Token bucket. Burst is allowed for some time.
+
+We can have rate limiting at different levels. This is level 7 rate limiter.
+
+How to avoid rate limiting?
+- Client Cache
+- Do not send too many requests.
+- Handle 429
+- Add sufficient back off time
+
+
 
 ## Chat System
 
 ### Points to clarify
 
 * 1 on 1 or Group Based
-* Clients - Mobile or Desktop - Single or Multiclient?
+* Clients - Mobile or Desktop - Single or Multi-client?
 * Scale - DAU
 * message size limit
 * e2e encryption?
