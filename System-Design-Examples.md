@@ -1,5 +1,28 @@
 Examples
 
+## Key-value Store 
+## Unique Id Generator In Distributed Systems 
+## Url Shortener 
+## Web Crawler 
+## Notification System 
+## News Feed System 
+## Search Autocomplete System 
+## Youtube 
+## Google Drive 
+## Proximity Service 
+## Nearby Friends 
+## Google Maps 
+## Distributed Message Queue 
+## Metrics Monitoring 
+## Ad Click Event Aggregation 
+## Hotel Reservation 
+## Distributed Email Service 
+## S3-like Object Storage 
+## Real-time Gaming Leaderboard 
+## Payment System 
+## Digital Wallet
+## Stock Exchange
+
 ## Rate limiting
 
 Points to ponder
