@@ -240,3 +240,13 @@ private String getCode(int[] valCodeArr) {
     return sb.toString();
 }
 ```
+
+## Two Pointers
+
+Points to consider
+
+* Physiscal Significance of the pointers
+* How to initialise
+* How to move
+* When to stop
+
