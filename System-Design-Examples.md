@@ -1,4 +1,25 @@
-Examples
+# How to Approach?
+
+1. Define the scope
+2. Segregate Functional and Non Functional Requirements
+3. Functional - Which functionalities to prioritise - In case of twitter, it is newsfeed or like feature.
+4. Non Functional - generally 
+    * Scaling - Ask DAU. 
+    * Throughput. 
+    * Storage Capacity 
+    * Latency - Read Fast or Write Fast?
+    * Partitioning
+    * Availability - 99%?
+5. Back of the Envelope Calculations 
+    Convert Daily Writes to Writes per second - Writes in a Day / 60 * 60 * 24 ~ 86,000 ~ 1,00,000
+6. Design API Endpoints - 
+7. Data Models - Remember - How quick we can fetch data? L1 Cache > L2 Cache > Memory > Disk > Network
+8. Flow and sequence diagrams 
+9. Auxiliary Services
+10. Logging and Alerting
+
+
+# Examples
 
 ## Key-value Store 
 ## Unique Id Generator In Distributed Systems 
