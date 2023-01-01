@@ -31,9 +31,16 @@ Web servers-> Cache -> DBs -> Other persistence stores.
 
 ##### Edge Cache
 
+
+## Different types of Communication Protocols
+
+### SSE
+### Web sockets
+### Short polling
+### Long polling
+### Web hooks
+
 ## Availability and Efficiency 
-
-
 
 ## Serviceability and Manageability 
 ## Load balancing 
@@ -41,6 +48,7 @@ Web servers-> Cache -> DBs -> Other persistence stores.
 ## CDN 
 ## Data Partitioning, Criteria and Challenges 
 ## Indexes 
+## How data is written Internally in NoSQL(LSM Trees and Bloom Filter) and SQL (Write Ahead Log)
 ## Proxy 
 ## Proxy Server Types 
 ## Redundancy and Replication
