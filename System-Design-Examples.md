@@ -21,7 +21,127 @@
 
 # Examples
 
-## Key-value Store 
+## Key-value Store
+
+Examples - Dynamo, Cassandra and Big Table
+
+#### Components 
+* Data partition
+* Data Replication
+* Consistency 
+* Inconsistency resolution
+* Handling Failures
+* System architecture diagram
+* Write path
+* Read Path
+
+##### Summary
+
+| Goal/Problems | Technique|
+|-|-|
+| Ability to store big data | Consistent Hashing |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+| Ability to store big data | |
+
+
+##### Data Partition
+
+Split data in small partitions and store them in multiple servers - Consistent Hashing
+
+##### Data Replication
+
+Data will be replicated asynchronously over N servers, where N is configurable Parameter.
+
+How to choose the nodes where data would be replicated?
+
+Go clockwise and select the next virtual node (not same as original physical node)
+
+![Replication](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/Key-Value%20Store/Replication.png)
+
+##### Consistency 
+
+2 more Parameters - R/W
+
+R - Read Quorum. No of Replicas to acknowledge before read is considered successful.
+W - Write Quorum. No of Replicas to acknowledge before write is considered successful.
+
+W + R > N for Strong consistency
+
+W = 1, R = N for fast writes
+R = 1, W = N for fast reads
+
+Consistency Models
+
+* Strong Consistency
+
+Any read will return the latest write for that item. Client never sees out of date data.
+
+This is achieved by blocking replicas to accept new reads/writes until every replica has agreed on current write.
+Hits availability as it block new operations.
+
+* Weak Consistency
+
+Subsequent read operations would not see the most updated value.
+
+##### Inconsistency resolution
+
+If 1 replica update the name to abc123
+and 2nd replica update the name to abc124.
+
+How we decide which version to keep?
+**Vector Clocks**
+
+Disadvantages:
+1. Complexity for Client - need to implement conflict resolution logic.
+2. Can grow rapidly - leading to inefficiencies in reconciliation - Need to remove oldest pairs. However Dynamo DB has not got this problem.
+
+##### Handling Failures 
+
+Can we trust when a node says that another node is down? No. All to All Multicasting? Inefficient with large number of nodes.
+
+Gossip Protocol
+* Each node maintains a node membership list.
+* Each node sends hearbeats to set of random nodes.
+* On getting heartbeat member info is updated.
+* If heart beat is not increased for more than prefefined period, the member is considered as offline. Then this info is propagated to all nodes.
+
+2 ways of handling failures
+* Strict Quorum Approach - Read and Write are blocked to offline nodes.
+* Sloppy Quorum Approach
+
+When down server is up - changes are pushed to achieve data consistency - Hinted Handoff.
+If permanently down - We use anti-entropy to keep replicas in sync. 
+**Anti-Entropy** involves comparing each piece of data on replicas and updating each replica to the newest version.
+**Merkle Tree or Hash Tree** is used for inconsistency detection and minimising the amount of data transferred.
+
+##### System architecture diagram
+
+* Clients Communicate using APIs get and put
+* Coordinator is a node that acts as a proxy between the client and the key-value store.
+* Nodes are distributed using consistent hashing.
+* Data is replicated across multiple nodes.
+
+##### Write Path
+
+* Write request is persisted on a commit log file.
+* Data is saved n memory cache.
+* When a threshold is reached or cache is full. data is flushed in SSTables (Sorted string table - sorted list of List<key, value>)on disk. 
+
+##### Read Path
+
+* Check if data is in memory
+* If data is not in memory -> Check Bloom Filter.
+* Bloom Filter tells which SSTables might contain the key.
+* SSTables return the result of the data set.
+
+
 ## Unique Id Generator In Distributed Systems 
 ## Url Shortener 
 ## Web Crawler 
