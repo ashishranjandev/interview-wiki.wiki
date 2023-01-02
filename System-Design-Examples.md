@@ -39,16 +39,16 @@ Examples - Dynamo, Cassandra and Big Table
 
 | Goal/Problems | Technique|
 |-|-|
-| Ability to store big data | Consistent Hashing |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
-| Ability to store big data | |
+| Ability to store big data | Consistent Hashing to spread the load across the servers|
+| Ability to store big data | Data replication <br/> Multi-Data center setup|
+| Ability to store big data | Versioning and conflict Resolution with vector clocks|
+| Ability to store big data | Consistent Hashing|
+| Ability to store big data | Consistent Hashing|
+| Ability to store big data | Consistent Hashing|
+| Ability to store big data | Quorum consensus|
+| Ability to store big data | Sloppy quorum and hinted handoff|
+| Ability to store big data | Merkle Tree|
+| Ability to store big data | Cross-data centre replication|
 
 
 ##### Data Partition
@@ -94,6 +94,21 @@ Subsequent read operations would not see the most updated value.
 
 If 1 replica update the name to abc123
 and 2nd replica update the name to abc124.
+
+Can we not use last write wins?
+We might miss some updates to the some columns in the write which is not the last write.
+
+https://medium.com/geekculture/all-things-clock-time-and-order-in-distributed-systems-physical-time-in-depth-3c0a4389a838
+
+There are 2 types of times in distributed systems
+
+1. Real or Wall Clock
+For e.g. System.getTimeInMillis()
+
+2. Logical Time 
+* Lampost time - Full Ordering - Combination of (counter, node) - Difficult to tell if Time(event a) < Time(event b) - if a happened before b or they happened parallely.
+* Vector Clocks - Partial Ordering - Cluster stores all the versions and return them to the client to resolve. So app needs to implement this.
+
 
 How we decide which version to keep?
 **Vector Clocks**
@@ -146,7 +161,76 @@ If permanently down - We use anti-entropy to keep replicas in sync.
 ## Url Shortener 
 ## Web Crawler 
 ## Notification System 
-## News Feed System 
+## News Feed System - For Twitter, Instagram or Facebook
+
+### Points to clarify
+
+* Web or mobile?
+* What all messages will appear? Posts of Friends?
+* Feed sorting? Reverse Chronological?
+* Friends limit?
+* Traffic Volume ? 10 million DAU
+* Can Feed Contain Images, videos? Yes
+
+### Basic Features 
+
+* Feed Publishing API /v1/me/feed
+{
+"content" : ""
+}
+
+* News Feed Retrieval API /v1/me/feed
+
+
+### Design Deep Dive
+
+#### Feed Publishing
+
+* User: A user can view news feeds on a browser or mobile app. A user makes a post with content "Hello" through API.
+* Load Balancer: distribute traffic to web servers.
+* Web Servers: web servers redirect traffic to different internal services.
+* Post service: persist post in the database and cache.
+* Fanout service: push new content to friends' news cache. Newsfeed data is stored in the cache for fast retrieval.
+* Notification Service: inform friends that new content is available and send out push notifications.
+
+#### Fanout Service
+
+Fanout is the process of delivering a post of all the friends. 
+Two types of fanout service:
+
+##### Fanout on write
+
+News feed is pre-computed during write time. A new post is delivered to friends' cache immediately after it is published.
+
+(+).   News feed is generated in real-time and can be pushed to friends immediately.
+(+).   Fetching news feed is fast.
+(-).   **Hot Key Problem** If a user has many friends, fetching the friend list and generating news feed for all of them are slow and time consuming.
+(-).   For inactive users, this computation is wastage.
+
+##### Fanout on read
+News feed is generated during read time. This is an on-demand model.
+
+(+).   No wastage for inactive users.
+(+).   Data is not pushed. So no Hotkey problem.
+(-).   News feed loading is slow.
+
+
+##### hybrid model
+
+* Don't push updates for celebrities. Followers will pull content.
+* Pre-compute news feed for users for faster loading.
+* Consistent Hashing to mitigate hotkey problem.
+
+Fanout service works as follows:
+
+1. Fetch friend Ids from the graph database. Graph is suited for relationships.
+2. Get Friends info from cache.
+3. Send post and friend list to message queue.
+4. Fanout workers fetch data from message queue and store news feed data in the news feed cache.
+5. We only store a few top messages in hydrated form i.e with username, profile picture, etc. We store only id of the rest of the messages. 
+6. Media can be pushed to Object Storage with a CDN with pull based mechanism.
+
+
 ## Search Autocomplete System 
 ## Youtube 
 ## Google Drive 
