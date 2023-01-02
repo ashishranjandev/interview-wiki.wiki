@@ -193,6 +193,8 @@ If permanently down - We use anti-entropy to keep replicas in sync.
 * Fanout service: push new content to friends' news cache. Newsfeed data is stored in the cache for fast retrieval.
 * Notification Service: inform friends that new content is available and send out push notifications.
 
+![Feed Publishing](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/News%20Feed/Feed%20Publishing.png)
+
 #### Fanout Service
 
 Fanout is the process of delivering a post of all the friends. 
@@ -202,17 +204,18 @@ Two types of fanout service:
 
 News feed is pre-computed during write time. A new post is delivered to friends' cache immediately after it is published.
 
-(+).   News feed is generated in real-time and can be pushed to friends immediately.
-(+).   Fetching news feed is fast.
-(-).   **Hot Key Problem** If a user has many friends, fetching the friend list and generating news feed for all of them are slow and time consuming.
-(-).   For inactive users, this computation is wastage.
+(+).   News feed is generated in real-time and can be pushed to friends immediately.<br/>
+(+).   Fetching news feed is fast.<br/>
+(-).   **Hot Key Problem** If a user has many friends, fetching the friend list and generating news feed for all of them are slow and time consuming.<br/>
+(-).   For inactive users, this computation is wastage.<br/>
 
 ##### Fanout on read
 News feed is generated during read time. This is an on-demand model.
 
-(+).   No wastage for inactive users.
-(+).   Data is not pushed. So no Hotkey problem.
-(-).   News feed loading is slow.
+(+).   No wastage for inactive users.<br/>
+(+).   Data is not pushed. So no Hotkey problem.<br/>
+(-).   News feed loading is slow.<br/>
+
 
 
 ##### hybrid model
@@ -223,12 +226,15 @@ News feed is generated during read time. This is an on-demand model.
 
 Fanout service works as follows:
 
+![New Feed Building](https://github.com/ashishranjandev/interview-wiki/blob/master/System-Design/News%20Feed/Feed%20Retrieval.png)
+
 1. Fetch friend Ids from the graph database. Graph is suited for relationships.
 2. Get Friends info from cache.
 3. Send post and friend list to message queue.
 4. Fanout workers fetch data from message queue and store news feed data in the news feed cache.
 5. We only store a few top messages in hydrated form i.e with username, profile picture, etc. We store only id of the rest of the messages. 
 6. Media can be pushed to Object Storage with a CDN with pull based mechanism.
+
 
 
 ## Search Autocomplete System 
