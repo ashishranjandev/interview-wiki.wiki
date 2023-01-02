@@ -34,11 +34,17 @@ Web servers-> Cache -> DBs -> Other persistence stores.
 
 ## Different types of Communication Protocols
 
-### SSE
-### Web sockets
-### Short polling
-### Long polling
-### Web hooks
+##### SSE
+##### Web sockets
+##### Short polling
+##### Long polling
+##### Web hooks
+
+API Design
+
+##### REST API
+##### GraphQL
+##### gPRC
 
 ## Availability and Efficiency 
 
