@@ -50,9 +50,41 @@ API Design
 
 ## Serviceability and Manageability 
 ## Load balancing 
-## Caching, Invalidation and Eviction 
+## Caching
+
+#### Expiration Policy
+
+#### Consistency 
+Data modifying operation on the data store and cache are not in a single transaction.
+
+#### Migrating Failures
+It represents single point of failures. We over provision memory by certain percentage.
+
+##### Eviction Policy
+
 ## CDN 
+
+Network of geographically dispersed servers used to deliver static content.
+
+CDN also has dynamic content caching now - https://aws.amazon.com/cloudfront/dynamic-content/
+
+Considerations :
+
+* Cost
+* Cache Expiry
+* CDN Fallback
+* Invalidating Files
+
 ## Data Partitioning, Criteria and Challenges 
+
+Challenges
+
+* Resharding Data - Consistent Hashing could help us avoid constant resharding.
+* Celebrity Problem - a shard contains a record with high volume - we need to allocate 1 shard for them.
+* Join and De-normalisation - Joining across shards do not work. Hence we need to denormalise.
+
+
+
 ## Indexes 
 ## How data is written Internally in NoSQL(LSM Trees and Bloom Filter) and SQL (Write Ahead Log)
 ## Proxy 
