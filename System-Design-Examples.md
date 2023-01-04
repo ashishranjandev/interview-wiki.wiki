@@ -240,6 +240,72 @@ Fanout service works as follows:
 ## Search Autocomplete System 
 ## Youtube 
 ## Google Drive 
+
+Points to Clarify
+
+* Upload and download files, file sync and notifications.
+* Mobile App and Web app
+* Supported file formats - Any
+* Encryption for files?
+* File size limit? - 10 GB
+* 10 M DAU
+
+Features
+
+* Add files
+* Download files
+* Sync files
+* See file revisions
+* Share files
+* Send Notifications
+
+NFRs
+
+* Reliability - No Data loss
+* Fast sync speed
+* Bandwidth Usage
+* Scalability
+* High availability
+
+Back of Envelope Estimation
+
+* 50 million signed up users
+* Users get 10 GB space
+* 1:1 Read-Write Ratio
+* Total Space - 500 PB
+* QPS = 10 million * 2 /1 lakh = 200 QPS
+* Peak = 500 QPS
+
+
+3 important components
+
+* Web server to upload files - Move servers behind load balancer
+* DB to store metadata - Implement sharding and replication
+* Object storage to store files - Move to S3 - Enable replication to 2 more geo regions
+
+APIs
+
+1. Upload file
+
+Resumable Support
+
+Get call to retrieve resumable URL
+Upload the data and monitor upload state
+If upload is disturbed, resume the upload.
+
+2. Download file
+
+3. Get file revisions
+
+##### Conflict Resolution
+
+When 2 users upload a same file. We can keep copies of both the files and let user choose to merge or over-write.
+
+#### High level Design
+
+Block Servers: Block servers upload blocks to cloud storage 
+
+
 ## Proximity Service 
 ## Nearby Friends 
 ## Google Maps 
