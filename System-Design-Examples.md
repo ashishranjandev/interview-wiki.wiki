@@ -303,7 +303,18 @@ When 2 users upload a same file. We can keep copies of both the files and let us
 
 #### High level Design
 
-Block Servers: Block servers upload blocks to cloud storage 
+Block Servers: Block servers upload blocks to cloud storage. File is split in multiple blocks, each with unique hash value, stored in metadata database. Each block is treated as an independent object and stored in storage(s3). Block size is generally 4 MB e.g for Dropbox.
+
+Cloud Storage: A file is split into smaller blocks and stored in cloud storage.
+
+Cold Storage: Cold Storage is a computer system designed for sorting inactive data.
+
+Meta data database: Stores users, files, blocks, versions. No file block is saved here.
+
+Notification Server:
+
+Offline 
+
 
 
 ## Proximity Service 
