@@ -313,7 +313,56 @@ Meta data database: Stores users, files, blocks, versions. No file block is save
 
 Notification Server:
 
-Offline 
+Offline queue stores the info so changes will be synced when client is online.
+
+#### Design Deep Dive
+
+Saving Bandwidth
+
+* Delta Sync: When a file is modified, only modified blocks are synced instead of the whole file using sync algorithm.
+
+* Compression: Applying compression on blocks can significantly reduce the data size. Blocks are compressed using compression algorithms.
+
+What block servers do?
+
+* A file is split into smaller blocks.
+* Each block is compressed using compression algorithms.
+* Each block is encrypted before it is sent to cloud storage.
+* Blocks are uploaded to cloud storage.
+
+##### Strong Consistency
+
+* By default memory caches gave eventual consistency. We need to override this by invalidating the cache when the file is uploaded.
+* We should use RDBMS to use ACID compliance.
+
+#### DDL
+
+#### Notification Service
+
+To maintain file consistency whenever a file is edited we have to let everyone else know.
+Server can inititate the notification in 2 ways.
+
+* Websocket
+* Long polling - As soon as long polling is terminated by client(when changes are detected), client would connect to metadata servers to get the latest file details.
+
+Long polling makes more sense since web socket is more for constant 2 way communication.
+
+##### Save Storage Space
+
+* De-duplicate data blocks: Eliminating redundant blocks as account level is an easy way to save space. Two blocks are identical if they have same hash value.
+* Have a limit for number of versions.
+* Move infrequently used data to Cold Storage. Amazon S3 glacier is significantly cheaper.
+
+#### Possible Failures
+
+* Load balancer Failure
+* Block Server Failure
+* Cloud Storage Failure
+* API Server Failure
+* Meta data cache failure.
+* Meta data db failure
+* Notification service failure
+* Offline backup queue failure
 
 
 
