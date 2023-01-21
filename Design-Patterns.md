@@ -1,3 +1,8 @@
+Why Design patterns?
+
+We face difficulty converting problems to object design.
+As we should not reinvent the wheel. There are solution which have been tried and tested over a period of time by developers.
+
 # Creational
 
 
