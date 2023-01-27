@@ -70,18 +70,13 @@ class Ticket
 class Student
 class Certification
 class Course
+class Celebrity
 class IdCard
     Movie "1" --> "*" Ticket
-    Student "*" --> "*" Courses
+    Student "*" --> "*" Course
     Student "1" --> "1" IdCard
     Student --> "0..n" Certification
-1 Only 1
-0..1 Zero or One
-1..* One or more
-* Many
-n n
-0..n zero to n
-1..n one to n
+    Movie  --> "1..n" Celebrity
 ```
 
 ```mermaid
