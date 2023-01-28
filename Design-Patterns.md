@@ -42,10 +42,35 @@ Objects - Others <br/>
 ### Abstract Factory Pattern 
 ### Factory Pattern 
 
+Factory Method is a creational design pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created.
+
 Purpose
 * Create objects of same type but having slightly different implementations.
 * Hides complexity of object creation
 * Client has no idea. How Objects are created.
+
+Imagine a truck logistics company expanding to ships.
+We will end up with pretty nasty code, riddled with conditionals that switch the behaviour depending on the class of transportation objects.
+
+```mermaid
+classDiagram
+class Logistics
+class RoadLogistics
+class SeaLogistics
+<<Interface>> Logistics
+
+RoadLogistics <|-- Logistics : implements
+SeaLogistics <|-- Logistics : implements
+
+Logistics : +planDelivery()
+Logistics : +createTransport()
+RoadLogistics: createTransport()
+SeaLogistics: createTransport()
+```
+
+We just moved the constructor call from one part of the program to another. However, consider this: now you can override the factory method in a subclass and change the class of products being created by the method.
+
+subclasses may return different types of products only if these products have a common base class or interface. Also, the factory method in the base class should have its return type declared as this interface.
 
 ```mermaid
 classDiagram
@@ -62,27 +87,255 @@ note for ConcreteClass "Real Implementation"
 
 ```
 
-Usage
+#### Where to use
+
+The Factory Method separates product construction code from the code that actually uses the product. Therefore it’s easier to extend the product construction code independently from the rest of the code.
+For example, to add a new product type to the app, you’ll only need to create a new creator subclass and override the factory method in it.
+
+
+**Use the Factory Method when you want to provide users of your library or framework with a way to extend its internal components.**
+
+Inheritance is probably the easiest way to extend the default behavior of a library or framework. But how would the framework recognize that your subclass should be used instead of a standard component?
+
+The solution is to reduce the code that constructs components across the framework into a single factory method and let anyone override this method in addition to extending the component itself.
+
+**Use the Factory Method when you want to save system resources by reusing existing objects instead of rebuilding them each time.**
+
+Probably the most obvious and convenient place where this code could be placed is the constructor of the class whose objects we’re trying to reuse. However, a constructor must always return new objects by definition. It can’t return existing instances.
+
+Therefore, you need to have a regular method capable of creating new objects as well as reusing existing ones. That sounds very much like a factory method.
+
+Usage Examples
 * Frameworks
 * Calendar and Number format in Java
 
-Advantages
+#### Advantages
 
-* Guarantees Abstraction
-* Code is flexible and Adaptable
-* Useful for Frameworks
+* You avoid tight coupling between the creator and the concrete products.
+* Single Responsibility Principle. You can move the product creation code into one place in the program, making the code easier to support.
+* Open/Closed Principle. You can introduce new types of products into the program without breaking existing client code.
 
-Disadvantages
+#### Disadvantages
 
 * Complexity
 * Time to set up Base
 * We can't refactor into it
 
+### Abstract Factory Pattern
+
+Abstract Factory is a creational design pattern that lets you produce families of related objects without specifying their concrete classes.
+
+Basically it is for a set of Objects that can belong to a family as well.
+Like chair table and sofa that can belong to modern, victorian or art types.
+
+In this case just having a single factory for chair, table and sofa is not enough. Instead we need 3 different factories for these types i.e. Victorian factory, Modern Factory -> that can have these creator methods i.e. createTable()
+
+```mermaid
+classDiagram
+class GUIFactory
+class ApplicationClientCode
+ApplicationClientCode: factory GUIFactory
+ApplicationClientCode: button Button
+ApplicationClientCode: checkBox CheckBox
+<<Interface>> GUIFactory
+GUIFactory: +createButton()
+GUIFactory: +createCheckBox()
+class MacFactory
+MacFactory --|> GUIFactory: Implements
+class WinFactory
+WinFactory --|> GUIFactory: Implements
+MacFactory: +createButton()
+WinFactory: +createCheckBox()
+class WinCheckBox
+class WinButton
+
+WinButton <-- WinFactory
+WinCheckBox <-- WinFactory
+
+class MacCheckBox
+class MacButton
+
+MacButton <-- MacFactory
+MacCheckBox <-- MacFactory
+
+Button <-- WinButton
+CheckBox <-- WinCheckBox
+Button <-- MacButton
+CheckBox <-- MacCheckBox
+
+ApplicationClientCode --> GUIFactory : Create Button and CheckBox
+```
+#### Uses
+
+**Use the Abstract Factory when your code needs to work with various families of related products, but you don’t want it to depend on the concrete classes of those products—they might be unknown beforehand or you simply want to allow for future extensibility.**
+
+The Abstract Factory provides you with an interface for creating objects from each class of the product family.
+
+In a well-designed program each class is responsible only for one thing. When a class deals with multiple product types, it may be worth extracting its factory methods into a stand-alone factory class or a full-blown Abstract Factory implementation.
+
+##### How to Implement
+
+* Map out a matrix of distinct product types versus variants of these products.
+
+* Declare abstract product interfaces for all product types. Then make all concrete product classes implement these interfaces.
+
+Declare the abstract factory interface with a set of creation methods for all abstract products.
+
+Implement a set of concrete factory classes, one for each product variant.
+
+Create factory initialization code somewhere in the app. It should instantiate one of the concrete factory classes, depending on the application configuration or the current environment. Pass this factory object to all classes that construct products.
+
+Scan through the code and find all direct calls to product constructors. Replace them with calls to the appropriate creation method on the factory object.
+
+#### Pros
+
+ You can be sure that the products you’re getting from a factory are compatible with each other.
+ You avoid tight coupling between concrete products and client code.
+ Single Responsibility Principle. You can extract the product creation code into one place, making the code easier to support.
+ Open/Closed Principle. You can introduce new variants of products without breaking existing client code.
+
+#### Cons
+
+The code may become more complicated than it should be, since a lot of new interfaces and classes are introduced along with the pattern.
+
 ### Singleton Pattern 
 ### Prototype Pattern 
+
+Prototype is a creational design pattern that lets you copy existing objects without making your code dependent on their classes.
+
+#### Problem
+
+We have an object and we want to create a copy of it. <br/>
+How? Create an object of the class and copy all fields. <br/>
+Issues - 
+1. there can be private fields
+2. Some fields definition will be interface and we do not know the concrete class.
+
+Prototype pattern **delegates the cloning process to the actual objects that are being cloned**. The pattern declares a common interface for all objects that support cloning. This interface lets you clone an object without coupling your code to the class of that object.
+
+An object that supports cloning is called a prototype. 
+
+```mermaid
+classDiagram
+
+class Client
+class Prototype
+<<Interface>> Prototype
+Prototype: +clone()
+class ConcretePrototype
+ConcretePrototype: -field1
+ConcretePrototype: +clone()
+
+class SubclassPrototype
+SubclassPrototype: -field2
+SubclassPrototype: +clone()
+
+Client --> Prototype
+ConcretePrototype --|> Prototype: implements
+SubclassPrototype --|> ConcretePrototype: implements
+```
+
+#### Usage
+
+**Use the Prototype pattern when your code shouldn’t depend on the concrete classes of objects that you need to copy.**
+This happens a lot when your code works with objects passed to you from 3rd-party code via some interface. The concrete classes of these objects are unknown, and you couldn’t depend on them even if you wanted to.
+This interface makes the client code independent from the concrete classes of objects that it clones.
+
+**Use the pattern when you want to reduce the number of subclasses that only differ in the way they initialize their respective objects.**
+
+The Prototype pattern lets you use a set of pre-built objects configured in various ways as prototypes. Instead of instantiating a subclass that matches some configuration, the client can simply look for an appropriate prototype and clone it.
+
+#### Pros and Cons
+
+You can clone objects without coupling to their concrete classes.
+<br/>(+) You can get rid of repeated initialization code in favor of cloning pre-built prototypes.
+<br/>(+) You can produce complex objects more conveniently.
+<br/>(+) You get an alternative to inheritance when dealing with configuration presets for complex objects.
+
+<br/>(-)Cloning complex objects that have circular references might be very tricky.
+
 ### Builder Pattern 
+
+Builder is a creational design pattern that lets you construct complex objects step by step. The pattern allows you to produce different types and representations of an object using the same construction code.
+
+
+
+#### Why?
+
+Imagine building an object of a class that can have multiple variants like house - might have garage, might have backyard.
+Can we not create subclasses? - We might end up with lot of subclasses or constructors (with lot of null calls).
+
+#### Solution
+The Builder pattern suggests that you extract the object construction code out of its own class and move it to separate objects called builders.
+
+```mermaid
+classDiagram
+class Product
+class ApplicationClient
+class Builder
+<<Interface>> Builder
+Builder: stepA()
+Builder: stepB()
+Builder: stepC()
+
+ApplicationClient --> Builder
+
+class ConcreteBuilder1
+
+ConcreteBuilder1 --|> Builder : implements
+
+ConcreteBuilder1: stepA()
+ConcreteBuilder1: stepB()
+ConcreteBuilder1: stepC()
+ConcreteBuilder1: getResult()
+
+class Product1
+ConcreteBuilder1 --> Product : creates new Object
+```
+
+##### What are directors?
+Directors are optional. Extract a series of calls to the builder steps you use to construct a product into a separate class called director. 
+
+
+
+#### Uses
+
+**Use the Builder pattern to get rid of a “telescoping constructor”.**
+
+```java
+class Pizza {
+    Pizza(int size) { ... }
+    Pizza(int size, boolean cheese) { ... }
+    Pizza(int size, boolean cheese, boolean pepperoni) { ... }
+```
+
+Use the Builder pattern when you want your code to be able to create different representations of some product (for example, stone and wooden houses).
+
+**Use the Builder to construct Composite trees or other complex objects.**
+
+##### How ?
+Make sure that you can clearly define the common construction steps for building all available product representations. Otherwise, you won’t be able to proceed with implementing the pattern.
+
+Declare these steps in the base builder interface.
+
+Create a concrete builder class for each of the product representations and implement their construction steps.
+
+Don’t forget about implementing a method for fetching the result of the construction. The reason why this method can’t be declared inside the builder interface is that various builders may construct products that don’t have a common interface. Therefore, you don’t know what would be the return type for such a method. However, if you’re dealing with products from a single hierarchy, the fetching method can be safely added to the base interface.
+
+Think about creating a director class. It may encapsulate various ways to construct a product using the same builder object.
+
+The client code creates both the builder and the director objects. Before construction starts, the client must pass a builder object to the director. Usually, the client does this only once, via parameters of the director’s class constructor. The director uses the builder object in all further construction. There’s an alternative approach, where the builder is passed to a specific product construction method of the director.
+
+The construction result can be obtained directly from the director only if all products follow the same interface. Otherwise, the client should fetch the result from the builder.
+
+### Pros and Cons
+(+) You can construct objects step-by-step, defer construction steps or run steps recursively. <br/>
+(+) You can reuse the same construction code when building various representations of products. <br/>
+(+) Single Responsibility Principle. You can isolate complex construction code from the business logic of the product. <br/>
+
+(-) The overall complexity of the code increases since the pattern requires creating multiple new classes.
+
 ### Object Pool Pattern 
-### Structural Pattern 
 
 
 
