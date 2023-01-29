@@ -341,10 +341,74 @@ The construction result can be obtained directly from the director only if all p
 
 # Structural
 
-
+Structural design patterns explain how to assemble objects and classes into larger structures, while keeping these structures flexible and efficient.
 
 ### Adapter Pattern 
+Adapter is a structural design pattern that allows objects with incompatible interfaces to collaborate.
+
+#### Problem
+
+Lets say we are getting data in XML format but our analysis tools expects JSON.
+We can change analysis tools - This can have two issues
+* Changing the tool might break it somewhere
+* What if source code for tool is not available
+
+#### Solution
+You can create an adapter. This is a special object that converts the interface of one object so that another object can understand it.
+
+Adapters can not only convert data into various formats but can also help objects with different interfaces collaborate. Here’s how it works:<br/>
+
+1. The adapter gets an interface, compatible with one of the existing objects.
+2. Using this interface, the existing object can safely call the adapter’s methods.
+3. Upon receiving a call, the adapter passes the request to the second object, but in a format and order that the second object expects.
+
+#### Where to use
+
+**Use the Adapter class when you want to use some existing class, but its interface isn’t compatible with the rest of your code.**
+The Adapter pattern lets you create a middle-layer class that serves as a translator between your code and a legacy class, a 3rd-party class or any other class with a weird interface.
+
+#### How to Implement
+
+Make sure that you have at least two classes with incompatible interfaces:
+
+A useful service class, which you can’t change (often 3rd-party, legacy or with lots of existing dependencies).
+One or several client classes that would benefit from using the service class.
+Declare the client interface and describe how clients communicate with the service.
+
+Create the adapter class and make it follow the client interface. Leave all the methods empty for now.
+
+Add a field to the adapter class to store a reference to the service object. The common practice is to initialize this field via the constructor, but sometimes it’s more convenient to pass it to the adapter when calling its methods.
+
+One by one, implement all methods of the client interface in the adapter class. The adapter should delegate most of the real work to the service object, handling only the interface or data format conversion.
+
+Clients should use the adapter via the client interface. This will let you change or extend the adapters without affecting the client code.
+
+```mermaid
+classDiagram
+class Client
+class Service
+class Adapter
+class ClientInterface
+<<Interface>> ClientInterface
+ClientInterface: +method(data)
+Adapter: -adaptee Service
+Adapter: +method(data)
+Client --> ClientInterface
+Adapter --> Service
+Adapter --|> ClientInterface
+Service: +serviceMethod(specialData)
+```
+
+#### Pros and Cons
+
+(+) Single Responsibility Principle. You can separate the interface or data conversion code from the primary business logic of the program.<br/>
+(+) Open/Closed Principle. You can introduce new types of adapters into the program without breaking the existing client code, as long as they work with the adapters through the client interface. <br/>
+(-) The overall complexity of the code increases because you need to introduce a set of new interfaces and classes. Sometimes it’s simpler just to change the service class so that it matches the rest of your code.
+
 ### Bridge Pattern 
+
+
+
 ### Composite Pattern 
 ### Decorator Pattern 
 ### Facade Pattern 
@@ -353,6 +417,21 @@ The construction result can be obtained directly from the director only if all p
 fit more objects into the available amount of RAM by sharing common parts of state between multiple objects instead of keeping all of the data in each object.
 
 ### Proxy Pattern
+
+#### Problem
+
+Lets create a game with multiple balls approaching the subject. Even if each ball is same they will occupy separate space in RAM.
+More number of similar object .. more RAM used.
+
+#### Solution
+
+We identify the fields that are common among large number of objects(intrinsic state) and move them out while keeping fields that are unique to the objects() i.e. coordinates.
+
+The Flyweight pattern suggests that you stop storing the extrinsic state inside the object.
+Where does the extrinsic state move to? Some class should still store it, right? In most cases, it gets moved to the container object, which aggregates objects before we apply the pattern.
+
+A more elegant solution is to create a separate context class that would store the extrinsic state along with reference to the flyweight object. This approach would require having just a single array in the container class.
+
 
 # Behavioural
 
