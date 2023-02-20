@@ -407,10 +407,198 @@ Service: +serviceMethod(specialData)
 
 ### Bridge Pattern 
 
+lets you split a large class or a set of closely related classes into two separate hierarchies—abstraction and implementation—which can be developed independently of each other.
 
+#### Purpose
+
+Lets say we have subclasses of shape -> Square and Circle and we want to add 2 colours in it. 
+Then we would have to create 4 more subclasses.
+If we add more colour it will get multiplied with all shapes and if we want to add 1 more shape we would multiply with all colours.
+
+Too many Sublcasses!
+
+#### Solution
+
+From Inheritance to Composition
+
+```mermaid
+classDiagram
+class Shape
+class Color
+class Circle
+class Square
+
+
+class Red
+class Blue
+
+Shape --* Color
+Circle --|> Shape
+Square --|> Shape
+Red --|> Color
+Blue --|> Color
+```
+Separate out **implementations** and **abstractions** into their own hierarchy. We need a bridge between implementation and abstraction.
+
+E.g. for Web App -> GUI is abstraction while API is implementation. 
+
+#### Structure and Pseudocode
+
+```mermaid
+classDiagram
+class Remote
+class Device
+<<Interface>> Device
+class CheapRemote
+class AdvancedRemote
+class TV
+class Radio
+
+class Remote {
+volumeDown()
+volumeUp()
+}
+
+class Device {
+    setVolume(int volume)
+setChannel(int frequency)
+    getVolume()
+}
+
+class AdvancedRemote{
+     mute()
+}
+
+Remote --* Device
+CheapRemote --|> Remote
+AdvancedRemote --|> Remote
+TV --|> Device
+Radio --|> Device
+```
+
+
+```java
+tv = new Tv()
+remote = new RemoteControl(tv)
+remote.togglePower()
+
+radio = new Radio()
+remote = new AdvancedRemoteControl(radio)
+```
+
+#### When to use?
+
+* organize a monolithic class that has several variants of some functionality (if the class can work with various DB syntax)
+* extend a class in several orthogonal (independent) dimensions.
+* able to switch implementations at runtime - (this is mainly for strategy but can be done using bridge).
+
+#### How to use?
+
+#### Pros and Cons
+
+(+)  You can create platform-independent classes and apps.<br/>
+(+)  The client code works with high-level abstractions. It isn’t exposed to the platform details.<br/>
+(+)  Open/Closed Principle. You can introduce new abstractions and implementations independently from each other.<br/>
+(+)  Single Responsibility Principle. You can focus on high-level logic in the abstraction and on platform details in the implementation.<br/>
+
+(-)  You might make the code more complicated by applying the pattern to a highly cohesive class.<br/>
+
+##### Comparison with other Patterns
+
+Bridge is usually designed up-front, letting you develop parts of an application independently of each other. On the other hand, Adapter is commonly used with an existing app to make some otherwise-incompatible classes work together nicely.<br/>
+
+Bridge, State, Strategy (and to some degree Adapter) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.<br/>
+
+You can use Abstract Factory along with Bridge. This pairing is useful when some abstractions defined by Bridge can only work with specific implementations. In this case, Abstract Factory can encapsulate these relations and hide the complexity from the client code.<br/>
+
+You can combine Builder with Bridge: the director class plays the role of the abstraction, while different builders act as implementations.<br/>
 
 ### Composite Pattern 
+
+Composite is a structural design pattern that lets you compose objects into tree structures and then work with these structures as if they were individual objects.
+
+#### Purpose
+
+For example, imagine that you have two types of objects: Products and Boxes. A Box can contain several Products as well as a number of smaller Boxes. These little Boxes can also hold some Products or even smaller Boxes, and so on.
+
+How to calculate price of the order?
+
+##### Solution
+
+Let both implement a same interface with getPrice() as abstract method.
+Product will tell its price while the boxes can internally run this method to getPrice of its contents.
+
+The greatest benefit of this approach is that you don’t need to care about the concrete classes of objects that compose the tree. You don’t need to know whether an object is a simple product or a sophisticated box. You can treat them all the same via the common interface.
+
+Composite pattern lets you implement stacking of geometric shapes in a graphical editor.
+
+```mermaid
+classDiagram
+class Graphic
+<<Interface>> Graphic
+
+
+class Dot
+class Circle
+
+Dot : +move()
+Dot : +draw()
+
+Graphic : +move()
+Graphic : +draw()
+
+class compoundGraphic {
+Graphic[] children
+
+move()
+draw() // Internally will handle draw for all children
+}
+
+Dot --|> Graphic
+compoundGraphic --|> Graphic
+Circle --|> Dot
+```
+
+##### Where to use
+
+* implement a tree-like object structure.
+* client should treat both simple and complex elements uniformly.
+
+##### Pros and Cons
+
+(+). You can work with complex tree structures more conveniently: use polymorphism and recursion to your advantage.
+ Open/Closed Principle.
+(+). You can introduce new element types into the app without breaking the existing code, which now works with the object tree.
+
+##### Comparison
+
+You can use Builder when creating complex Composite trees because you can program its construction steps to work recursively.
+
+Chain of Responsibility is often used in conjunction with Composite. In this case, when a leaf component gets a request, it may pass it through the chain of all of the parent components down to the root of the object tree.
+
+You can use Iterators to traverse Composite trees.
+
+You can use Visitor to execute an operation over an entire Composite tree.
+
+You can implement shared leaf nodes of the Composite tree as Flyweights to save some RAM.
+
+Composite and Decorator have similar structure diagrams since both rely on recursive composition to organize an open-ended number of objects.
+
+A Decorator is like a Composite but only has one child component. There’s another significant difference: Decorator adds additional responsibilities to the wrapped object, while Composite just “sums up” its children’s results.
+
+However, the patterns can also cooperate: you can use Decorator to extend the behavior of a specific object in the Composite tree.
+
+Designs that make heavy use of Composite and Decorator can often benefit from using Prototype. Applying the pattern lets you clone complex structures instead of re-constructing them from scratch.
+
+
 ### Decorator Pattern 
+
+attach new behaviors to objects by placing these objects inside special wrapper objects that contain the behaviors.
+
+####
+
+Use Aggregator/Composition instead of Inheritance.
+
 ### Facade Pattern 
 ### Flyweight Pattern 
 
