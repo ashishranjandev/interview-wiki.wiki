@@ -595,16 +595,95 @@ Designs that make heavy use of Composite and Decorator can often benefit from us
 
 attach new behaviors to objects by placing these objects inside special wrapper objects that contain the behaviors.
 
-####
+#### Problem
 
-Use Aggregator/Composition instead of Inheritance.
+Let us say we have notification service.
+Later we came up with multiple channels - e.g. sms, push, slack.
+But tomorrow we want more channels and we want more combination of notifications e.g. sms+email.
+
+The number of subclasses will increase rapidly.
+
+#### Solution
+
+Use Aggregator/Composition instead of Inheritance. 
+
+Create a wrapper class with wrapee as a field and the wrapper class still implements the wrapee interface.
+So we can call them in series.
+
+```java
+notifierStack1 = new Notifier()
+if (isSMS)
+notifierStack2 = new SMSDecorator(notifierStack1);
+if (isEmail)
+notifierStack3 = new EmailDecorator(notifierStack2);
+
+notifierStack3.send(); // This will send SMS and Email both
+```
+
+#### PsuedoCode
+
+```mermaid
+---
+title: Datasource Decorator PseudoCode
+---
+classDiagram
+
+
+class DataSource
+<<interface>> DataSource
+DataSource : +writeData()
+DataSource : +readData()
+
+class DataSourceBaseDecorator
+
+DataSource <|-- DataSourceBaseDecorator
+
+DataSourceBaseDecorator : +DataSource wrapee
+DataSourceBaseDecorator : +writeData()
+DataSourceBaseDecorator : +readData()
+
+class EncryptionDecorator
+EncryptionDecorator <|-- DataSourceBaseDecorator
+EncryptionDecorator : +writeData()
+EncryptionDecorator : +readData()
+
+note for EncryptionDecorator "writeData() would encrypt the data and then call writeData() of wrapee class"
+note for EncryptionDecorator "read() would decrypt the data and then call read() of wrapee class"
+
+class CompressionDecorator
+CompressionDecorator <|-- DataSourceBaseDecorator
+CompressionDecorator : +writeData()
+CompressionDecorator : +readData()
+
+```
+
+```java
+class Application is
+    method dumbUsageExample() is
+        source = new FileDataSource("somefile.dat")
+        source.writeData(salaryRecords)
+        // The target file has been written with plain data.
+
+        source = new CompressionDecorator(source)
+        source.writeData(salaryRecords)
+        // The target file has been written with compressed
+        // data.
+
+        source = new EncryptionDecorator(source)
+        // The source variable now contains this:
+        // Encryption > Compression > FileDataSource
+        source.writeData(salaryRecords)
+        // The file has been written with compressed and
+        // encrypted data.
+```
+
+#### When to use
+Use the pattern when it’s awkward or not possible to extend an object’s behavior using inheritance.
 
 ### Facade Pattern 
 ### Flyweight Pattern 
 
 fit more objects into the available amount of RAM by sharing common parts of state between multiple objects instead of keeping all of the data in each object.
-
-### Proxy Pattern
 
 #### Problem
 
@@ -620,6 +699,7 @@ Where does the extrinsic state move to? Some class should still store it, right?
 
 A more elegant solution is to create a separate context class that would store the extrinsic state along with reference to the flyweight object. This approach would require having just a single array in the container class.
 
+### Proxy Pattern
 
 # Behavioural
 
