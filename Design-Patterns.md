@@ -678,7 +678,15 @@ class Application is
 ```
 
 #### When to use
-Use the pattern when it’s awkward or not possible to extend an object’s behavior using inheritance.
+
+Use the Decorator pattern when you need to be able to assign extra behaviors to objects at runtime without breaking the code that uses these objects.<br/>
+Use the pattern when it’s awkward or not possible to extend an object’s behavior using inheritance.<br/>
+
+#### Pros 
+ You can extend an object’s behavior without making a new subclass.<br/>
+ You can add or remove responsibilities from an object at runtime.<br/>
+ You can combine several behaviors by wrapping an object into multiple decorators.<br/>
+ Single Responsibility Principle. You can divide a monolithic class that implements many possible variants of behavior into several smaller classes.
 
 ### Facade Pattern 
 ### Flyweight Pattern 
