@@ -21,8 +21,8 @@
 
 | Topic | Theory Done | Basic Questions | Popular Questions | Covered|
 |-|-|-|-|-|
-|Two Pointers| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
-|Sliding Window| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+|Two Pointers| :heavy_check_mark: | :heavy_check_mark:| :white_large_square: | :white_large_square: |
+|Sliding Window| :heavy_check_mark: | :heavy_check_mark:| :white_large_square: | :white_large_square: |
 |1-D Dynamic Programming| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 |2-D Dynamic Programming| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 |Greedy| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
