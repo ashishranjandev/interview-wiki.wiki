@@ -8,7 +8,7 @@
 | [Arrays](https://github.com/ashishranjandev/interview-wiki/wiki/Arrays)| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Hashing| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Stack| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
-| Binary Search| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
+| [Binary Search](https://github.com/ashishranjandev/interview-wiki/wiki/Binary-Search)| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Linked List| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Trees| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
 | Tries| :white_large_square: | :white_large_square:| :white_large_square: | :white_large_square: |
