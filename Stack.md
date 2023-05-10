@@ -10,3 +10,13 @@ So Iterate the given list of elements one by one :<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1. Stack is not empty<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2. Stack’s top is bigger than the element to be inserted.<br/>
      Then push the element into the stack.<br/>
+
+```
+Consider an array Arr[] = {1, 4, 5, 3, 12, 10}
+For i = 0: stk = {1}
+For i = 1: stk = {1, 4}
+For i = 2: stk = {1, 4, 5}
+For i = 3: stk = {1, 3}  [pop 4 and 5 as 4 > 3 and 5 > 3]
+For i = 4: stk = {1, 3, 12}
+For i = 5: stk = {1, 3, 10} [pop 12 as 12 > 10] 
+```
