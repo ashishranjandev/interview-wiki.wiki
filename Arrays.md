@@ -241,6 +241,36 @@ private String getCode(int[] valCodeArr) {
 }
 ```
 
+
+### More questions
+
+1 Maximum and Minimum Element in an Array
+2 Reverse the Array
+3 Maximum-Subarray
+4 Contains Duplicate
+5 Chocolate Distribution Problem
+6 Search in Rotated Sorted Array
+7 Next Permutation
+8 Best time to Buy and Sell Stock
+9 Repeat and Missing Number Array
+10 Kth-Largest Element in an Array
+11 Trapping Rain Water
+12 Product of Array Except Self
+13 Maximum Product Subarray
+14 Find Minimum in Rotated Sorted Array
+15 Find Pair with Sum in Sorted & Rotated Array
+16 3Sum
+17 Container With Most Water
+18 Given Sum Pair
+19 Kth - Smallest Element
+20 Merge Overlapping Intervals
+21 Find Minimum Number of Merge Operations to Make an Array Palindrome
+22 Given an Array of Numbers Arrange the Numbers to Form the Biggest Number
+22 Space Optimization Using Bit Manipulations
+23 Subarray Sum Divisible K
+24 Print all Possible Combinations of r Elements in a Given Array of Size n
+25 Mo's Algorithm
+
 ## Two Pointers
 
 Points to consider
