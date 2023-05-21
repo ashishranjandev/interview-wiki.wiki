@@ -250,3 +250,5 @@ Points to consider
 * How to move
 * When to stop
 
+## Sliding Window
+
