@@ -271,14 +271,5 @@ private String getCode(int[] valCodeArr) {
 24 Print all Possible Combinations of r Elements in a Given Array of Size n
 25 Mo's Algorithm
 
-## Two Pointers
 
-Points to consider
-
-* Physiscal Significance of the pointers
-* How to initialise
-* How to move
-* When to stop
-
-## Sliding Window
 
