@@ -240,6 +240,29 @@ private String getCode(int[] valCodeArr) {
     return sb.toString();
 }
 ```
+## Questions from EPI
+
+### Dutch National Flag Problem
+### Increment and arbitrary-precision Integer
+### Multiply two arbitrary-precision Integers
+### Advancing through an array
+### Delete duplicates from a sorted array
+### Buy and sell a stock once
+### Buy and sell a stock twice
+### Enumerate all Primes to n
+### Permute the elements of an array
+### Compute the next permutatuin
+### Sample offline data
+### Sample Online Data
+### Compute a random permutatuin
+### Compute a random subset
+### Generate non-uniform random numbers
+### The Sudoku Checker problem
+### Compute Spiral Ordering of a 2D Array
+### Rotate a 2D Array
+### Compute rows in Pascal Triangle
+
+
 
 
 ### More questions
