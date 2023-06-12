@@ -237,39 +237,29 @@ public TreeNode invertTree(TreeNode root) {
 
 ```java
 
-    /**
-     * Recursively do a Depth-first search.
-     * If the tree is empty then return 0
-     * Otherwise, do the following
-     *  Get the max depth of the left subtree recursively  i.e. call maxDepth( tree->left-subtree)
-     *  Get the max depth of the right subtree recursively  i.e. call maxDepth( tree->right-subtree)
-     *  Get the max of max depths of left and right subtrees and add 1 to it for the current node.
-     *  max_depth = max(max dept of left subtree,  max depth of right subtree) + 1
-     * return max_depth.
-     *
-     * @param root
-     * @return
-     */
-    public int maxDepth(TreeNode root) {
-        if (root == null) {
-            return 0;
-        } else {
-            int lDepth = maxDepth(root.left);
-            int rDepth = maxDepth(root.left);
-
-            return Math.max(lDepth, rDepth);
-        }
-    }
+/**
+* Recursively do a Depth-first search.
+* If the tree is empty then return 0
+* Otherwise, do the following
+*  Get the max depth of the left subtree recursively  i.e. call maxDepth( tree->left-subtree)
+*  Get the max depth of the right subtree recursively  i.e. call maxDepth( tree->right-subtree)
+*  Get the max of max depths of left and right subtrees and add 1 to it for the current node.
+*  max_depth = max(max dept of left subtree,  max depth of right subtree) + 1
+* return max_depth.
+*
+* @param root
+* @return
+*/
 public int maxDepth(TreeNode root) {
-        if (root == null) {
-            return 0;
-        } else {
-            int lDepth = maxDepth(root.left);
-            int rDepth = maxDepth(root.left);
+    if (root == null) {
+        return 0;
+    } else {
+        int lDepth = maxDepth(root.left);
+        int rDepth = maxDepth(root.left);
 
-            return Math.max(lDepth, rDepth);
-        }
+        return Math.max(lDepth, rDepth);
     }
+}
 
 public int maxDepth(TreeNode root) {
     if (root == null) {
@@ -337,6 +327,28 @@ public int diameterOfBinaryTree(TreeNode root) {
     }
     return overallNodeMax;
     
+}
+
+
+/**
+* The diameter of a tree T is the largest of the following quantities:
+*  the diameter of T’s left subtree.
+*  the diameter of T’s right subtree.
+*  the longest path between leaves that goes through the root of T (this can be computed from the heights of the
+*  subtrees of T)
+*
+* @param root
+* @return
+*/
+public int diameterOfBinaryTree(TreeNode root) {
+    if (root == null) {
+        return 0;
+    } else {
+        int ldiameter = diameterOfBinaryTree(root.left);
+        int rdiameter = diameterOfBinaryTree(root.right);
+
+        return Math.max(Math.max(ldiameter, rdiameter), maxDepth(root.left) + maxDepth(root.right) + 1);
+    }
 } 
 ```
 
