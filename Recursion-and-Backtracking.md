@@ -173,7 +173,7 @@ class Solution {
 }
 ```
 
-Combination Sum
+### Combination Sum
 
 Given an array of distinct integers candidates and a target integer target, return a list of all unique combinations of candidates where the chosen numbers sum to target. You may return the combinations in any order.
 
@@ -218,7 +218,7 @@ class Solution {
 }
 ```
 
-Permutations
+### Permutations
 
 Given an array nums of distinct integers, return all the possible permutations. You can return the answer in any order.
 
@@ -230,3 +230,103 @@ Explanation:
 7 is a candidate, and 7 = 7.
 These are the only two combinations.
 ```
+
+### Subsets II
+
+Given an integer array nums that may contain duplicates, return all possible 
+subsets (the power set).
+
+The solution set must not contain duplicate subsets. Return the solution in any order.
+```
+Input: nums = [1,2,2]
+Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
+```
+
+```java
+class Solution {
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> subsets = new ArrayList<>();
+        Arrays.sort(nums);
+        getSubsets(0, nums, new ArrayList<>(), subsets);
+        return subsets;
+    }
+
+
+    void getSubsets(int start, int[] originalArray, List<Integer> tempList, List<List<Integer>> answer) {
+        answer.add(new ArrayList<>(tempList));
+        for (int i = start; i < originalArray.length; i++) {
+
+            // Do not pick if the elements are same
+            if (i > start && originalArray[i] == originalArray[i - 1]) {
+                continue;
+            }
+            tempList.add(originalArray[i]);
+            getSubsets(i + 1, originalArray, tempList, answer);
+            tempList.remove(tempList.size() - 1);
+        }
+    }
+}
+```
+### Combination Sum II
+
+Given a collection of candidate numbers (candidates) and a target number (target), find all unique combinations in candidates where the candidate numbers sum to target.
+
+Each number in candidates may only be used once in the combination.
+
+Note: The solution set must not contain duplicate combinations.
+
+```
+Input: candidates = [10,1,2,7,6,1,5], target = 8
+Output: 
+[
+[1,1,6],
+[1,2,5],
+[1,7],
+[2,6]
+]
+```
+
+```java
+class Solution {
+    
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(candidates);
+        findCombinations(0, candidates, target, ans, new ArrayList<>());
+        return ans;
+    }
+
+
+    private void findCombinations(int ind, int[] arr, int target, List<List<Integer>> ans, List<Integer> ds) {
+        if(target == 0) {
+            ans.add(new ArrayList<>(ds));
+            return;
+        }
+
+        for(int i = ind; i < arr.length;i++) {
+            if(i > ind && arr[i] == arr[i-1]) continue;
+            if(arr[i]>target) break;
+
+            ds.add(arr[i]);
+            findCombinations(i+1, arr, target - arr[i], ans, ds);
+            ds.remove(ds.size() - 1);
+        }
+    }
+}
+```
+
+### Word Search
+
+Given an m x n grid of characters board and a string word, return true if word exists in the grid.
+
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+
+```
+Input: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
+Output: true
+```
+![sample](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
+
+### [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
+### [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
+### [N Queens](https://leetcode.com/problems/n-queens/)
