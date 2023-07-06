@@ -327,6 +327,154 @@ Output: true
 ```
 ![sample](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
 
+```java
+public boolean exist(char[][] board, String word) {
+        Set<BoardPosition> boardPositionSet = new HashSet<>();
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[0].length; col++) {
+                if (wordExists(row, col, 0, boardPositionSet, board, word.toCharArray())) {
+                    return true;
+                }
+            }
+        }
+        return wordExists(0,0, 0, boardPositionSet, board, word.toCharArray());
+    }
+
+    public boolean wordExists(int row, int column, int indexInWord, Set<BoardPosition> boardPositionSet,
+                              char[][] board, char[] word) {
+        if (indexInWord >= word.length) {
+            return true;
+        }
+        if (row < 0
+                || column < 0
+                || row >= board.length
+                || column >= board[0].length
+                || board[row][column] != word[indexInWord]
+                || boardPositionSet.contains(new BoardPosition(row, column))) {
+            return  false;
+        }
+        boardPositionSet.add(new BoardPosition(row, column));
+        boolean response = wordExists(row + 1, column, indexInWord + 1, boardPositionSet, board, word)
+                            || wordExists(row - 1, column, indexInWord + 1, boardPositionSet, board, word)
+                            || wordExists(row, column + 1, indexInWord + 1, boardPositionSet, board, word)
+                            || wordExists(row, column - 1, indexInWord + 1, boardPositionSet, board, word);
+        boardPositionSet.remove(new BoardPosition(row, column));
+        return response;
+    }
+
+    class BoardPosition {
+        int rowNum;
+        int colNum;
+
+        BoardPosition(int rowNum, int colNum) {
+            this.rowNum = rowNum;
+            this.colNum = colNum;
+        }
+
+        @Override public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            BoardPosition that = (BoardPosition) o;
+            return rowNum == that.rowNum && colNum == that.colNum;
+        }
+
+        @Override public int hashCode() {
+            return Objects.hash(rowNum, colNum);
+        }
+    }
+```
+
 ### [Palindrome Partitioning](https://leetcode.com/problems/palindrome-partitioning/)
+
+Given a string s, partition s such that every 
+substring
+ of the partition is a 
+palindrome
+. Return all possible palindrome partitioning of s.
+
+```
+Input: s = "aab"
+Output: [["a","a","b"],["aa","b"]]
+```
+
+```
+Input: s = "a"
+Output: [["a"]]
+```
+
+```java
+    public List<List<String>> partition(String s) {
+        List<List<String>> answerArray = new ArrayList<>();
+        getPartitions(s, 0, new ArrayList<>(), answerArray);
+        return answerArray;
+    }
+
+    public void getPartitions(String s, int i, List<String> tempList, List<List<String>> answer) {
+        if (i >= s.length()) {
+            answer.add(new ArrayList<>(tempList));
+        }
+        for (int j = i; j < s.length(); j++) {
+            if (isPalindrome(i, j, s)) {
+                tempList.add(s.substring(i, j + 1));
+                getPartitions(s, j + 1, tempList, answer);
+                tempList.remove(tempList.size() - 1);
+            }
+        }
+    }
+
+    public static boolean isPalindrome(int i, int j, String A) {
+        if (i >= j) {
+            return true;
+        }
+
+        if (A.charAt(i) != A.charAt(j)) {
+            return false;
+        }
+        return isPalindrome(i + 1, j - 1, A);
+    }
+```
+
 ### [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
+
+```
+Input: digits = "23"
+Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+```
+```
+Input: digits = "2"
+Output: ["a","b","c"]
+```
+
+```java
+public List<String> letterCombinations(String digits) {
+        if("".equals(digits)) {
+            return new ArrayList<>(0);
+        }
+
+        List<String> answer = new ArrayList<>();
+        Map<Character, String> values = new HashMap<>();
+        values.put('2', "abc");
+        values.put('3', "def");
+        values.put('4', "ghi");
+        values.put('5', "jkl");
+        values.put('6', "mno");
+        values.put('7', "pqrs");
+        values.put('8', "tuv");
+        values.put('9', "wxyz");
+
+        getLetterCombinations(0, digits, values, "", answer);
+        return answer;
+    }
+
+    public void getLetterCombinations(int i, String digits, Map<Character, String> values,
+                                      String tempString, List<String> answer) {
+        if (tempString.length() == digits.length()) {
+            answer.add(tempString);
+            return;
+        }
+        for (char c : values.get(digits.charAt(i)).toCharArray()) {
+            getLetterCombinations(i + 1, digits, values, tempString + c, answer);
+        }
+    }
+```
 ### [N Queens](https://leetcode.com/problems/n-queens/)
