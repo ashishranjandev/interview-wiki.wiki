@@ -218,6 +218,36 @@ Explanation:
 These are the only two combinations.
 ```
 
+
+```mermaid
+graph TD
+      R[.]-->|1|RL[2]
+      R[.]-->|Not add 2 at all|RR[Empty]
+
+      RL-->|2|RLL[2,2]
+      RL-->|Empty|RLR[2]
+
+      RLL-->|3|RLLL[2,2,2]
+      RLL-->|Empty|RLLR[2,2]
+
+      RLLR-->|3|RLLRL[2,2,3]
+      RLLR-->|Empty|RLLRR[2,2]
+
+      RLR-->|3|RLRL[2,3]
+      RLR-->|Empty|RLRR[2]
+
+
+      RR-->|3|RRL[3]
+      RR-->|Not add 3 at all|RRR[Empty]
+
+      RRR-->|Add 3|RRRL[3]
+      RRR-->|Empty|RRRR[Empty]
+
+      RRRR-->|7|RRRRL[7]
+      RRRR-->|Not add 7 at all|RRRRR[Empty]
+```
+
+
 ```java
 class Solution {
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
