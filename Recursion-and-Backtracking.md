@@ -148,6 +148,32 @@ The solution set must not contain duplicate subsets. Return the solution in any 
 Input: nums = [1,2,3]
 Output: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]
 ```
+#### Decision Tree
+
+```mermaid
+graph TD
+      R[.]-->|1|RL[1]
+      R[.]-->|Empty|RR[Empty]
+
+      RL-->|2|RLL[1,2]
+      RL-->|Empty|RLR[1]
+
+      RLL-->|3|RLLL[1,2,3]
+      RLL-->|Empty|RLLR[1,2]
+
+      RLR-->|3|RLRL[1,3]
+      RLR-->|Empty|RLRR[1]
+
+
+      RR-->|2|RRL[2]
+      RR-->|Empty|RRR[Empty]
+
+      RRL-->|3|RRLL[2,3]
+      RRL-->|Empty|RRLR[2]
+
+      RRR-->|3|RRRL[3]
+      RRR-->|Empty|RRRR[Empty]
+```
 
 ```java
 class Solution {
@@ -435,6 +461,12 @@ Output: [["a"]]
 ```
 
 ### [Letter Combinations of a Phone Number](https://leetcode.com/problems/letter-combinations-of-a-phone-number/)
+
+Given a string containing digits from 2-9 inclusive, return all possible letter combinations that the number could represent. Return the answer in any order.
+
+A mapping of digits to letters (just like on the telephone buttons) is given below. Note that 1 does not map to any letters.
+
+![sample](https://assets.leetcode.com/uploads/2022/03/15/1200px-telephone-keypad2svg.png)
 
 ```
 Input: digits = "23"
