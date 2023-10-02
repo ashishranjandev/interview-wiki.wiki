@@ -697,8 +697,8 @@ public List<List<String>> solveNQueens(int n) {
     return result;
 }
 
-private void getNQueenSolution(int rowNum, char[][] board, Set<Integer> columnsSet, Set<Integer> positiveDiag,
-                               Set<Integer> negativeDiag, List<List<String>> result) {
+private void getNQueenSolution(int rowNum, char[][] board, Set<Integer> columnsSet, 
+       Set<Integer> positiveDiag, Set<Integer> negativeDiag, List<List<String>> result) {
     if (rowNum == board.length) {
         List<String> resultCopy = new ArrayList<>();
         for (int i = 0; i < board.length; i++) {
@@ -708,7 +708,8 @@ private void getNQueenSolution(int rowNum, char[][] board, Set<Integer> columnsS
     }
 
     for (int col = 0; col < board[0].length; col++) {
-        if (!columnsSet.contains(col) && !positiveDiag.contains(rowNum + col) && !negativeDiag.contains(rowNum - col)) {
+        if (!columnsSet.contains(col) && !positiveDiag.contains(rowNum + col) 
+                   && !negativeDiag.contains(rowNum - col)) {
             columnsSet.add(col);
             positiveDiag.add(rowNum + col);
             negativeDiag.add(rowNum - col);
