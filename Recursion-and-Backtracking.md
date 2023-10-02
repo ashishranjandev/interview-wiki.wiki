@@ -298,6 +298,68 @@ Input: nums = [1,2,2]
 Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
 ```
 
+Naive approach is to go to every element and make 2 decision branches.
+* To include the current value
+* Not include the current value
+
+
+```mermaid
+graph TD
+      R[.]-->|1|RL[1]
+      R[.]-->|EMPTY|RR[EMPTY]
+      RL[1]-->|2|RLL[1,2]
+
+      RLL[1,2]-->|2|RLLL[1,2,2]
+
+      RL[1]-->|EMPTY|RLR[1]
+
+      RLR[1]-->|EMPTY|RLRL[1]
+      RLR[1]-->|2|RLRR[1,2]
+      RLL[1,2]-->|EMPTY|RLLR[1,2]
+
+      RLLR-->Message[We got Duplicate]
+      RLRR-->Message[We got Duplicate]
+```
+Proper approach is to go to every element and make 2 decision branches.
+* To include the current value
+* Not include the current value
+
+We need to sort the array in order to get the view of duplicates.
+Since overall time complexity is  - n * 2^n. Additional O(n log n) is not significant.
+
+If the current element is same as previous element we should skip it to avoid duplicates.
+So if 1st 2 is picked, 2nd 2 will also be picked.
+However if the 1st 2 is skipped the 2nd 2 will also be skipped.
+
+```mermaid
+graph TD
+      O[.]-->|1|OL[1]
+      O[.]-->|EMPTY|OR[EMPTY]
+      OL[1]-->|2|OLL[1,2]
+
+      OLL[1,2]-->|2|OLLL[1,2,2]
+
+      OL[1]-->|EMPTY|OLR[1]
+
+      OLR[1]-->|EMPTY|OLRL[1]
+      OLR[1]-->|"3<br>Both 2 will be skipped"|OLRR[1,3]
+      OLL[1,2]-->|EMPTY|OLLR[1,2]
+
+      OLLL[1,2,2]-->|3|OLLLL[1,2,2,3]
+      OLLL[1,2,2]-->|EMPTY|OLLLR[1,2,2]
+
+      OLLR[1,2]-->|3|OLLRL[1,2,3]
+      OLLR[1,2]-->|EMPTY|OLLRR[1,2]
+
+      OR[EMPTY]-->|2|ORL[2]
+      OR[EMPTY]-->|EMPTY|ORR[EMPTY]
+
+      ORL[2]-->|2|ORLL[2,2]
+      ORL[2]-->|EMPTY|ORLR[2]
+      ORR[EMPTY]-->|"3<br>Both 2 will be skipped"|ORRL["3"]
+      ORR[EMPTY]-->|EMPTY|ORRR["EMPTY"]
+```
+
 ```java
 class Solution {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
