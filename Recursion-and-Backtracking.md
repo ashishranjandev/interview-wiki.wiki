@@ -404,6 +404,9 @@ Output:
 ]
 ```
 
+We need to apply the same logic as Subsets with Duplicates.
+We will sort the input array and <br/> when the adjacent numbers are same .. skip them.
+
 ```java
 class Solution {
     
@@ -437,13 +440,29 @@ class Solution {
 
 Given an m x n grid of characters board and a string word, return true if word exists in the grid.
 
-The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighbouring. The same letter cell may not be used more than once.
 
 ```
 Input: board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
 Output: true
 ```
 ![sample](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
+
+We need to do to **recursive backtracking** or **DFS**.<br/>
+
+If we are out of characters in word .. we have an answer.
+
+For every character let us look at their neighbours to find if we can get the next character of word.
+* Do word exist in row - 1, col
+* Do word exist in row + 1, col
+* Do word exist in row, col - 1
+* Do word exist in row, col + 1
+
+We need to skip  .. neighbours where 
+* row < 0
+* column < 0
+* character in [row][column] is not equal to the character in word
+* we have already visited the row column - Need a Set to keep track.
 
 ```java
 public boolean exist(char[][] board, String word) {
@@ -520,6 +539,25 @@ Input: s = "a"
 Output: [["a"]]
 ```
 
+We would partition it in every way possible.
+We would check if the list is partitioned and if partitioned we would add it to the answer.
+
+Decision Tree
+
+```mermaid
+graph TD
+      O[aab]-->A[a]
+      O[aab]-->AA[aa]
+      O[aab]-->AAB[<s>X aab X<s>]
+      
+      A[a]-->A,A[a]
+      A[a]-->A,AB[<s>X ab X</s>]
+
+      AA[aa]-->AA,B[b]
+
+      A,A[a]-->A,A,A[b]
+```
+
 ```java
     public List<List<String>> partition(String s) {
         List<List<String>> answerArray = new ArrayList<>();
@@ -568,6 +606,31 @@ Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
 Input: digits = "2"
 Output: ["a","b","c"]
 ```
+Let see the decision tree
+
+```mermaid
+graph TD
+      O[.]-->|2|A[a]
+      O[.]-->|2|B[b]
+      O[.]-->|2|C[c]
+
+      A[a]-->|3|AD[d]
+      A[a]-->|3|AE[e]
+      A[a]-->|3|AF[f]
+
+      B[b]-->|3|BD[d]
+      B[b]-->|3|BE[e]
+      B[b]-->|3|BF[f]
+      
+      C[c]-->|3|CD[d]
+      C[c]-->|3|CE[e]
+      C[c]-->|3|CF[f]
+
+      O ~~~|"Input Numbers:<br>2 3"| O
+      O ~~~|"2 - a,b,c <br> 3 - d,e,f"| O
+```
+
+Time Complexity - **O(4^n)**
 
 ```java
 public List<String> letterCombinations(String digits) {
@@ -602,3 +665,62 @@ public List<String> letterCombinations(String digits) {
     }
 ```
 ### [N Queens](https://leetcode.com/problems/n-queens/)
+
+The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other.
+
+Given an integer n, return all distinct solutions to the n-queens puzzle. You may return the answer in any order.
+
+Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space, respectively.
+
+![sample](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
+
+Input: n = 4
+Output: [[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]
+Explanation: There exist two distinct solutions to the 4-queens puzzle as shown above
+
+```java
+public List<List<String>> solveNQueens(int n) {
+    List<List<String>> result = new ArrayList<>();
+    Set<Integer> columnsSet = new HashSet<>();
+    Set<Integer> positiveDiag = new HashSet<>();
+    Set<Integer> negativeDiag = new HashSet<>();
+
+    char[][] board = new char[n][n];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            board[i][j] = '.';
+        }
+    }
+
+    getNQueenSolution(0, board, columnsSet, positiveDiag, negativeDiag, result);
+
+    return result;
+}
+
+private void getNQueenSolution(int rowNum, char[][] board, Set<Integer> columnsSet, Set<Integer> positiveDiag,
+                               Set<Integer> negativeDiag, List<List<String>> result) {
+    if (rowNum == board.length) {
+        List<String> resultCopy = new ArrayList<>();
+        for (int i = 0; i < board.length; i++) {
+            resultCopy.add(String.valueOf(board[i]));
+        }
+        result.add(resultCopy);
+    }
+
+    for (int col = 0; col < board[0].length; col++) {
+        if (!columnsSet.contains(col) && !positiveDiag.contains(rowNum + col) && !negativeDiag.contains(rowNum - col)) {
+            columnsSet.add(col);
+            positiveDiag.add(rowNum + col);
+            negativeDiag.add(rowNum - col);
+            board[rowNum][col] = 'Q';
+
+            getNQueenSolution(rowNum + 1, board, columnsSet, positiveDiag, negativeDiag, result);
+
+            columnsSet.remove(col);
+            positiveDiag.remove(rowNum + col);
+            negativeDiag.remove(rowNum - col);
+            board[rowNum][col] = '.';
+        }
+    }
+}
+```
