@@ -98,3 +98,75 @@ public int climbStairs(int n) {
     return one;
 }
 ```
+
+## [Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/)
+
+You are given an integer array cost where cost[i] is the cost of ith step on a staircase. Once you pay the cost, you can either climb one or two steps.
+
+You can either start from the step with index 0, or the step with index 1.
+Return the minimum cost to reach the top of the floor.
+
+Input: cost = [10,15,20] <br/>
+Output: 15 <br/>
+Explanation: You will start at index 1. <br/>
+- Pay 15 and climb two steps to reach the top. <br/>
+The total cost is 15. <br/>
+
+Input: cost = [1,100,1,1,1,100,1,1,100,1] <br/>
+Output: 6 <br/>
+Explanation: You will start at index 0.<br/>
+
+- Pay 1 and climb two steps to reach index 2.<br/>
+- Pay 1 and climb two steps to reach index 4.<br/>
+- Pay 1 and climb two steps to reach index 6.<br/>
+- Pay 1 and climb one step to reach index 7.<br/>
+- Pay 1 and climb two steps to reach index 9.<br/>
+- Pay 1 and climb one step to reach the top.<br/>
+
+The total cost is 6.<br/>
+
+```mermaid
+graph TD
+      O[0]-->|10|01[1]
+      O[0]-->|10|02[2]
+
+
+      01[1]-->|15|012[2]
+      01[1]-->|15|013[3]
+
+      02[2]-->|20|023[3]
+      023 ~~~|"Total cost of this path<br/>30"| 023
+
+      013 ~~~|"Total cost of this path<br/>25"| 013
+
+      012[1]-->|20|0123[2]
+      
+
+      0123 ~~~|"Total cost of this path<br/>45"| 0123
+```
+
+#### Bottom up
+
+We need to add an extra element to the array.
+We need to go from right to left and keep filling the cost. 
+
+cost[i] += Math.min(cost[i+1], cost[i+2]);
+
+|0|1|2|3|
+|-|-|-|-|
+|25|15|20|0|
+
+```java
+  public int minCostClimbingStairs(int[] cost) {
+      int min = cost[cost.length - 2] + cost[cost.length - 1];
+      for (int i = cost.length - 2; i >= 0; i--) {
+          if (i != cost.length - 2) {
+              cost[i] += Math.min(cost[i+1], cost[i+2]);
+          }
+          if (cost[i] < min) {
+              min = cost[i];
+          }
+      }
+      return Math.min(cost[0], cost[1]);
+  }
+```
