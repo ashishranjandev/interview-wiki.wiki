@@ -212,10 +212,11 @@ rob[0:n] = Max(arr[0] + rob[2:n], rob[1:n])
 This is called **recurrence relationship**.
 
 Creating the array which contains max, we can rob till this point.
+We can just modify the existing array to store these values.
 |0|1|2|3|
 |-|-|-|-|
 |1|2|4|4|
-We can just modify the existing array to store these values.
+
 
 ```python
 class Solution:
