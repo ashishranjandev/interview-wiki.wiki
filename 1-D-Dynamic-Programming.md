@@ -247,3 +247,137 @@ class Solution {
 }
 ```
 
+## [Coin Change](https://leetcode.com/problems/coin-change/)
+
+You are given an integer array coins representing coins of different denominations and an integer amount representing a total amount of money.<br/>
+Return the fewest number of coins that you need to make up that amount. <br/>
+If that amount of money cannot be made up by any combination of the coins, return -1. <br/>
+
+You may assume that you have an infinite number of each kind of coin.
+
+Example 1:
+
+> Input: coins = [1,2,5], amount = 11<br/>
+> Output: 3<br/>
+> Explanation: 11 = 5 + 5 + 1<br/>
+
+Example 3:
+
+> Input: coins = [1], amount = 0 <br/>
+> Output: 0
+
+**Can we try greedy solution?**
+
+We can have coins = [5,4,3,1] and target - 7 <br/>
+If we become greedy and try to solve using 5, we would end up with 3 coins i.e. 5,1,1
+
+We can try **DFS - Backtracking**
+
+
+We can have coins = [5,4,3,1] and target - 7 <br/>
+We can do bottom up as well.<br/>
+We would calculate the number of coins, given we pick each coin.<br/>
+Since for 1, n-3 would become negative, we ignore those values in min expression i.e.
+if the target is 4 there is no point picking coin 5.
+
+```
+DP[n] = Math.min(1 + DP[n - 1], 1 + DP[n - 3], 1 + DP[n - 4], 1 + DP[n -5])
+```
+
+
+|0|1|2|3|4|5|
+|-|-|-|-|-|-|
+|8|5|3|2|1|1|
+
+|Target|Expression|Value|
+|-|-|-|
+|DP[0]| 0 | 0|
+|DP[1]| Math.min(1 + DP[0]) | 1|
+|DP[2]| Math.min(1 + DP[1]) | 2|
+|DP[3]| Math.min(1 + DP[2], 1 + DP[0]) | 1|
+|DP[4]| Math.min(1 + DP[3], 1 + DP[1], 1 + DP[0]) | 1|
+|DP[5]| Math.min(1 + DP[4], 1 + DP[2], 1 + DP[3], 1 + DP[0]) | 1|
+|DP[6]| Math.min(1 + DP[5], 1 + DP[3], 1 + DP[2], 1 + DP[1]) | 1|
+|DP[7]| Math.min(1 + DP[6], 1 + DP[4], 1 + DP[3], 1 + DP[2]) | 1|
+
+```java
+public int coinChange(int[] coins, int amount) {
+    int[] solutionArray = new int[amount + 1];
+    solutionArray[0] = 0;
+    int defaultValue = amount + 1;
+
+    for (int targetIndex = 1; targetIndex < amount + 1; targetIndex++) {
+        int minForTarget = defaultValue;
+        for (int coinIndex = 0; coinIndex< coins.length; coinIndex++) {
+            if (coins[coinIndex] <= targetIndex) {
+                int coinUsingcoinAtCoinIndex = 1 + solutionArray[targetIndex - coins[coinIndex]];
+                if (coinUsingcoinAtCoinIndex < minForTarget) {
+                    minForTarget = coinUsingcoinAtCoinIndex;
+                }
+            }
+        }
+        solutionArray[targetIndex] = minForTarget;
+    }
+    return (solutionArray[amount] != defaultValue) ? solutionArray[amount] : -1;
+}
+```
+
+## [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+
+Given an integer array nums, find a 
+subarray
+ that has the largest product, and return the product.
+
+The test cases are generated so that the answer will fit in a 32-bit integer.
+
+Example 1:
+
+> Input: nums = [2,3,-2,4] <br/>
+> Output: 6<br/>
+> Explanation: [2,3] has the largest product 6.<br/>
+
+Example 2:
+
+> Input: nums = [-2,0,-1]<br/>
+> Output: 0<br/>
+> Explanation: The result cannot be 2, because [-2,-1] is not a subarray.<br/>
+
+We need to traverse over the array and keep track of max and min till now as the -ve value would flip the value.
+
+|Index|0|1|2|3|
+|-|-|-|-|-|
+|nums|2|3|-2|4|
+|Max till now|2|6|6|6|
+|Min till now|2|6|-12|-48|
+
+Max till now = 
+If we encounter **0**, We need to reset max and min to 1.
+
+```java
+
+```
+
+## [Word Break](https://leetcode.com/problems/word-break/)
+
+Given a string s and a dictionary of strings wordDict, return true if s can be segmented into a space-separated sequence of one or more dictionary words.
+
+Note that the same word in the dictionary may be reused multiple times in the segmentation.
+
+Example 1:
+
+> Input: s = "leetcode", wordDict = ["leet","code"] <br/>
+> Output: true<br/>
+> Explanation: Return true because "leetcode" can be segmented as "leet code".<br/>
+
+Example 2:
+
+> Input: s = "applepenapple", wordDict = ["apple","pen"]<br/>
+> Output: true<br/>
+> Explanation: Return true because "applepenapple" can be segmented as "apple pen apple".<br/>
+> Note that you are allowed to reuse a dictionary word.<br/>
+
+Example 3:
+
+> Input: s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]<br/>
+> Output: false<br/>
+
