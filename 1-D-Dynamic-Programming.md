@@ -350,11 +350,37 @@ We need to traverse over the array and keep track of max and min till now as the
 |Max till now|2|6|6|6|
 |Min till now|2|6|-12|-48|
 
-Max till now = 
+```
+Max till now = Math.max(curr * maxTillNow, curr * minTillNow, curr);
+Min till now = Math.min(curr * maxTillNow, curr * minTillNow, curr);
+```
 If we encounter **0**, We need to reset max and min to 1.
 
 ```java
+    public int maxProduct(int[] nums) {
+        int answer = Integer.MIN_VALUE;
+        for (int num : nums) {
+            if (num > answer) {
+                answer = num;
+            }
+        }
+        int currentMax = 1;
+        int currentMin = 1;
 
+        for (int num : nums) {
+            if (num == 0) {
+                currentMax = 1;
+                currentMin = 1;
+            }
+            int tempMax = currentMax;
+            currentMax = Math.max(num * currentMax, Math.max(num * currentMin, num));
+            currentMin = Math.min(num * tempMax, Math.min(num * currentMin, num));
+            if (currentMax > answer) {
+                answer = currentMax;
+            }
+        }
+        return answer;
+    }
 ```
 
 ## [Word Break](https://leetcode.com/problems/word-break/)
