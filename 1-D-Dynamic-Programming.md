@@ -407,3 +407,56 @@ Example 3:
 > Input: s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]<br/>
 > Output: false<br/>
 
+Instead of looking up in the input string in dictionary, we will lookup dictionary in the string.
+
+```mermaid
+graph TD
+      O[i=0]-->O1["neet"]
+      O[i=0]-->O2["leet"]
+      O[i=0]-->O3["code"]
+
+      O1["neet"]-->|i=4|O11["neet"]
+      O1["neet"]-->|i=4|O12["leet"]
+      O1["neet"]-->|i=4|O13["code"]
+
+      O ~~~|"Dictionary<ul><li>neet</li><li>leet</li><li>code</li></ul>"| O
+      O ~~~|"Input String<br/>neetcode"| O
+      O13 ~~~|"This will return<br/>true"| O13
+
+classDef strikeThrough fill:#ffcccc,stroke:#f00,stroke-width:2px,text-decoration:line-through;
+class O2 strikeThrough;
+class O3 strikeThrough;
+class O11 strikeThrough;
+class O12 strikeThrough;
+```
+
+We can do a bottom up approach
+
+|Array|dp[0]|dp[1]|dp[2]|dp[3]|dp[4]|dp[5]|dp[6]|dp[7]|dp[8]|
+|-|-|-|-|-|-|-|-|-|-|
+|Expression|true && dp[4]|false|false|false| true && dp[8]| false|false|false|true|
+|Value|true|false|false|false|true|false|false|false|true|
+
+```java
+public boolean wordBreak(String s, List<String> wordDict) {
+    boolean[] dpArray = new boolean[s.length() + 1];
+    // Base Condition
+    dpArray[s.length()] = true;
+
+    // Starting the array from rear
+    for (int i = s.length(); i >=0; i--) {
+        for (String word : wordDict) {
+            if (s.length() >= i + word.length() && s.substring(i, i + word.length()).equals(word)) {
+                // If word is matching, check if the path reaches till end
+                dpArray[i] = dpArray[i + word.length()];
+                // If the path is there, just mark the current value as true and move to prev character
+                if (dpArray[i]) {
+                    break;
+                }
+            }
+        }
+    }
+    return dpArray[0];
+}
+```
+
