@@ -460,3 +460,50 @@ public boolean wordBreak(String s, List<String> wordDict) {
 }
 ```
 
+## [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
+
+Given an integer array nums, return the length of the longest strictly increasing 
+subsequence.
+
+Example
+> Input: nums = [10,9,2,5,3,7,101,18]<br/>
+> Output: 4<br/>
+> Explanation: The longest increasing subsequence is [2,3,7,101], therefore the length is 4.<br/>
+
+Example
+> Input: nums = [0,1,0,3,2,3]<br/>
+> Output: 4<br/>
+
+Example
+> Input: nums = [7,7,7,7,7,7,7]
+> Output: 1
+
+```mermaid
+```
+
+|i|0|1|2|3|
+|-|-|-|-|-|
+|value at i|1|2|4|3|
+|Expression for LIS(i)|Max(1, 1 + LIS(1), 1+ LIS(2), 1 + LIS(3))|Max(1, 1+ LIS(2), 1 + LIS(3))|Max(1) <br/> **LIS(3) not included** <br/>**since arr[3] > arr[2]**| 1|
+|LIS(i)|3|2|1|1|
+
+where LIS(i) is Long increasing subsequence for array starting at index i.
+
+```java
+public int lengthOfLIS(int[] nums) {
+    int answer = 1;
+    int[] lengthOfSubsequence = new int[nums.length];
+    lengthOfSubsequence[nums.length - 1] = 1;
+    for (int i = nums.length -2; i >=0; i--) {
+        lengthOfSubsequence[i] = 1;
+        for (int k = i + 1; k < nums.length; k++) {
+            if (nums[i] < nums[k]) {
+                lengthOfSubsequence[i] = Math.max(lengthOfSubsequence[i], 1 + lengthOfSubsequence[k]);
+            }
+        }
+        answer = Math.max(lengthOfSubsequence[i], answer);
+    }
+
+    return answer;
+}
+```
