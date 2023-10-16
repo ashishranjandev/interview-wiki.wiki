@@ -508,7 +508,7 @@ public int lengthOfLIS(int[] nums) {
 }
 ```
 
-[Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
+## [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
 
 Given an integer array nums, return true if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or false otherwise.
 
@@ -520,10 +520,13 @@ Given an integer array nums, return true if you can partition the array into two
 > Output: false<br/>
 > Explanation: The array cannot be partitioned into equal sum subsets.<br/>
 
+For every element we have a choice to include them in decision tree or not.
 ```mermaid
 ```
 
-
+We can a set of all possible sums of the array.<br/>
+As we traverse we continue to add the new element to get all possible sums and all the new sums to the set.<br/>
+At the end we just check if sum/2 is present in the set or not.
 
 ```java
 public boolean canPartition(int[] nums) {
