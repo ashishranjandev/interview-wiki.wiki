@@ -507,3 +507,45 @@ public int lengthOfLIS(int[] nums) {
     return answer;
 }
 ```
+
+[Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
+
+Given an integer array nums, return true if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or false otherwise.
+
+> Input: nums = [1,5,11,5]<br/>
+> Output: true<br/>
+> Explanation: The array can be partitioned as [1, 5, 5] and [11].<br/>
+
+> Input: nums = [1,2,3,5]<br/>
+> Output: false<br/>
+> Explanation: The array cannot be partitioned into equal sum subsets.<br/>
+
+```mermaid
+```
+
+
+
+```java
+public boolean canPartition(int[] nums) {
+    int sum = 0;
+    for (int num : nums) {
+        sum += num;
+    }
+    if (sum % 2 != 0) {
+        return false;
+    }
+
+    Set<Integer> possibleSums = new HashSet<>();
+    possibleSums.add(0);
+
+    for (int i = nums.length - 1; i >= 0; i--) {
+        Set<Integer> setForItem = new HashSet<>();
+        for (Integer possibleSum : possibleSums) {
+            setForItem.add(possibleSum + nums[i]);
+        }
+        possibleSums.addAll(setForItem);
+    }
+
+    return possibleSums.contains(sum / 2);
+}
+```
