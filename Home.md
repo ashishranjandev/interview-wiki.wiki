@@ -6,7 +6,7 @@ Topics
 * Design Patterns
 * [System Design Concepts](https://github.com/ashishranjandev/interview-wiki/wiki/System-Design-Concepts)
 * [System Design Examples](https://github.com/ashishranjandev/interview-wiki/wiki/System-Design-Examples)
-* Databases
+* [Databases](https://github.com/ashishranjandev/interview-wiki/wiki/Databases)
 
 Check-list
 
