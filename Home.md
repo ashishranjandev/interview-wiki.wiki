@@ -11,3 +11,7 @@ Topics
 Check-list
 
 * [Check List](https://github.com/ashishranjandev/interview-wiki/wiki/Interview-Check-List)
+
+Quick-Steps
+
+* [Quick Prep](https://github.com/ashishranjandev/interview-wiki/wiki/Quick-Prep)
