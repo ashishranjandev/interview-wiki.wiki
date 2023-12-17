@@ -249,6 +249,181 @@ Every machine can support 4096 new Ids per millisecond.<br/>
 
 
 ## Url Shortener 
+
+#### Points to Clarify
+
+* Example? For any long url the service creates an alias with shorter length: https://tinyurl.com/ y7keocwj. If you click the alias, it redirects you to the original URL.
+* Traffic Volume? 100 million URLs generated per day.
+* How long is the shortened url? As short as possible
+* characters allowed in shortened url ? alphanumeric
+
+#### Features
+
+Id generator where id is 
+
+* URL Shortening : Actual -> Short 
+* URL Redirecting : Short -> Actual
+
+#### NFR
+
+* Availability
+* Scalability
+* Fault Tolerance
+
+##### Back of Envelope Estimation
+
+* Write operation: 100 million URLs are generated per day. • Write operation per second: 100 million / 24 /3600 = 1160
+* Read operation: Assuming ratio of read operation to write operation is 10:1, read operation per second: 1160 * 10 = 11,600
+* Assuming the URL shortener service will run for 10 years, this means we must support 100 million * 365 * 10 = 365 billion records.
+* Assume average URL length is 100.
+* Storage requirement over 10 years: 365 billion * 100 bytes * 10 years = 365 TB
+
+#### APIs 
+
+
+POST api/v1/data/shorten
+• request parameter: {longUrl: longURLString} • return shortURL
+
+GET api/v1/shortUrl
+• Return longURL for HTTP redirection
+
+```mermaid
+sequenceDiagram
+    Users Browser->>TinyURL: http://tinyurl/snUnsoeW
+    TinyURL-->>Users Browser: 301, location:www.systemdesign.com/examples
+    Users Browser-)Target Website: www.systemdesign.com/examples
+```
+
+Redirects 301 vs 302
+
+|301|302|
+|-|-|
+|requested URL is “permanently” moved to the long URL|URL is “temporarily” moved to the long URL|
+|browser caches the response, and subsequent requests for the same URL will not be sent to the URL shortening service|subsequent requests for the same URL will be sent to the URL shortening service first|
+|when priority is to reduce the server load|when analytics is important|
+
+
+##### Possible Solutions
+
+The most intuitive way to implement URL redirecting is to use hash tables. Assuming the hash table stores <shortURL, longURL> pairs, URL redirecting can be implemented by the following:
+* Get longURL: longURL = hashTable.get(shortURL)
+* Once you get the longURL, perform the URL redirect.
+
+We need a hash function.
+* Each longURL must be hashed to one hashValue.
+* Each hashValue can be mapped back to the longURL.
+
+#### Deep Dive
+
+high-level design, everything is stored in a hash table. This is a good starting point; 
+however, this approach is not feasible for real-world systems as memory resources are limited and expensive. 
+A better option is to store <shortURL, longURL> mapping in a relational database
+
+```mermaid
+erDiagram
+  url_table {
+    primary_key AutoIncrement
+    short_URL VARCHAR
+    long_URL VARCHAR
+  }
+```
+
+
+Hash function is used to hash a long URL to a short URL, also known as hashValue. <br/>
+The hashValue consists of characters from [0-9, a-z, A-Z], containing 10 + 26 + 26 = 62 possible characters. <br/>
+To figure out the length of hashValue, find the smallest n such that 62^n ≥ 365 billion. <br/>
+The system must support up to 365 billion URLs based on the back of the envelope estimation. <br/>
+
+When n = 7, 62 ^ n = ~3.5 trillion, 3.5 trillion is more than enough to hold 365 billion URLs, so the length of hashValue is 7.<br/>
+
+##### Hash + Collision Resolution
+
+To shorten a long URL, we should implement a hash function that hashes a long URL to a 7- character string. 
+A straightforward solution is to use well-known hash functions like CRC32, MD5, or SHA-1.
+
+The first approach is to collect the first 7 characters of a hash value; however, this method can lead to hash collisions. 
+To resolve hash collisions, we can recursively append a new predefined string until no more collision is discovered.
+
+graph TD
+  start((Start))
+  A[Generate Short URL] -->|Check in DB| B{Short URL Exists?}
+  B -- No --> C[Use Short URL]
+  B -- Yes --> D[Append Predefined String]
+  D --> A
+  C -->|Use Short URL| last((End))
+  start --> A
+
+
+This method can eliminate collision; however, it is expensive to query the database to check if a shortURL exists for every request. 
+A technique called bloom filters can improve performance.
+
+##### Base 62 Conversion
+
+Base conversion is another approach commonly used for URL shorteners. 
+Base conversion helps to convert the same number between its different number representation systems. 
+Base 62 conversion is used as there are 62 possible characters for hashValue. Let us use an exampletoexplainhowtheconversionworks:convert1115710 tobase62representation
+
+|Hash + Collision| Base 62 Conversion|
+|-|-|
+|Fixed Short URL Length | URL Length is not fixed. Goes up with Id|
+|Does not need unique id generator | option depends on unique Id generator|
+|Must implement collision avoidance strategies | oInherently avoids collisions with unique identifiers|
+|Impossible to predict next tinyurl| ossible to predict next tinyurl. Could be security concern|
+
+
+| Criteria                 | Programming/Scripting      | Base Conversion            |
+|--------------------------|--------------------------------------|----------------------------------------|
+| **Method**               | Involves script/program with hash function | Converts unique identifier to base62/base64 |
+| **Pros**                 | - Fixed-length representation         | - Potentially more human-readable      |
+|                          | - Consistent generation for a given URL | - No risk of collisions with unique identifiers |
+|                          | - No need for a separate mapping database | - Offers more control over short URL format |
+| **Cons**                 | - Possible hash collisions            | - Length may vary depending on identifier |
+|                          | - Hashes are not human-readable       | - Longer unique identifiers may result in longer short URLs |
+|                          | - Limited control over short URL format | - Requires a separate mapping mechanism  |
+| **Collision Handling**   | Must implement collision avoidance strategies | Inherently avoids collisions with unique identifiers |
+| **Readability**          | Less human-readable due to hash functions | More human-readable, especially with base62/base64 |
+| **Control**              | Less control over short URL format    | More control over short URL format      |
+
+
+```mermaid
+graph TD
+  A[Input: longURL] -->|Check in DB| B{LongURL in DB?}
+  B -- Yes --> C[Fetch shortURL from DB]
+  B -- No --> D[Generate Unique ID]
+  D --> E[Convert ID to shortURL Base62]
+  E --> F[Create DB Row with ID, shortURL, longURL]
+  C -->|Return shortURL| G[Output: shortURL]
+  G --> H[End]
+
+```
+
+Example 
+
+* Assuming the input longURL is: https://en.wikipedia.org/wiki/Systems_design • Unique ID generator returns ID: 2009215674938.
+* Convert the ID to shortURL using the base 62 conversion. ID (2009215674938) is converted to “zn9edcu”.
+* Save ID, shortURL, and longURL to the database
+
+|id|shortURL|longURL|
+|-|-|-|
+|2009215674938|zn9edcu|https://en.wikipedia.org/wiki/Systems_design|
+
+
+#### URL redirecting deep dive
+
+1. A user clicks a short URL link: https://tinyurl.com/zn9edcu
+2. The load balancer forwards the request to web servers.
+3. If a shortURL is already in the cache, return the longURL directly.
+4. If a shortURL is not in the cache, fetch the longURL from the database. If it is not in the database, it is likely a user entered an invalid shortURL.
+5. The longURL is returned to the user.
+
+#### Additional Talking Points 
+
+* Rate Limiting 
+* Web server scaling - Since the web tier is stateless, it is easy to scale
+* Database scaling: Database replication and sharding are common techniques.
+* Analytics
+* Availability, consistency, and reliability
+
 ## Web Crawler 
 ## Notification System 
 ## News Feed System - For Twitter, Instagram or Facebook
