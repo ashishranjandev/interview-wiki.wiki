@@ -232,7 +232,7 @@ Cons:
 It uses *Divide and Conquer* to generate 64 bit number. 
 
 |Sign bit| Timestamp|Datacentre Id| Machine Id|Sequence number|
-|-|-|-|-|-|-|
+|-|-|-|-|-|
 |1 bit | 41 bits |5 bits|5 bits|12 bits|
 |It will always be 0. This is reserved for future uses. It can potentially be used to distinguish between signed and unsigned numbers.|Milliseconds since the epoch or custom epoch. We use Twitter snowflake default epoch 1288834974657, equivalent to Nov 04, 2010, 01:42:54 UTC.|5 bits, which gives us 2 ^ 5 = 32 datacenters.| 5 bits, which gives us 2 ^ 5 = 32 machines per datacenter.| 12 bits. For every ID generated on that machine/process, the sequence number is incremented by 1. The number is reset to 0 every millisecond.|
 
