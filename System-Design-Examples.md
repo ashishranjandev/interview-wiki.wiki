@@ -158,6 +158,96 @@ If permanently down - We use anti-entropy to keep replicas in sync.
 
 
 ## Unique Id Generator In Distributed Systems 
+
+#### Points to Clarify
+
+* Characteristics - Unique and Sortable
+* Increment by 1? Increment with time but not necessarily by 1
+* Do Ids contain numerical value? Yes, that is correct.
+* Id length requirements? 64 bit
+* Scale ? 10,000 IDs per second
+
+#### Features
+
+Id generator where id is 
+
+* Unique
+* Numerical 
+* 64 bit 
+* Ordered by date 
+* 10,000 Ids per second 
+
+#### Possible Options 
+
+* Multi-master replication 
+* Universally unique identifier (UUID)
+* Ticket Server 
+* Twitter Snowflake Approach
+
+##### Analyzing every approach 
+
+
+
+###### Multi-master replication 
+
+We can use auto_increment feature of db. Instead of increasing the next id by 1, we increase it by k, where k is the number of database servers in use.
+
+* Hard to scale with multiple data centres 
+* Ids do not go up with time across multiple servers 
+* It dies not scale well when new servers are added or removed 
+
+##### UUID 
+
+UUID is 128-bit number. <br/>
+Low probability of collision.
+
+Pros:
+
+* Generation is simple. 
+* No coordination between servers is needed.
+* Easy to scale.
+
+Cons:
+
+* Too long - 128 bit long.
+* Not Sortable - Do not go up with time.
+* Could be non-numeric.
+
+##### Ticket Server 
+
+Use a centralized auto_increment feature in a single db server.
+
+Pros:
+
+* Numeric Ids
+* Easy to implement.
+
+Cons:
+
+* Single point of failure.
+* Multi server to avoid SPOF can bring data synchronisation issues.
+
+##### Twitter Snowflake 
+
+It uses *Divide and Conquer* to generate 64 bit number. 
+
+|Sign bit| Timestamp|Datacentre Id| Machine Id|Sequence number|
+|-|-|-|-|-|-|
+|1 bit | 41 bits |5 bits|5 bits|12 bits|
+|It will always be 0. This is reserved for future uses. It can potentially be used to distinguish between signed and unsigned numbers.|Milliseconds since the epoch or custom epoch. We use Twitter snowflake default epoch 1288834974657, equivalent to Nov 04, 2010, 01:42:54 UTC.|5 bits, which gives us 2 ^ 5 = 32 datacenters.| 5 bits, which gives us 2 ^ 5 = 32 machines per datacenter.| 12 bits. For every ID generated on that machine/process, the sequence number is incremented by 1. The number is reset to 0 every millisecond.|
+
+Datacentre and Machine Ids are decided using startup time. Change is reviewed carefully.<br/>
+Timestamp is ahead so it is sortable.<br/>
+Max timestamp is Pow(2, 41) - 1 ~ 69 years. Then we need to select new epoch time.<br/>
+Every machine can support 4096 new Ids per millisecond.<br/>
+
+#### Additional Talking Points 
+
+* Clock synchronisation: We assumed servers have same clock. It might not be true when server is running on multiple cores. Possible Solution - Network Time Protocol.
+* High Availability - Since this is mission critical system.
+* Running time - For low concurrency and long running system, we can assign less sequence bits and more timestamp bits.
+
+
 ## Url Shortener 
 ## Web Crawler 
 ## Notification System 
