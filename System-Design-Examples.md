@@ -424,7 +424,142 @@ Example
 * Analytics
 * Availability, consistency, and reliability
 
-## Web Crawler 
+## Web Crawler
+
+A web crawler is known as a robot or spider. It is widely used by search engines to discover new or updated content on the web.
+
+#### Features
+
+1. Given a set of URLs, download all the web pages addressed by the URLs. 
+2. Extract URLs from these web pages
+3. Add new URLs to the list of URLs to be downloaded.
+
+#### Purpose 
+
+* Search engine indexing: A crawler collects web pages to create a local index for search engines. Googlebot for Google.
+* Web archiving: This is the process of collecting information from the web to preserve data for future uses.
+* Web mining: The explosive growth of the web presents an unprecedented opportunity for data mining.
+* Web monitoring. The crawlers help to monitor copyright and trademark infringements over the Internet.
+
+
+
+#### Points to Clarify
+
+* main purpose of the crawler? search indexing.
+* web pages does the web crawler collect per month? 1 billion pages.
+* What content types are included? HTML only or other content types such as PDFs and images as well? HTML 
+* Shall we consider newly added or edited web pages? Yes
+* Do we need to store HTML pages crawled from the web? Yes, 5 years.
+* handle web pages with duplicate content? Ignore.
+
+Id generator where id is 
+
+* URL Shortening : Actual -> Short 
+* URL Redirecting : Short -> Actual
+
+#### NFR
+
+* Scalability : efficient using parallelization.
+* Robustness: Fail-safe. Handle Bad HTML, unresponsive servers, crashes, malicious links, etc.
+* Politeness: Not too many requests.
+* Extensibility: extend to images without redesign.
+
+##### Back of Envelope Estimation
+
+* Assume 1 billion web pages are downloaded every month.
+* QPS: 1,000,000,000 / 30 days / 24 hours / 3600 seconds = ~400 pages per second.
+* PeakQPS=2*QPS=800
+* Assume the average web page size is 500k.
+* 1-billion-page x 500k = 500 TB storage per month. If you are unclear about digital storage units, go through “Power of 2” section in Chapter 2 again.
+* Assuming data are stored for five years, 500 TB * 12 months * 5 years = 30 PB. A 30 PB storage is needed to store five-year content.
+
+#### High Level Design 
+
+```mermaid
+graph TD
+  A[Seed URL] -->|Initial URL| B(URL Frontier)
+  B -->|Next URL| C(HTML Downloader)
+  C -->|HTML| D(DNS Resolver)
+  C -->|HTML| E(Content Parser)
+  E -->|Parsed Content| F(Content Seen?)
+  F -- Yes --> G(Content Storage)
+  G --> F(Content Seen?)
+  F -- No --> I(Link Extractor)
+  I --> J(URL Filter)
+  J -->|Filtered URLs| K(URL Seen?)
+  K --> B(URL Frontier)
+  K --> M(URL Storage)
+```
+Seed URL<br/>
+Seed URLs as a starting point for the crawl process. 
+General strategy is to divide the entire URL space into smaller ones.
+
+* The first proposed approach is based on locality as different countries may have different popular websites.
+* Another way is to choose seed URLs based on topics; for example, we can divide URL space into shopping, sports, healthcare, etc.
+
+<br/>URL Frontier<br/>
+The component that stores URLs to be downloaded is called the URL Frontier. You can refer to this as a First-in-First-out (FIFO) queue.<br/>
+
+<br/>HTML Downloader<br/>
+The HTML downloader downloads web pages from the internet. Those URLs are provided by the URL Frontier.<br/>
+
+<br/>DNS Resolver<br/>
+The HTML Downloader calls the DNS Resolver to get the corresponding IP address for the URL<br/>
+
+<br/>Content Parser<br/>
+Implementing a content parser in a crawl server will slow down the crawling process. Thus, the content parser is a separate component.<br/>
+
+<br/>Content Seen?<br/>
+“Content Seen?” data structure to eliminate data redundancy and shorten processing time.
+An efficient way to accomplish this task is to compare the hash values of the two web pages.<br/>
+
+<br/>Content Storage<br/>
+* Most of the content is stored on disk because the data set is too big to fit in memory.
+* Popular content is kept in memory to reduce latency.
+
+<br/>URL Extractor<br/>
+URL Extractor parses and extracts links from HTML pages. <br/>
+
+<br/>URL Filter<br/>
+excludes certain content types, file extensions, error links and URLs in “blacklisted” sites.<br/>
+
+<br/>URL Seen?<br/>
+Bloom filter and hash table are common techniques to implement the “URL Seen?”
+
+<br/>URL Storage<br/>
+URL Storage stores already visited URLs.<br/>
+
+#### Web crawler workflow
+```mermaid
+graph TD
+  A[Seed URL] -->|Initial URL| B(URL Frontier)
+  B -->|Next URL| C(HTML Downloader)
+  C -->|HTML| D(DNS Resolver)
+  C -->|HTML| E(Content Parser)
+  E -->|Parsed Content| F(Content Seen?)
+  F -- Yes --> G(Content Storage)
+  G --> F(Content Seen?)
+  F -- No --> I(Link Extractor)
+  I --> J(URL Filter)
+  J -->|Filtered URLs| K(URL Seen?)
+  K --> B(URL Frontier)
+  K --> M(URL Storage)
+```
+
+<br/>Step 1: Add seed URLs to the URL Frontier
+<br/>Step 2: HTML Downloader fetches a list of URLs from URL Frontier.
+<br/>Step 3: HTML Downloader gets IP addresses of URLs from DNS resolver and starts downloading.
+<br/>Step 4: Content Parser parses HTML pages and checks if pages are malformed.
+<br/>Step 5: After content is parsed and validated, it is passed to the “Content Seen?” component. 
+<br/>Step 6: “Content Seen” component checks if a HTML page is already in the storage.
+• If it is in the storage, this means the same content in a different URL has already been processed. In this case, the HTML page is discarded.
+• If it is not in the storage, the system has not processed the same content before. The content is passed to Link Extractor.
+<br/>Step 7: Link extractor extracts links from HTML pages.
+<br/>Step 8: Extracted links are passed to the URL filter.
+<br/>Step 9: After links are filtered, they are passed to the “URL Seen?” component.
+<br/>Step 10: “URL Seen” component checks if a URL is already in the storage, if yes, it is processed before, and nothing needs to be done.
+<br/>Step 11: If a URL has not been processed before, it is added to the URL Frontier.
+ 
 ## Notification System 
 ## News Feed System - For Twitter, Instagram or Facebook
 
