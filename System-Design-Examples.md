@@ -490,6 +490,7 @@ graph TD
   K --> B(URL Frontier)
   K --> M(URL Storage)
 ```
+
 Seed URL<br/>
 Seed URLs as a starting point for the crawl process. 
 General strategy is to divide the entire URL space into smaller ones.
@@ -530,6 +531,7 @@ Bloom filter and hash table are common techniques to implement the “URL Seen?�
 URL Storage stores already visited URLs.<br/>
 
 #### Web crawler workflow
+
 ```mermaid
 graph TD
   A[Seed URL] -->|Initial URL| B(URL Frontier)
@@ -559,6 +561,199 @@ graph TD
 <br/>Step 9: After links are filtered, they are passed to the “URL Seen?” component.
 <br/>Step 10: “URL Seen” component checks if a URL is already in the storage, if yes, it is processed before, and nothing needs to be done.
 <br/>Step 11: If a URL has not been processed before, it is added to the URL Frontier.
+
+#### Design Deep Dive
+
+* DFS vs BFS 
+* URL Frontier
+* HTML Downloader
+* Robustness
+* Extensibility
+* Detect and avoid problematic content
+
+##### DFS vs BFS 
+
+DFS is not a good choice. Since depth of DFS can be very huge. *BFS is used.*<br/>
+Cons - Standard BFS does not have priority in its mind.
+
+
+##### URL Frontier
+
+A URL frontier is a data structure that stores URLs to be downloaded. 
+It ensure 
+
+* Politeness
+* URL prioritization
+* Freshness
+
+##### Politeness
+
+To enusre politeness i.e. not send too many requests 
+
+```mermaid
+graph TD
+
+  subgraph QueueRouter
+    QR(Queue Router)
+  end
+
+  subgraph Queues
+    Q1(Queue 1)
+    Q2(Queue 2)
+    Q3(Queue 3)
+  end
+
+  subgraph MappingTable
+    MT(Mapping Table)
+  end
+
+  subgraph QueueSelector
+    QS(Queue Selector)
+  end
+
+  subgraph WorkerThreads
+    WT1(Worker Thread 1)
+    WT2(Worker Thread 2)
+    WT3(Worker Thread 3)
+  end
+
+  QR -->|Routes to| Q1
+  QR -->|Routes to| Q2
+  QR -->|Routes to| Q3
+
+  QR -->|Uses| MT
+
+  Q1 -->|Feeds into| QS
+  Q2 -->|Feeds into| QS
+  Q3 -->|Feeds into| QS
+
+  QS -->|Selects from| WT1
+  QS -->|Selects from| WT2
+  QS -->|Selects from| WT3
+
+```
+
+Queue router: It ensures that each queue (b1, b2, ... bn) only contains URLs from the same host.
+Mapping table: It maps each host to a queue.
+
+|||
+|-|-|
+|wikipedia.com|b1|
+|apple.com|b2|
+|nike.com|b2|
+
+* FIFO queues b1, b2, bn: Each queue can contains URLs from the same host.
+* Queue selector: Each worker thread is mapped to a FIFO queue.
+
+##### Priority 
+
+We prioritize URLs based on usefulness, which can be measured by PageRank [10], website traffic, update frequency, etc. “Prioritizer” is the component that handles URL prioritization.
+
+* Prioritiser: takes URLs as input and computes the priorties.
+* Queue f1 to fn:  Each queue has an assigned priority. Queues with high priority are selected with higher probability.
+* Queue Selector: Randomly choose a queue with a bias towards queues with higher priority.
+* Front queues: manage prioritization
+* Back queues: manage politeness
+
+##### Updated URL Frontier 
+
+```mermaid
+graph TD;
+  Source -->|Data| Prioritiser;
+  Prioritiser -->|Data for f1| Queue_f1;
+  Prioritiser -->|Data for f2| Queue_f2;
+  Prioritiser -->|Data for f3| Queue_f3;
+  Queue_f1 -->|Data| FrontQueueSelector;
+  Queue_f2 -->|Data| FrontQueueSelector;
+  Queue_f3 -->|Data| FrontQueueSelector;
+  FrontQueueSelector -->|Selected Data| BackQueueRouter;
+  BackQueueRouter -->|Routed Data| MappingTable;
+  BackQueueRouter -->|Routed Data| Queue_b1;
+  BackQueueRouter -->|Routed Data| Queue_b2;
+  BackQueueRouter -->|Routed Data| Queue_b3;
+  Queue_b1 -->|Data| BackQueueSelector;
+  Queue_b2 -->|Data| BackQueueSelector;
+  Queue_b3 -->|Data| BackQueueSelector;
+  BackQueueSelector -->|Data| WorkerThread1;
+  BackQueueSelector -->|Data| WorkerThread2;
+  BackQueueSelector -->|Data| WorkerThread3;
+
+
+```
+##### Freshness
+
+Web pages are added,deleted and edited. We can recrawl preodically but that is expensive.
+* Recrawl based on web pages update history.
+* Prioritise URLs and revrawl important pages first and more frequently.
+
+##### Storage for URL Frontier
+
+To reduce the cost of reading from the disk and writing to the disk, we maintain buffers in memory for enqueue/dequeue operations. Data in the buffer is periodically written to the disk.
+
+##### HTML Downloader
+
+Robots.txt, called Robots Exclusion Protocol, is a standard used by websites to communicate with crawlers.<br/>
+Crawler should check its corresponding robots.txt first and follow its rules.<br/>
+We cache the results of the **robots.txt** file.
+
+
+##### Performance Optimization
+
+* Distributed crawl: crawl jobs are distributed into multiple servers, and each server runs multiple threads. URL space is partitioned into smaller pieces.
+* Cache DNS Resolver: DNS cache keeps the domain name to IP address mapping and is updated periodically by cron jobs.
+* Locality: Design locality applies to most of the system components: crawl servers, cache, queue, storage, etc.
+* Short Timeout 
+
+
+##### Robustness
+
+* Consistent Hashing: Distribute loads among downloaders.
+* Save Crawl state and data: Saved in storage. Useful in case of crash.
+* Handle Exceptions Gracefully
+* Data Validation
+
+##### Extensibility
+
+```mermaid
+graph TD
+  A[Seed URL] -->|Initial URL| B(URL Frontier)
+  B -->|Next URL| C(HTML Downloader)
+  C -->|HTML| D(DNS Resolver)
+  C -->|HTML| E(Content Parser)
+  E -->|Parsed Content| F(Content Seen?)
+  F -- Yes --> G(Content Storage)
+  G --> F(Content Seen?)
+  F -- No --> I(Link Extractor)
+    F -- No --> L(PNG Downloader)
+    F -- No --> M(Web Monitor)
+  I --> J(URL Filter)
+  J -->|Filtered URLs| K(URL Seen?)
+  K --> B(URL Frontier)
+  K --> M(URL Storage)
+```
+##### Avoid Problems 
+
+###### Redundent Content 
+
+30% of websites is Redundent. Hash check would help.
+
+###### Spider Traps 
+
+Web pages designed to push crawler in infinite loop. Can be avoided using 
+* Maximal Length of URLs 
+* Unusually large number of web pages discovered 
+* Data Noise - Ads, spam.
+
+
+
+#### Additional Talking Points 
+
+* Server-side rendering:  websites use scripts like JavaScript, AJAX, etc to generate links on the fly. 
+If we download and parse web pages directly, we will not be able to retrieve dynamically generated links.
+* Filter out unwanted pages:
+* Database replication and sharding:
+* Analytics
+* Availability, consistency, and reliability
  
 ## Notification System 
 ## News Feed System - For Twitter, Instagram or Facebook
