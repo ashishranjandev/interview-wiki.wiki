@@ -56,7 +56,6 @@ erDiagram
         string Username
         string Email
         string Password
-        // Other user-related fields as needed
     }
     UserPreference {
         string UserPreferenceID
@@ -78,7 +77,6 @@ erDiagram
         string Author
         datetime PublicationDate
         string Content
-        // Other article-related fields as needed
     }
     UserInteraction {
         string UserInteractionID
