@@ -48,7 +48,7 @@ Certainly! Let's dive deeper into each component of the Google News-like system:
 By implementing these components and considerations, a news aggregation and recommendation system like Google News can provide users with personalized, relevant, and up-to-date news content across various devices and platforms.
 
 
-
+```mermaid
 erDiagram
     User ||--o{ UserPreference : has
     User {
@@ -92,3 +92,4 @@ erDiagram
         string ArticleID
         string TopicID
     }
+```
