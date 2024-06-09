@@ -750,6 +750,85 @@ Use the pattern when it’s awkward or not possible to extend an object’s beha
  Single Responsibility Principle. You can divide a monolithic class that implements many possible variants of behavior into several smaller classes.
 
 ### Facade Pattern 
+
+#### Problem 
+
+Working with a library with multiple moving pieces. Need to take care of library's dependencies. Instead SDK prepare ready to use method that user can use.<br/> Reduces complexity. <br/> Code is not dependent on SDK.
+
+##### Real-World Analogy
+
+Operator we talk to while placing an order is a facade to all services and departments of the shop. The operator provides you with a simple voice interface to the ordering system, payment gateways, and various delivery services.
+
+```mermaid
+classDiagram
+    class VideoConverterFacade {
+        +convertVideo(fileName: String, format: String): File
+    }
+    
+    class VideoFile {
+        -fileName: String
+        -format: String
+        +getFileName(): String
+        +getFormat(): String
+    }
+    
+    class CodecFactory {
+        +extract(file: VideoFile): Codec
+    }
+    
+    class Codec {
+        +type: String
+    }
+    
+    class MPEG4CompressionCodec extends Codec {
+        +type: String = "mpeg4"
+    }
+    
+    class OggCompressionCodec extends Codec {
+        +type: String = "ogg"
+    }
+    
+    class BitrateReader {
+        +read(file: VideoFile, codec: Codec): VideoFile
+        +convert(buffer: VideoFile, codec: Codec): VideoFile
+    }
+    
+    class AudioMixer {
+        +fix(video: VideoFile): VideoFile
+    }
+
+    VideoConverterFacade --> VideoFile
+    VideoConverterFacade --> CodecFactory
+    VideoConverterFacade --> BitrateReader
+    VideoConverterFacade --> AudioMixer
+
+    CodecFactory --> Codec
+    CodecFactory --> MPEG4CompressionCodec
+    CodecFactory --> OggCompressionCodec
+    BitrateReader --> VideoFile
+    AudioMixer --> VideoFile
+
+```
+
+#### Applicability
+
+* The Facade attempts to fix this problem by providing a shortcut to the most-used features of the subsystem which fit most client requirements.
+* Create facades to define entry points to each level of a subsystem. You can reduce coupling between multiple subsystems by requiring them to communicate only through facades.
+
+#### Pros and Cons
+* (+) You can isolate your code from the complexity of a subsystem.
+* (-) A facade can become a god object coupled to all classes of an app.
+
+#### Comparison
+* Facade defines a new interface for existing objects, whereas Adapter tries to make the existing interface usable. Adapter usually wraps just one object, while Facade works with an entire subsystem of objects.
+* Abstract Factory can serve as an alternative to Facade when you only want to hide the way the subsystem objects are created from the client code.
+* Flyweight shows how to make lots of little objects, whereas Facade shows how to make a single object that represents an entire subsystem.
+* Facade and Mediator have similar jobs: they try to organize collaboration between lots of tightly coupled classes.
+* Facade defines a simplified interface to a subsystem of objects, but it doesn’t introduce any new functionality. The subsystem itself is unaware of the facade. Objects within the subsystem can communicate directly.
+* Mediator centralizes communication between components of the system. The components only know about the mediator object and don’t communicate directly.
+A Facade class can often be transformed into a Singleton since a single facade object is sufficient in most cases.
+* Facade is similar to Proxy in that both buffer a complex entity and initialize it on its own. Unlike Facade, Proxy has the same interface as its service object, which makes them interchangeable.
+
 ### Flyweight Pattern 
 
 fit more objects into the available amount of RAM by sharing common parts of state between multiple objects instead of keeping all of the data in each object.
@@ -768,12 +847,217 @@ Where does the extrinsic state move to? Some class should still store it, right?
 
 A more elegant solution is to create a separate context class that would store the extrinsic state along with reference to the flyweight object. This approach would require having just a single array in the container class.
 
+
+
 ### Proxy Pattern
 
 # Behavioural
 
+
+
 ### Chain of Responsibility 
+
+#### Example Scenario
+Consider a support ticket system where a customer issue can be handled by various support levels: basic support, advanced support, and technical support.
+
+* BasicSupportHandler: Handles simple customer issues.
+* AdvancedSupportHandler: Handles more complex issues that BasicSupportHandler cannot solve.
+* TechnicalSupportHandler: Handles technical issues that require specialized knowledge.
+If a customer's issue is not resolved at the basic level, it gets escalated to the advanced level, and if it's still unresolved, it gets escalated to the technical level.
+
+
+
+```mermaid
+classDiagram
+    class Request {
+        +type: String
+        +data: String
+    }
+
+    class Handler {
+        -nextHandler: Handler
+        +setNext(handler: Handler): Handler
+        +handleRequest(request: Request): void
+    }
+
+    class ConcreteHandler1 {
+        +handleRequest(request: Request): void
+    }
+
+    class ConcreteHandler2 {
+        +handleRequest(request: Request): void
+    }
+
+    class ConcreteHandler3 {
+        +handleRequest(request: Request): void
+    }
+
+    Request --> Handler
+    Handler <|-- ConcreteHandler1
+    Handler <|-- ConcreteHandler2
+    Handler <|-- ConcreteHandler3
+
+    Handler --> Handler
+
+```
+
+#### Applications
+
+* Use the Chain of Responsibility pattern when your program is expected to process different kinds of requests in various ways, but the exact types of requests and their sequences are unknown beforehand.
+* Use the pattern when it’s essential to execute several handlers in a particular order.
+* Use the CoR pattern when the set of handlers and their order are supposed to change at runtime.
+
+#### Pros
+
+* You can control the order of request handling.
+* Single Responsibility Principle. You can decouple classes that invoke operations from classes that perform operations.
+*  Open/Closed Principle. You can introduce new handlers into the app without breaking the existing client code.
+* (-) Some requests may go unhandled.
+
+
+
+
+
 ### Command Pattern 
+
+The Command pattern is a behavioral design pattern that encapsulates a request as an object, thereby allowing you to parameterize clients with different requests, queue or log requests, and support undoable operations.
+
+1. Command Interface: Declares an interface for executing an operation.
+2. Concrete Commands: Implement the Command interface and define a binding between a receiver object and an action. Implements the execute() method by invoking the corresponding operation(s) on Receiver.
+3. Invoker: Asks the command to carry out the request.
+4. Receiver: Knows how to perform the operations associated with carrying out a request. Any class may serve as a Receiver.
+5. Client: Creates a ConcreteCommand object and sets its receiver.
+
+```mermaid
+classDiagram
+    class Command {
+        +execute(): void
+    }
+
+    class ConcreteCommand {
+        -receiver: Receiver
+        +ConcreteCommand(receiver: Receiver)
+        +execute(): void
+    }
+
+    class Invoker {
+        -command: Command
+        +setCommand(command: Command): void
+        +executeCommand(): void
+    }
+
+    class Receiver {
+        +action(): void
+    }
+
+    Command <|-- ConcreteCommand
+    ConcreteCommand --> Receiver
+    Invoker --> Command
+
+```
+
+##### Problem It Solves
+The Command pattern addresses several problems:
+
+* Decoupling the sender and receiver: The object that sends the request (Invoker) is decoupled from the object that knows how to perform the request (Receiver).
+* Parameterizing objects with operations: You can parameterize objects with operations by creating command objects that encapsulate the operations.
+* Supporting undo and redo: Commands can be stored and executed later, which is useful for implementing undo/redo functionality.
+* Supporting logging and transactional behavior: Commands can be logged, enabling transactional behavior where a series of commands can be replayed if necessary.
+
+##### When to Use It
+* Undo/Redo functionality: When you need to support undo and redo operations.
+* Queueing requests: When you need to queue operations and execute them at a later time.
+* Macro recording: When you need to record and execute a sequence of operations.
+* Decoupling senders and receivers: When you need to decouple the sender of a request from its receiver, especially if the receiver can be replaced or extended without changing the sender.
+
+
+
+```java
+// Command Interface
+interface Command {
+    void execute();
+    void undo();
+}
+
+// Concrete Command for typing text
+class TypeTextCommand implements Command {
+    private String text;
+    private TextEditor editor;
+
+    public TypeTextCommand(TextEditor editor, String text) {
+        this.editor = editor;
+        this.text = text;
+    }
+
+    @Override
+    public void execute() {
+        editor.type(text);
+    }
+
+    @Override
+    public void undo() {
+        editor.delete(text.length());
+    }
+}
+
+// Receiver
+class TextEditor {
+    private StringBuilder content = new StringBuilder();
+
+    public void type(String text) {
+        content.append(text);
+    }
+
+    public void delete(int length) {
+        content.delete(content.length() - length, content.length());
+    }
+
+    public String getContent() {
+        return content.toString();
+    }
+}
+
+// Invoker
+class TextEditorInvoker {
+    private Stack<Command> commandHistory = new Stack<>();
+
+    public void executeCommand(Command command) {
+        command.execute();
+        commandHistory.push(command);
+    }
+
+    public void undoCommand() {
+        if (!commandHistory.isEmpty()) {
+            Command command = commandHistory.pop();
+            command.undo();
+        }
+    }
+}
+
+// Client
+public class Main {
+    public static void main(String[] args) {
+        TextEditor editor = new TextEditor();
+        TextEditorInvoker invoker = new TextEditorInvoker();
+
+        Command typeHello = new TypeTextCommand(editor, "Hello");
+        Command typeWorld = new TypeTextCommand(editor, " World");
+
+        invoker.executeCommand(typeHello);
+        invoker.executeCommand(typeWorld);
+
+        System.out.println(editor.getContent()); // Output: Hello World
+
+        invoker.undoCommand();
+        System.out.println(editor.getContent()); // Output: Hello
+
+        invoker.undoCommand();
+        System.out.println(editor.getContent()); // Output: 
+    }
+}
+
+```
+
 ### Interpreter Pattern 
 ### Iterator Pattern 
 ### Mediator Pattern 
