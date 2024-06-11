@@ -1,243 +1,160 @@
-Points to consider
+I see 4 bigger categories and many sub categories in it, and marked the typical example problems with (*).
+I would recommend you to start solving these example problems, and apply the knowledge to the other problems.
 
-* Physiscal Significance of the pointers
-* How to initialise
-* How to move
-* When to stop
+1. Running from both ends of an array
 
-Template 1: Sliding Window (Shrinkable)
-The best template I've found so far:
-```java
-int i = 0, j = 0, ans = 0;
-for (; j < N; ++j) {
-    // CODE: use A[j] to update state which might make the window invalid
-    for (; invalid(); ++i) { // when invalid, keep shrinking the left edge until it's valid again
-        // CODE: update state using A[i]
-    }
-    ans = max(ans, j - i + 1); // the window [i, j] is the maximum window we've found thus far
-}
-return ans;
-```
-Essentially, we want to keep the window valid at the end of each outer for loop.
+The first type of problems are, having two pointers at left and right end of array, then moving them to the center while processing something with them.
 
-Solution for this question:
+![](https://assets.leetcode.com/users/images/83674944-3be0-4974-b7a8-e59319b896c7_1642138224.1528904.jpeg)
 
-What should we use as the state? It should be the sum of numbers in the window <br/>
-How to determine invalid? The window is invalid if (j - i + 1) * A[j] - sum > k. <br/>
+2 Sum problem
+* (*) https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
+* https://leetcode.com/problems/3sum/
+* https://leetcode.com/problems/4sum/
+* https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/
+* https://leetcode.com/problems/two-sum-iv-input-is-a-bst/
+* https://leetcode.com/problems/sum-of-square-numbers/
+* https://leetcode.com/problems/boats-to-save-people/
+* https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/
+* https://leetcode.com/problems/3sum-with-multiplicity/
 
-```java
-// OJ: https://leetcode.com/problems/frequency-of-the-most-frequent-element/
-// Author: github.com/lzl124631x
-// Time: O(NlogN)
-// Space: O(1)
-class Solution {
-public:
-    int maxFrequency(vector<int>& A, int k) {
-        sort(begin(A), end(A));
-        long i = 0, N = A.size(), ans = 1, sum = 0;
-        for (int j = 0; j < N; ++j) {
-            sum += A[j];
-            while ((j - i + 1) * A[j] - sum > k) sum -= A[i++];
-            ans = max(ans, j - i + 1);
-        }
-        return ans;
-    }
-};
-```
+Trapping Water
+* (*) https://leetcode.com/problems/trapping-rain-water/
+* https://leetcode.com/problems/container-with-most-water/
 
-FAQ:
+Next Permutation
+* (*) https://leetcode.com/problems/next-permutation/
+* https://leetcode.com/problems/next-greater-element-iii/
+* https://leetcode.com/problems/minimum-adjacent-swaps-to-reach-the-kth-smallest-number/
 
-Why is the time complexity O(NlogN)?
-The sorting takes O(NlogN). The two pointer part only takes O(N) because both the pointers i and j traverse the array ONLY ONCE.
+Reversing / Swapping
+* https://leetcode.com/problems/valid-palindrome/
+* (*) https://leetcode.com/problems/reverse-string/
+* https://leetcode.com/problems/reverse-vowels-of-a-string/
+* https://leetcode.com/problems/valid-palindrome-ii/
+* https://leetcode.com/problems/reverse-only-letters/
+* https://leetcode.com/problems/remove-element/
+* https://leetcode.com/problems/sort-colors/
+* https://leetcode.com/problems/flipping-an-image/
+* https://leetcode.com/problems/squares-of-a-sorted-array/
+* https://leetcode.com/problems/sort-array-by-parity/
+* https://leetcode.com/problems/sort-array-by-parity-ii/
+* https://leetcode.com/problems/pancake-sorting/
+* https://leetcode.com/problems/reverse-prefix-of-word/
+* https://leetcode.com/problems/reverse-string-ii/
+* https://leetcode.com/problems/reverse-words-in-a-string/
+* https://leetcode.com/problems/reverse-words-in-a-string-iii/
 
-Why is (j - i + 1) * A[j] - sum <= k valid?
-(j - i + 1) is the length of the window [i, j]. We want to increase all the numbers in the window to equal A[j], the number of operations needed is (j - i + 1) * A[j] - sum which should be <= k. For example, assume the window is [1,2,3], increasing all the numbers to 3 will take 3 * 3 - (1 + 2 + 3) operations.
+Others
+* https://leetcode.com/problems/bag-of-tokens/
+* https://leetcode.com/problems/di-string-match/
+* https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/
+* https://leetcode.com/problems/sentence-similarity-iii/
+* https://leetcode.com/problems/find-k-closest-elements/
+* https://leetcode.com/problems/shortest-distance-to-a-character/
 
+2.Slow & Fast Pointers
 
-Template 2: Sliding Window (Non-shrinkable)
-```java
-int i = 0, j = 0;
-for (; j < N; ++j) {
-    // CODE: use A[j] to update state which might make the window invalid
-    if (invalid()) { // Increment the left edge ONLY when the window is invalid. In this way, the window GROWs when it's valid, and SHIFTs when it's invalid
-        // CODE: update state using A[i]
-        ++i;
-    }
-    // after `++j` in the for loop, this window `[i, j)` of length `j - i` MIGHT be valid.
-}
-return j - i; // There must be a maximum window of size `j - i`
-```
+Next type is using two pointers with different speed of movement. Typically they starts from the left end, then the first pointer advances fast and give some feedback to the slow pointer and do some calculation.
 
-Essentially, we GROW the window when it's valid, and SHIFT the window when it's invalid.
+![](https://assets.leetcode.com/users/images/f6ecb6b1-679e-48f9-91b5-de4602436865_1642138215.8872066.jpeg)
 
-Note that there is only a SINGLE for loop now!
+Linked List Operations
+* (*) https://leetcode.com/problems/linked-list-cycle/
+* https://leetcode.com/problems/linked-list-cycle-ii/
+* https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+* https://leetcode.com/problems/rotate-list/
+* https://leetcode.com/problems/reorder-list/
+* https://leetcode.com/problems/palindrome-linked-list/
 
-```java
-// OJ: https://leetcode.com/problems/frequency-of-the-most-frequent-element/
-// Author: github.com/lzl124631x
-// Time: O(NlogN)
-// Space: O(1)
-class Solution {
-public:
-    int maxFrequency(vector<int>& A, int k) {
-        sort(begin(A), end(A));
-        long i = 0, j = 0, N = A.size(), sum = 0;
-        for (; j < N; ++j) {
-            sum += A[j];
-            if ((j - i + 1) * A[j] - sum > k) sum -= A[i++];
-        }
-        return j - i;
-    }
-};
-```
+Cyclic Detection
+* (*) https://leetcode.com/problems/find-the-duplicate-number/
+* https://leetcode.com/problems/circular-array-loop/
 
-Apply these templates to other problems
+Sliding Window/Caterpillar Method
+image
+* (*) https://leetcode.com/problems/number-of-subarrays-with-bounded-maximum/
+* https://leetcode.com/problems/find-k-th-smallest-pair-distance/
+* https://leetcode.com/problems/moving-stones-until-consecutive-ii/
+* https://leetcode.com/problems/count-pairs-of-nodes/
+* https://leetcode.com/problems/count-binary-substrings/
+* https://leetcode.com/problems/k-diff-pairs-in-an-array/
 
-[1493. Longest Subarray of 1's After Deleting One Element (Medium)](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/)
-#### Sliding Window (Shrinkable)
-What's state? cnt as the number of 0s in the window. <br/>
-What's invalid? cnt > 1 is invalid. <br/>
+Rotation
+* (*) https://leetcode.com/problems/rotating-the-box/
+* https://leetcode.com/problems/rotate-array/
 
-```java
-// OJ: https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/
-// Author: github.com/lzl124631x
-// Time: O(N)
-// Space: O(1)
-class Solution {
-public:
-    int longestSubarray(vector<int>& A) {
-        int i = 0, j = 0, N = A.size(), cnt = 0, ans = 0;
-        for (; j < N; ++j) {
-            cnt += A[j] == 0;
-            while (cnt > 1) cnt -= A[i++] == 0;
-            ans = max(ans, j - i); // note that the window is of size `j - i + 1`. We use `j - i` here because we need to delete a number.
-        }
-        return ans;
-    }
-};
-```
-## Sliding Window (Non-Shrinkable)
+String
+* (*) https://leetcode.com/problems/string-compression/
+* https://leetcode.com/problems/last-substring-in-lexicographical-order/
 
-```java
-// OJ: https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/
-// Author: github.com/lzl124631x
-// Time: O(N)
-// Space: O(1)
-class Solution {
-public:
-    int longestSubarray(vector<int>& A) {
-        int i = 0, j = 0, N = A.size(), cnt = 0;
-        for (; j < N; ++j) {
-            cnt += A[j] == 0;
-            if (cnt > 1) cnt -= A[i++] == 0;
-        }
-        return j - i - 1;
-    }
-};
-```
+Remove Duplicate
+* (*) https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+* https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/
+* https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/
+* https://leetcode.com/problems/duplicate-zeros/
 
-[3. Longest Substring Without Repeating Characters (Medium)](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+Others
+* https://leetcode.com/problems/statistics-from-a-large-sample/
+* https://leetcode.com/problems/partition-labels/
+* https://leetcode.com/problems/magical-string/
+* https://leetcode.com/problems/friends-of-appropriate-ages/
+* https://leetcode.com/problems/longest-mountain-in-array/
+* https://leetcode.com/problems/shortest-subarray-to-be-removed-to-make-array-sorted/
 
-#### Sliding Window (Shrinkable)
-state: cnt[ch] is the number of occurrence of character ch in window.<br/>
-invalid: cnt[s[j]] > 1 is invalid.<br/>
+3.Running from beginning of 2 arrays / Merging 2 arrays
 
-```java
-// OJ: https://leetcode.com/problems/longest-substring-without-repeating-characters/
-// Author: github.com/lzl124631x
-// Time: O(N)
-// Space: O(1)
-class Solution {
-public:
-    int lengthOfLongestSubstring(string s) {
-        int i = 0, j = 0, N = s.size(), ans = 0, cnt[128] = {};
-        for (; j < N; ++j) {
-            cnt[s[j]]++;
-            while (cnt[s[j]] > 1) cnt[s[i++]]--;
-            ans = max(ans, j - i + 1);
-        }
-        return ans;
-    }
-};
-```
+In this category, you will be given 2 arrays or lists, then have to process them with individual pointers.
 
-### Sliding Window (Non-shrinkable)
+![](https://assets.leetcode.com/users/images/2a44123b-9acb-4dbc-b230-d313a37039c9_1642138206.7972002.jpeg)
+![](https://assets.leetcode.com/users/images/2a44123b-9acb-4dbc-b230-d313a37039c9_1642138206.7972002.jpeg)
 
-Note that since the non-shrinkable window might include multiple duplicates, we need to add a variable to our state. <br/>
+Sorted arrays
+(*) https://leetcode.com/problems/merge-sorted-array/
+https://leetcode.com/problems/heaters/
+https://leetcode.com/problems/find-the-distance-value-between-two-arrays/
 
-state: dup is the number of different kinds of characters that has duplicate in the window. For example, if window contains aabbc, then dup = 2 because a and b has duplicates. <br/>
-invalid: dup > 0 is invalid <br/>
+Intersections/LCA like
+(*) https://leetcode.com/problems/intersection-of-two-linked-lists/
+https://leetcode.com/problems/intersection-of-two-arrays/
+https://leetcode.com/problems/intersection-of-two-arrays-ii/
 
-```java
-// OJ: https://leetcode.com/problems/longest-substring-without-repeating-characters/
-// Author: github.com/lzl124631x
-// Time: O(N)
-// Space: O(1)
-class Solution {
-public:
-    int lengthOfLongestSubstring(string s) {
-        int i = 0, j = 0, N = s.size(), cnt[128] = {}, dup = 0;
-        for (; j < N; ++j) {
-            dup += ++cnt[s[j]] == 2;
-            if (dup) dup -= --cnt[s[i++]] == 1;
-        }
-        return j - i;
-    }
-};
-```
+SubString
+(*) https://leetcode.com/problems/implement-strstr/
+https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/
+https://leetcode.com/problems/long-pressed-name/
+https://leetcode.com/problems/longest-uncommon-subsequence-ii/
+https://leetcode.com/problems/compare-version-numbers/
+https://leetcode.com/problems/camelcase-matching/
+https://leetcode.com/problems/expressive-words/
 
-[713. Subarray Product Less Than K (Medium)](https://leetcode.com/problems/subarray-product-less-than-k/)
+Median Finder
+(*) https://leetcode.com/problems/find-median-from-data-stream/
 
-#### Sliding Window (Shrinkable)
-state: prod is the product of the numbers in window <br/>
-invalid: prod >= k is invalid.<br/>
-Note that since we want to make sure the window [i, j] is valid at the end of the for loop, we need i <= j check for the inner for loop. i == j + 1 means this window is empty.<br/>
+Meet-in-the-middle / Binary Search
+(*) https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/
+https://leetcode.com/problems/closest-subsequence-sum/
+https://leetcode.com/problems/ways-to-split-array-into-three-subarrays/
+https://leetcode.com/problems/3sum-closest/
+https://leetcode.com/problems/valid-triangle-number/
 
-Each maximum window [i, j] can generate j - i + 1 valid subarrays, so we need to add j - i + 1 to the answer. <br/>
-```java
-// OJ: https://leetcode.com/problems/subarray-product-less-than-k/
-// Author: github.com/lzl124631x
-// Time: O(N)
-// Space: O(1)
-class Solution {
-public:
-    int numSubarrayProductLessThanK(vector<int>& A, int k) {
-        if (k == 0) return 0;
-        long i = 0, j = 0, N = A.size(), prod = 1, ans = 0;
-        for (; j < N; ++j) {
-            prod *= A[j];
-            while (i <= j && prod >= k) prod /= A[i++];
-            ans += j - i + 1;
-        }
-        return ans;
-    }
-};
-```
+Others
+https://leetcode.com/problems/shortest-unsorted-continuous-subarray/
+https://leetcode.com/problems/most-profit-assigning-work/
+https://leetcode.com/problems/largest-merge-of-two-strings/
+https://leetcode.com/problems/swap-adjacent-in-lr-string/
 
-**The non-shrinkable template is not applicable here since we need to the length of each maximum window ending at each position**
+## Split & Merge of an array / Divide & Conquer
 
-#### Problems Solvable using this template
+The last one is similiar to previous category but there is one thing is added. First, you need to split the given list into 2 separate lists and then do two pointers approach to merge or unify them. There aren't many tasks here.
 
-* [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/discuss/1499836/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [159. Longest Substring with At Most Two Distinct Characters (Medium)](https://leetcode.com/problems/longest-substring-with-at-most-two-distinct-characters/discuss/1499839/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [340. Longest Substring with At Most K Distinct Characters](https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/discuss/1499842/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/discuss/1499834/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [487. Max Consecutive Ones II](https://leetcode.com/problems/max-consecutive-ones-ii/discuss/1499844/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [713. Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/discuss/1501834/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/discuss/1504260/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [1208. Get Equal Substrings Within Budget (Medium)](https://leetcode.com/problems/get-equal-substrings-within-budget/discuss/1529234/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [1493. Longest Subarray of 1's After Deleting One Element](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/discuss/1504267/C%2B%2B-Sliding-Window-(%2B-Cheat-Sheet))
-* [1695. Maximum Erasure Value](https://leetcode.com/problems/maximum-erasure-value/discuss/1504271/C%2B%2B-Sliding-Window-(%2BCheat-Sheet))
-* [1838. Frequency of the Most Frequent Element](https://leetcode.com/problems/frequency-of-the-most-frequent-element/discuss/1175088/C%2B%2B-Maximum-Sliding-Window-Cheatsheet-Template!)
-* [2009. Minimum Number of Operations to Make Array Continuous](https://leetcode.com/problems/minimum-number-of-operations-to-make-array-continuous/discuss/1470857/C%2B%2B-Sliding-Window)
-* [2024. Maximize the Confusion of an Exam](https://leetcode.com/problems/maximize-the-confusion-of-an-exam/discuss/1499033/c-sliding-window-cheat-sheet)
+![](https://assets.leetcode.com/users/images/1d3c2ed7-95ca-440d-9693-f3e31360b826_1642138190.9125686.jpeg)
 
-The following problems are also solvable using the shrinkable template with the ["At Most to Equal" trick](https://leetcode.com/problems/count-vowel-substrings-of-a-string/discuss/1563765/c-on-time-sliding-window/1141941)
+Partition
+(*) https://leetcode.com/problems/partition-list/
 
-* [930. Binary Subarrays With Sum (Medium)](https://leetcode.com/problems/binary-subarrays-with-sum/discuss/1513935/C%2B%2B-Prefix-State-Map-or-Sliding-Window)
-* [992. Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/discuss/1499830/C%2B%2B-Sliding-Window)
-* [1248. Count Number of Nice Subarrays (Medium)](https://leetcode.com/problems/count-number-of-nice-subarrays/discuss/1515501/C%2B%2B-Prefix-State-Map-Two-Pointers-Sliding-Window)
-* [2062. Count Vowel Substrings of a String (Easy)](https://leetcode.com/problems/count-vowel-substrings-of-a-string/discuss/1563765/c-on-time-sliding-window/1141941)
+Sorting
+(*) https://leetcode.com/problems/sort-list/
 
 
 
