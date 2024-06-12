@@ -17,7 +17,7 @@ Identify if problems talks about finding groups or components.
 
 All the above problems can be solved by Union Find algorithm with minor tweaks.
 Below is a standard template for union find problems.
-
+```
  class Solution {
  	vector<int>parent;
  	int find(int x) {
@@ -47,12 +47,13 @@ Below is a standard template for union find problems.
  		return res;
  	}
  };
+```
 Depth First Search
 
 Start DFS from nodes at boundary:
 * https://leetcode.com/problems/surrounded-regions/
 * https://leetcode.com/problems/number-of-enclaves/
-
+```
  class Solution {
  	int rows, cols;
  	void dfs(vector<vector<int>>& A, int i, int j) {
@@ -93,9 +94,10 @@ Start DFS from nodes at boundary:
  		return ans;
  	}
  };
+```
 Time taken to reach all nodes or share information to all graph nodes:
 https://leetcode.com/problems/time-needed-to-inform-all-employees/
-
+```
  class Solution {
  	void dfs(unordered_map<int, vector<int>>&hm, int i, vector<int>& informTime, int &res, int curr) {
 
@@ -117,13 +119,14 @@ https://leetcode.com/problems/time-needed-to-inform-all-employees/
  		return res;
  	}
  };
+```
 DFS from each unvisited node/Island problems
 * https://leetcode.com/problems/number-of-closed-islands/
 * https://leetcode.com/problems/number-of-islands/
 * https://leetcode.com/problems/keys-and-rooms/
 * https://leetcode.com/problems/max-area-of-island/
 * https://leetcode.com/problems/flood-fill/
-
+```
  class Solution {
  	void dfs(vector<vector<char>>& grid, vector<vector<bool>>& visited, int i, int j, int m, int n) {
  		if (i < 0 || i >= m || j < 0 || j >= n) return;
@@ -155,9 +158,10 @@ DFS from each unvisited node/Island problems
  		return res;
  	}
  	};
+```
 Cycle Find:
 https://leetcode.com/problems/find-eventual-safe-states/
-
+```
  class Solution {
  	bool dfs(vector<vector<int>>& graph, int v, vector<int>& dp) {
 
@@ -190,6 +194,7 @@ https://leetcode.com/problems/find-eventual-safe-states/
  		return res;
  	}
 };
+```
 
 Breadth First Search
 
@@ -201,7 +206,7 @@ Shortest Path:
 
 Start BFS from nodes from which shortest path is asked for.
 Below is the sample BFS approach to find the path.
-
+```
 class Solution {
 	public:
 	vector<vector<int>> updateMatrix(vector<vector<int>>& matrix) {
@@ -239,13 +244,14 @@ class Solution {
 		return matrix;
 	}
 };
+```
 Graph coloring/Bipartition
 * https://leetcode.com/problems/possible-bipartition/
 * https://leetcode.com/problems/is-graph-bipartite/
 
 Problems asks to check if its possible to divide the graph nodes into 2 groups
 Apply BFS for same. Below is a sample graph coloring approach.
-
+```
  class Solution {
  	public:
  		bool isBipartite(vector<vector<int>>& graph) {
@@ -277,6 +283,7 @@ Apply BFS for same. Below is a sample graph coloring approach.
  			return true;
  		}
  	};
+```
 Topological Sort:
 Check if its directed acyclic graph and we have to arrange the elements in an order in which we need to select the most independent node at first. Number of in-node 0
 
@@ -284,7 +291,7 @@ Check if its directed acyclic graph and we have to arrange the elements in an or
 * https://leetcode.com/problems/course-schedule-ii/
 
 Below is sample approach. Find if cycle is present, if not apply topological sort.
-
+```
  class Solution {
  	int V;
  	list<int>*adj;
@@ -364,12 +371,12 @@ Below is sample approach. Find if cycle is present, if not apply topological sor
  		return topologicalSort(i);
  	}
 };
-
+```
 Find Shortest Path (Dijkstra's/Bellman Ford)
 * https://leetcode.com/problems/network-delay-time/
 
 Dijkstras and Bellman Ford:
-
+```
 class Solution {
 	public:
 		int networkDelayTime(vector<vector<int>>& times, int N, int K) {
@@ -437,6 +444,7 @@ class Solution {
 		}
 	}
 	
+```
 
 Complete List: Below are mostly list of problems (mostly medium level and may 1 or 2 easy) which are better to start practice with:
 
