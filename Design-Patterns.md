@@ -1060,8 +1060,358 @@ public class Main {
 
 ### Interpreter Pattern 
 ### Iterator Pattern 
+
+The main idea of the Iterator pattern is to extract the traversal behavior of a collection into a separate object called an iterator.
+
+```mermaid
+classDiagram
+    class TreeNode {
+        +value: int
+        +left: TreeNode
+        +right: TreeNode
+        +TreeNode(value: int)
+    }
+    
+    class TreeCollection {
+        +root: TreeNode
+        +TreeCollection(root: TreeNode)
+        +createDFSIterator(): Iterator
+        +createBFSIterator(): Iterator
+    }
+    
+    class Iterator {
+        <<interface>>
+        +hasNext(): bool
+        +next(): int
+    }
+
+    class DFSIterator {
+        -stack: Stack~TreeNode~
+        +DFSIterator(root: TreeNode)
+        +hasNext(): bool
+        +next(): int
+    }
+    
+    class BFSIterator {
+        -queue: Queue~TreeNode~
+        +BFSIterator(root: TreeNode)
+        +hasNext(): bool
+        +next(): int
+    }
+
+    TreeNode --> TreeCollection : contains
+    TreeCollection --> Iterator : creates
+    Iterator <|.. DFSIterator : implements
+    Iterator <|.. BFSIterator : implements
+    DFSIterator --> TreeNode : uses
+    BFSIterator --> TreeNode : uses
+
+```
+
+```
+// The collection interface must declare a factory method for
+// producing iterators. You can declare several methods if there
+// are different kinds of iteration available in your program.
+interface SocialNetwork is
+    method createFriendsIterator(profileId):ProfileIterator
+    method createCoworkersIterator(profileId):ProfileIterator
+
+
+// Each concrete collection is coupled to a set of concrete
+// iterator classes it returns. But the client isn't, since the
+// signature of these methods returns iterator interfaces.
+class Facebook implements SocialNetwork is
+    // ... The bulk of the collection's code should go here ...
+
+    // Iterator creation code.
+    method createFriendsIterator(profileId) is
+        return new FacebookIterator(this, profileId, "friends")
+    method createCoworkersIterator(profileId) is
+        return new FacebookIterator(this, profileId, "coworkers")
+
+
+// The common interface for all iterators.
+interface ProfileIterator is
+    method getNext():Profile
+    method hasMore():bool
+
+
+// The concrete iterator class.
+class FacebookIterator implements ProfileIterator is
+    // The iterator needs a reference to the collection that it
+    // traverses.
+    private field facebook: Facebook
+    private field profileId, type: string
+
+    // An iterator object traverses the collection independently
+    // from other iterators. Therefore it has to store the
+    // iteration state.
+    private field currentPosition
+    private field cache: array of Profile
+
+    constructor FacebookIterator(facebook, profileId, type) is
+        this.facebook = facebook
+        this.profileId = profileId
+        this.type = type
+
+    private method lazyInit() is
+        if (cache == null)
+            cache = facebook.socialGraphRequest(profileId, type)
+
+    // Each concrete iterator class has its own implementation
+    // of the common iterator interface.
+    method getNext() is
+        if (hasMore())
+            result = cache[currentPosition]
+            currentPosition++
+            return result
+
+    method hasMore() is
+        lazyInit()
+        return currentPosition < cache.length
+
+
+// Here is another useful trick: you can pass an iterator to a
+// client class instead of giving it access to a whole
+// collection. This way, you don't expose the collection to the
+// client.
+//
+// And there's another benefit: you can change the way the
+// client works with the collection at runtime by passing it a
+// different iterator. This is possible because the client code
+// isn't coupled to concrete iterator classes.
+class SocialSpammer is
+    method send(iterator: ProfileIterator, message: string) is
+        while (iterator.hasMore())
+            profile = iterator.getNext()
+            System.sendEmail(profile.getEmail(), message)
+
+
+// The application class configures collections and iterators
+// and then passes them to the client code.
+class Application is
+    field network: SocialNetwork
+    field spammer: SocialSpammer
+
+    method config() is
+        if working with Facebook
+            this.network = new Facebook()
+        if working with LinkedIn
+            this.network = new LinkedIn()
+        this.spammer = new SocialSpammer()
+
+    method sendSpamToFriends(profile) is
+        iterator = network.createFriendsIterator(profile.getId())
+        spammer.send(iterator, "Very important message")
+
+    method sendSpamToCoworkers(profile) is
+        iterator = network.createCoworkersIterator(profile.getId())
+        spammer.send(iterator, "Very important message")
+```
+
+When to use ?
+
+*  Use the Iterator pattern when your collection has a complex data structure under the hood, but you want to hide its complexity from clients (either for convenience or security reasons).
+* Use the pattern to reduce duplication of the traversal code across your app.
+* Use the Iterator when you want your code to be able to traverse different data structures or when types of these structures are unknown beforehand.
+
+How to implement
+
+* Declare the iterator interface. At the very least, it must have a method for fetching the next element from a collection. But for the sake of convenience you can add a couple of other methods, such as fetching the previous element, tracking the current position, and checking the end of the iteration.
+
+* Declare the collection interface and describe a method for fetching iterators. The return type should be equal to that of the iterator interface. You may declare similar methods if you plan to have several distinct groups of iterators.
+
+* Implement concrete iterator classes for the collections that you want to be traversable with iterators. An iterator object must be linked with a single collection instance. Usually, this link is established via the iterator’s constructor.
+
+* Implement the collection interface in your collection classes. The main idea is to provide the client with a shortcut for creating iterators, tailored for a particular collection class. The collection object must pass itself to the iterator’s constructor to establish a link between them.
+
+* Go over the client code to replace all of the collection traversal code with the use of iterators. The client fetches a new iterator object each time it needs to iterate over the collection elements.
+
+Pros and Cons
+
+* Single Responsibility Principle. You can clean up the client code and the collections by extracting bulky traversal algorithms into separate classes.
+* Open/Closed Principle. You can implement new types of collections and iterators and pass them to existing code without breaking anything.
+* You can iterate over the same collection in parallel because each iterator object contains its own iteration state.
+* For the same reason, you can delay an iteration and continue it when needed.
+* (-)Applying the pattern can be an overkill if your app only works with simple collections.
+* (-)Using an iterator may be less efficient than going through elements of some specialized collections directly.
+
+Relations with Other Patterns
+
+* You can use Iterators to traverse Composite trees.
+
+* You can use Factory Method along with Iterator to let collection subclasses return different types of iterators that are compatible with the collections.
+
+* You can use Memento along with Iterator to capture the current iteration state and roll it back if necessary.
+
+* You can use Visitor along with Iterator to traverse a complex data structure and execute some operation over its elements, even if they all have different classes.
+
+
 ### Mediator Pattern 
+
+Mediator is a behavioural design pattern that lets you reduce chaotic dependencies between objects. The pattern restricts direct communications between the objects and forces them to collaborate only via a mediator object.
+
+##### Problem 
+
+Selecting the “I have a dog” checkbox may reveal a hidden text field for entering the dog’s name.
+You make these elements’ classes much harder to reuse in other forms of the app. For example, you won’t be able to use that checkbox class inside another form, because it’s coupled to the dog’s text field.
+
+##### Solution
+
+The Mediator pattern suggests that you should cease all direct communication between the components which you want to make independent of each other. Instead, these components must collaborate indirectly, by calling a special mediator object that redirects the calls to appropriate components. As a result, the components depend only on a single mediator class instead of being coupled to dozens of their colleagues.
+<br/>
+In our example with the profile editing form, the dialog class itself may act as the mediator. Most likely, the dialog class is already aware of all of its sub-elements, so you won’t even need to introduce new dependencies into this class.
+<br/>
+
+This way, the Mediator pattern lets you encapsulate a complex web of relations between various objects inside a single mediator object. The fewer dependencies a class has, the easier it becomes to modify, extend or reuse that class.
+<br/>
+We can overcome the form issue by introducing a dialog.
+Real life example is flight controller at airports.
+
+```mermaid
+classDiagram
+    class Mediator {
+        +notify(sender: Colleague, event: string)
+    }
+    
+    class ConcreteMediator {
+        -colleague1: Colleague1
+        -colleague2: Colleague2
+        +notify(sender: Colleague, event: string)
+        +setColleague1(colleague1: Colleague1)
+        +setColleague2(colleague2: Colleague2)
+    }
+    
+    class Colleague {
+        +mediator: Mediator
+        +notify(event: string)
+        +receive(event: string)
+    }
+    
+    class Colleague1 {
+        +send(event: string)
+        +receive(event: string)
+    }
+    
+    class Colleague2 {
+        +send(event: string)
+        +receive(event: string)
+    }
+
+    Mediator <|-- ConcreteMediator
+    Colleague1 --|> Colleague
+    Colleague2 --|> Colleague
+    Colleague1 --> Mediator
+    Colleague2 --> Mediator
+    ConcreteMediator --> Colleague1
+    ConcreteMediator --> Colleague2
+
+```
+
+```java
+// The mediator interface declares a method used by components
+// to notify the mediator about various events. The mediator may
+// react to these events and pass the execution to other
+// components.
+interface Mediator is
+    method notify(sender: Component, event: string)
+
+
+// The concrete mediator class. The intertwined web of
+// connections between individual components has been untangled
+// and moved into the mediator.
+class AuthenticationDialog implements Mediator is
+    private field title: string
+    private field loginOrRegisterChkBx: Checkbox
+    private field loginUsername, loginPassword: Textbox
+    private field registrationUsername, registrationPassword,
+                  registrationEmail: Textbox
+    private field okBtn, cancelBtn: Button
+
+    constructor AuthenticationDialog() is
+        // Create all component objects by passing the current
+        // mediator into their constructors to establish links.
+
+    // When something happens with a component, it notifies the
+    // mediator. Upon receiving a notification, the mediator may
+    // do something on its own or pass the request to another
+    // component.
+    method notify(sender, event) is
+        if (sender == loginOrRegisterChkBx and event == "check")
+            if (loginOrRegisterChkBx.checked)
+                title = "Log in"
+                // 1. Show login form components.
+                // 2. Hide registration form components.
+            else
+                title = "Register"
+                // 1. Show registration form components.
+                // 2. Hide login form components
+
+        if (sender == okBtn && event == "click")
+            if (loginOrRegister.checked)
+                // Try to find a user using login credentials.
+                if (!found)
+                    // Show an error message above the login
+                    // field.
+            else
+                // 1. Create a user account using data from the
+                // registration fields.
+                // 2. Log that user in.
+                // ...
+
+
+// Components communicate with a mediator using the mediator
+// interface. Thanks to that, you can use the same components in
+// other contexts by linking them with different mediator
+// objects.
+class Component is
+    field dialog: Mediator
+
+    constructor Component(dialog) is
+        this.dialog = dialog
+
+    method click() is
+        dialog.notify(this, "click")
+
+    method keypress() is
+        dialog.notify(this, "keypress")
+
+// Concrete components don't talk to each other. They have only
+// one communication channel, which is sending notifications to
+// the mediator.
+class Button extends Component is
+    // ...
+
+class Textbox extends Component is
+    // ...
+
+class Checkbox extends Component is
+    method check() is
+        dialog.notify(this, "check")
+    // ...
+```
+
+#### When to use?
+* Use the Mediator pattern when it’s hard to change some of the classes because they are tightly coupled to a bunch of other classes.
+* Use the pattern when you can’t reuse a component in a different program because it’s too dependent on other components.
+* Use the Mediator when you find yourself creating tons of component subclasses just to reuse some basic behavior in various contexts.
+
+#### Pros and cons
+
+* Single Responsibility Principle. You can extract the communications between various components into a single place, making it easier to comprehend and maintain.
+*  Open/Closed Principle. You can introduce new mediators without having to change the actual components.
+*  You can reduce coupling between various components of a program.
+*  You can reuse individual components more easily.
+*  (-) Over time a mediator can evolve into a God Object.
+
+
+
+
 ### Memento Pattern 
+
+Memento is a behavioral design pattern that lets you save and restore the previous state of an object without revealing the details of its implementation.
+
+
 ### Observer Pattern 
 ### State Pattern 
 ### Strategy Pattern 
