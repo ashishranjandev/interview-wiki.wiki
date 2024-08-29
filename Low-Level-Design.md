@@ -319,3 +319,140 @@ flowchart TD
 ## Cricbuzz
 ## LinkedIn
 ## Distributed Cache
+
+
+### 1. **Class Diagram**
+The Class Diagram shows the main classes involved in a distributed cache system.
+
+```mermaid
+classDiagram
+    class CacheNode {
+        +String id
+        +Map~String, String~ cacheData
+        +int maxCapacity
+        +String getData(String key)
+        +void putData(String key, String value)
+        +void evict()
+    }
+
+    class LoadBalancer {
+        +List~CacheNode~ nodes
+        +CacheNode getNodeForKey(String key)
+    }
+
+    class DataShard {
+        +String id
+        +String keyRange
+        +CacheNode primaryNode
+        +List~CacheNode~ replicaNodes
+    }
+
+    class EvictionPolicy {
+        <<interface>>
+        +void evict(CacheNode node)
+    }
+
+    class LRUPolicy {
+        +void evict(CacheNode node)
+    }
+
+    class ConsistentHashing {
+        +CacheNode getNodeForKey(String key)
+    }
+
+    CacheNode "1" --> "1" EvictionPolicy : uses
+    LoadBalancer "1" --> "many" CacheNode : distributes to
+    DataShard "1" --> "1" CacheNode : has primary
+    DataShard "1" --> "many" CacheNode : replicates to
+    EvictionPolicy <|-- LRUPolicy
+    LoadBalancer "1" --> "1" ConsistentHashing : uses
+```
+
+### 2. **Sequence Diagram**
+The Sequence Diagram shows how a client interacts with the distributed cache system to retrieve and store data.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant LoadBalancer
+    participant CacheNode
+    participant DataShard
+
+    Client->>LoadBalancer: Request Data (key)
+    LoadBalancer->>CacheNode: Route to CacheNode
+    CacheNode->>CacheNode: Check if key exists
+    alt Key Exists
+        CacheNode-->>Client: Return Cached Data
+    else Key Missing
+        CacheNode->>DataShard: Request Data from DataShard
+        DataShard-->>CacheNode: Data Response
+        CacheNode->>CacheNode: Store Data in Cache
+        CacheNode-->>Client: Return Data
+    end
+```
+
+### 3. **Component Diagram**
+The Component Diagram shows the main components of the distributed cache system.
+
+```mermaid
+flowchart TB
+    Client -->|Request| LoadBalancer
+    LoadBalancer -->|Routes| CacheNode1
+    LoadBalancer -->|Routes| CacheNode2
+    LoadBalancer -->|Routes| CacheNodeN
+    CacheNode1 -->|Replicates| DataShard1
+    CacheNode2 -->|Replicates| DataShard2
+    CacheNodeN -->|Replicates| DataShardN
+```
+
+### 4. **Deployment Diagram**
+The Deployment Diagram shows the physical deployment of the system components across different servers.
+
+```mermaid
+graph TD
+    subgraph Server1
+        CacheNode1
+    end
+    subgraph Server2
+        CacheNode2
+    end
+    subgraph ServerN
+        CacheNodeN
+    end
+    Client --> LoadBalancer
+    LoadBalancer --> Server1
+    LoadBalancer --> Server2
+    LoadBalancer --> ServerN
+    Server1 --> DataShard1
+    Server2 --> DataShard2
+    ServerN --> DataShardN
+```
+
+### 5. **ER Diagram**
+The ER Diagram illustrates the entities involved in the distributed cache system and their relationships.
+
+```mermaid
+erDiagram
+    CACHE_NODE {
+        String id PK
+        int maxCapacity
+    }
+
+    DATA_SHARD {
+        String id PK
+        String keyRange
+        String primaryNode FK
+    }
+
+    EVICTION_POLICY {
+        String policy_id PK
+        String policy_type
+    }
+
+    CACHE_NODE ||--|{ DATA_SHARD: hosts
+    CACHE_NODE ||--|{ EVICTION_POLICY: uses
+```
+
+---
+
+These diagrams provide a comprehensive overview of the Distributed Cache system architecture. You can further customize or extend these diagrams as per your specific requirements.
