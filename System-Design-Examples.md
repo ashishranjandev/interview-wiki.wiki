@@ -968,6 +968,617 @@ Long polling makes more sense since web socket is more for constant 2 way commun
 ## Metrics Monitoring 
 ## Ad Click Event Aggregation 
 ## Hotel Reservation 
+
+When tasked with designing a Hotel Reservation Platform with multiple hotel providers, you’ll need to cover both High-Level Design (HLD) and Low-Level Design (LLD). Below is a step-by-step guide to how you might approach and answer this question in a whiteboarding session:
+
+### 1. **Understand the Requirements**
+   - **Functional Requirements:**
+     - Users should be able to search for hotels based on various criteria (location, date, price, etc.).
+     - Users can book rooms through the platform.
+     - The platform aggregates data from multiple hotel providers (e.g., Hilton, Marriott, etc.).
+     - The platform should handle cancellations, modifications, and payment processing.
+     - Users should receive confirmation and booking details via email/SMS.
+   - **Non-Functional Requirements:**
+     - Scalability: Should support millions of users and thousands of hotel providers.
+     - Availability: The platform should have high availability (99.99% uptime).
+     - Performance: Search results should be fast, with low latency.
+     - Security: Payment processing and user data must be secure.
+
+### 2. **High-Level Design (HLD)**
+   - **System Components:**
+     - **User Interface (UI):** Web and Mobile apps for users to interact with the platform.
+     - **API Gateway:** Acts as the entry point for all client requests and routes them to the appropriate services.
+     - **Hotel Aggregator Service:**
+       - Collects and normalizes data from various hotel providers.
+       - Handles API calls to different hotel providers.
+       - Manages rate limits and retries in case of provider API failures.
+     - **Search Service:**
+       - Indexes hotel data for efficient search queries.
+       - Provides filters and sorting mechanisms.
+     - **Booking Service:**
+       - Manages booking logic, availability checks, and transaction management.
+       - Interfaces with hotel providers to confirm reservations.
+     - **Payment Service:**
+       - Handles payment processing using third-party payment gateways.
+       - Supports multiple payment methods.
+     - **Notification Service:**
+       - Sends confirmation emails/SMS to users.
+     - **User Management Service:**
+       - Manages user profiles, authentication, and authorization.
+     - **Database:**
+       - Stores user data, booking history, hotel data, etc.
+     - **Cache:**
+       - Caches frequently accessed data (e.g., search results, hotel details) to improve performance.
+     - **Logging and Monitoring:**
+       - Centralized logging for debugging and monitoring (e.g., ELK stack).
+
+   - **Architectural Style:**
+     - **Microservices Architecture:** Each service (e.g., Search, Booking, Payment) operates independently and communicates via APIs.
+     - **Load Balancing:** Distribute incoming traffic across multiple instances of services.
+     - **Data Consistency:** Use eventual consistency where possible, strong consistency where needed (e.g., booking confirmations).
+
+   - **Data Flow:**
+     1. **Search Request:** User enters search criteria -> Request hits API Gateway -> Forwarded to Search Service -> Search Service queries Cache/Database -> Results returned to the user.
+     2. **Booking Request:** User selects a hotel and proceeds to book -> Request hits API Gateway -> Forwarded to Booking Service -> Booking Service interacts with Hotel Provider and Payment Service -> Confirmation sent to user.
+
+### 3. **Low-Level Design (LLD)**
+   - **ER Diagram:**
+     - **Entities:**
+       - **User:** `user_id`, `name`, `email`, `phone`, `password`, `payment_info`
+       - **Hotel:** `hotel_id`, `name`, `location`, `rating`, `amenities`
+       - **Room:** `room_id`, `hotel_id`, `room_type`, `price`, `availability`
+       - **Booking:** `booking_id`, `user_id`, `hotel_id`, `room_id`, `check_in_date`, `check_out_date`, `status`
+       - **Payment:** `payment_id`, `user_id`, `booking_id`, `amount`, `payment_status`
+     - **Relationships:**
+       - `User` has many `Bookings`.
+       - `Hotel` has many `Rooms`.
+       - `Booking` has one `Payment`.
+
+   - **Class Diagram:**
+     - **Classes:**
+       - `User`, `Hotel`, `Room`, `Booking`, `Payment`, `Notification`, `SearchService`, `BookingService`, `PaymentService`, `HotelAggregatorService`
+     - **Methods:**
+       - `User`: `login()`, `register()`, `updateProfile()`
+       - `BookingService`: `createBooking()`, `cancelBooking()`, `modifyBooking()`
+       - `SearchService`: `searchHotels()`
+       - `PaymentService`: `processPayment()`
+       - `HotelAggregatorService`: `getAvailableRooms()`
+     - **Associations:**
+       - A `User` can make multiple `Bookings`.
+       - A `Booking` involves one `Payment`.
+       - `HotelAggregatorService` is associated with multiple hotel providers.
+
+   - **Sequence Diagram:**
+     - **Booking Flow:**
+       1. User searches for hotels -> SearchService retrieves results.
+       2. User selects hotel -> BookingService checks room availability via HotelAggregatorService.
+       3. BookingService confirms booking -> PaymentService processes payment.
+       4. Confirmation sent to user -> NotificationService sends confirmation.
+
+   - **Data Flow Diagram (DFD):**
+     - **Level 0 (Context Diagram):**
+       - Show the interaction between users, hotel providers, and the system.
+     - **Level 1 (Detailed DFD):**
+       - Break down how data flows between components (e.g., how a booking request flows through the API Gateway, Booking Service, and Payment Service).
+
+### 4. **Scalability Considerations**
+   - **Database Sharding:** Split large databases across multiple servers to handle scale.
+   - **Caching:** Use Redis/Memcached to cache frequently accessed data like search results.
+   - **Load Balancing:** Use round-robin or least-connections load balancing to distribute traffic.
+   - **Asynchronous Processing:** Use message queues (e.g., Kafka) for tasks like sending notifications to avoid blocking operations.
+
+### 5. **Security Considerations**
+   - **Authentication/Authorization:** Use OAuth 2.0 for secure API access.
+   - **Data Encryption:** Encrypt sensitive data (e.g., user payment details).
+   - **API Rate Limiting:** Prevent abuse by limiting the number of API requests per user.
+
+### 6. **Conclusion**
+   - Summarize how your design meets the functional and non-functional requirements.
+   - Discuss potential challenges, such as handling surge traffic, and how your design addresses them.
+
+This detailed approach covers both the high-level architecture and the lower-level details that demonstrate your understanding of how to build a scalable and reliable Hotel Reservation Platform.
+
+Creating multiple mermaid diagrams can be done by structuring them step by step for the various components of the Hotel Reservation Platform. Here’s how you might write them:
+
+### 1. **ER Diagram**
+
+```mermaid
+erDiagram
+    USER {
+        int user_id PK
+        string name
+        string email
+        string phone
+        string password
+        string payment_info
+    }
+    HOTEL {
+        int hotel_id PK
+        string name
+        string location
+        float rating
+        string amenities
+    }
+    ROOM {
+        int room_id PK
+        int hotel_id FK
+        string room_type
+        float price
+        boolean availability
+    }
+    BOOKING {
+        int booking_id PK
+        int user_id FK
+        int hotel_id FK
+        int room_id FK
+        date check_in_date
+        date check_out_date
+        string status
+    }
+    PAYMENT {
+        int payment_id PK
+        int user_id FK
+        int booking_id FK
+        float amount
+        string payment_status
+    }
+
+    USER ||--o{ BOOKING: "makes"
+    HOTEL ||--o{ ROOM: "has"
+    ROOM ||--o{ BOOKING: "is booked in"
+    BOOKING ||--o| PAYMENT: "has payment"
+```
+
+### 2. **Class Diagram**
+
+```mermaid
+classDiagram
+    class User {
+        +int user_id
+        +string name
+        +string email
+        +string phone
+        +string password
+        +string payment_info
+        +login()
+        +register()
+        +updateProfile()
+    }
+
+    class Hotel {
+        +int hotel_id
+        +string name
+        +string location
+        +float rating
+        +string amenities
+    }
+
+    class Room {
+        +int room_id
+        +string room_type
+        +float price
+        +boolean availability
+    }
+
+    class Booking {
+        +int booking_id
+        +int user_id
+        +int hotel_id
+        +int room_id
+        +date check_in_date
+        +date check_out_date
+        +string status
+        +createBooking()
+        +cancelBooking()
+        +modifyBooking()
+    }
+
+    class Payment {
+        +int payment_id
+        +int user_id
+        +int booking_id
+        +float amount
+        +string payment_status
+        +processPayment()
+    }
+
+    class SearchService {
+        +searchHotels()
+    }
+
+    class BookingService {
+        +createBooking()
+        +cancelBooking()
+        +modifyBooking()
+    }
+
+    class PaymentService {
+        +processPayment()
+    }
+
+    class HotelAggregatorService {
+        +getAvailableRooms()
+    }
+
+    User -- Booking
+    Hotel -- Room
+    Room -- Booking
+    Booking -- Payment
+    SearchService <|-- BookingService
+    BookingService <|-- PaymentService
+    BookingService <|-- HotelAggregatorService
+```
+
+### 3. **Sequence Diagram: Booking Flow**
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant API Gateway
+    participant SearchService
+    participant BookingService
+    participant PaymentService
+    participant HotelAggregatorService
+    participant NotificationService
+
+    User ->> API Gateway: Search for hotels
+    API Gateway ->> SearchService: Forward search request
+    SearchService -->> API Gateway: Return search results
+    API Gateway -->> User: Display search results
+
+    User ->> API Gateway: Select hotel and book room
+    API Gateway ->> BookingService: Forward booking request
+    BookingService ->> HotelAggregatorService: Check room availability
+    HotelAggregatorService -->> BookingService: Room available
+    BookingService ->> PaymentService: Process payment
+    PaymentService -->> BookingService: Payment successful
+    BookingService -->> API Gateway: Booking confirmed
+    API Gateway -->> User: Display booking confirmation
+    BookingService ->> NotificationService: Send booking confirmation
+    NotificationService -->> User: Confirmation received
+```
+
+### 4. **Data Flow Diagram (Level 1)**
+
+```mermaid
+flowchart TD
+    subgraph User Interface
+        A[User] -->|Search Request| B[API Gateway]
+        B --> C[Search Service]
+        C -->|Search Results| B
+        B -->|Display Results| A
+    end
+
+    subgraph Booking Process
+        A -->|Booking Request| D[Booking Service]
+        D --> E[Hotel Aggregator Service]
+        E -->|Check Availability| D
+        D --> F[Payment Service]
+        F -->|Payment Success| D
+        D -->|Confirm Booking| B
+        B --> A
+    end
+
+    subgraph Notifications
+        D --> G[Notification Service]
+        G -->|Send Confirmation| A
+    end
+```
+
+These diagrams should help visualize the design of the Hotel Reservation Platform. If you need specific customizations or further details, feel free to ask!
+
+### Handling Overbooking
+
+When multiple hotel aggregators (such as your platform and others like Booking.com, Expedia, etc.) list the same hotel rooms, there is a possibility of **overbooking**, where the same room gets booked simultaneously on different platforms. To handle this scenario effectively and ensure a seamless user experience, several strategies and mechanisms are employed in the industry.
+
+Let's delve into how aggregators handle such situations:
+
+---
+
+## **1. Real-Time Inventory Management**
+
+### **a. Direct Integration with Hotel Systems**
+
+- **Description:**
+  - Aggregators integrate directly with the hotel's **Property Management System (PMS)** or **Central Reservation System (CRS)** through APIs.
+  - This allows for **real-time access** to inventory data, ensuring that the availability status is always current.
+
+- **Process Flow:**
+  1. **Search Query:**
+     - User searches for available rooms on the aggregator's platform.
+     - The aggregator sends a real-time API request to the hotel's PMS/CRS.
+  2. **Availability Check:**
+     - PMS/CRS responds with current availability and pricing.
+  3. **Booking Request:**
+     - When a user proceeds to book, another API call is made to confirm availability and lock the room.
+  4. **Confirmation:**
+     - Upon successful booking, the PMS/CRS updates its inventory, and confirmation is sent back to the aggregator and user.
+
+- **Advantages:**
+  - **Accuracy:** Minimizes chances of overbooking due to up-to-the-minute data.
+  - **Efficiency:** Immediate confirmation enhances user trust and experience.
+
+- **Challenges:**
+  - **Technical Integration:** Requires robust and consistent APIs from hotels.
+  - **Latency:** Network delays can still cause rare conflicts if two bookings occur simultaneously.
+
+### **b. Use of Channel Managers**
+
+- **Description:**
+  - **Channel Managers** act as intermediaries between hotels and multiple distribution channels (aggregators).
+  - They **synchronize inventory** across all platforms instantly whenever a booking is made.
+
+- **Process Flow:**
+  1. **Inventory Distribution:**
+     - Hotels load their room inventory into the Channel Manager.
+     - Channel Manager distributes this information to all connected aggregators.
+  2. **Booking Update:**
+     - When a booking occurs on any platform, the Channel Manager immediately updates availability across all channels.
+  3. **Conflict Prevention:**
+     - Rapid updates prevent other platforms from displaying outdated availability.
+
+- **Advantages:**
+  - **Centralized Control:** Hotels manage all channels from one place.
+  - **Speed:** Immediate updates reduce overbooking risks significantly.
+  - **Scalability:** Easy to add or remove distribution channels.
+
+- **Challenges:**
+  - **Reliance on Channel Manager's Performance:** Any delays or downtime can affect all connected platforms.
+  - **Costs:** Hotels may incur additional costs for using Channel Manager services.
+
+---
+
+## **2. Implementing Temporary Holds (Locking Mechanisms)**
+
+- **Description:**
+  - When a user selects a room to book, the system places a **temporary hold** on that room for a short duration (e.g., 5-15 minutes).
+  - This hold prevents others from booking the same room during the checkout process.
+
+- **Process Flow:**
+  1. **Room Selection:**
+     - User selects a room to book.
+  2. **Hold Placement:**
+     - The aggregator's system requests a hold from the hotel's PMS/CRS or Channel Manager.
+     - The room is marked as temporarily unavailable on all platforms.
+  3. **Checkout Completion:**
+     - If the user completes the booking within the hold period, the hold converts into a confirmed booking.
+  4. **Hold Expiration:**
+     - If the user abandons the booking, the hold expires, and the room becomes available again.
+
+- **Advantages:**
+  - **Reduces Race Conditions:** Ensures that once a user initiates booking, the room isn't double-booked.
+  - **Improves User Experience:** Users aren't likely to face disappointments during checkout.
+
+- **Challenges:**
+  - **Abandoned Holds:** Frequent abandoned holds can temporarily reduce available inventory unnecessarily.
+  - **Complexity:** Requires precise timing mechanisms and synchronization.
+
+---
+
+## **3. Confirmation Steps with Hotel Providers**
+
+- **Description:**
+  - Bookings are **tentative** until confirmed by the hotel or central system.
+  - The aggregator sends a booking request and waits for explicit confirmation before notifying the user.
+
+- **Process Flow:**
+  1. **Booking Request:**
+     - User submits a booking request.
+  2. **Provider Confirmation:**
+     - Aggregator forwards the request to the hotel’s system.
+     - Hotel confirms availability and accepts the booking.
+  3. **User Notification:**
+     - Upon confirmation, the aggregator notifies the user and finalizes the booking.
+  4. **Handling Rejections:**
+     - If the hotel rejects due to unavailability, the aggregator informs the user and may suggest alternatives.
+
+- **Advantages:**
+  - **Ensures Accuracy:** Only confirmed bookings are processed.
+  - **Flexibility:** Allows handling edge cases and offering alternatives smoothly.
+
+- **Challenges:**
+  - **Delay in Confirmation:** User experience may be affected if confirmation takes too long.
+  - **Complexity in User Flow:** Requires clear communication to users about tentative status.
+
+---
+
+## **4. Inventory Allocation and Deduplication**
+
+- **Description:**
+  - Hotels allocate specific room inventories to different aggregators.
+  - Each aggregator manages its allocated inventory independently.
+
+- **Process Flow:**
+  1. **Inventory Distribution:**
+     - Hotels decide the number of rooms to allocate to each platform.
+  2. **Independent Management:**
+     - Aggregators manage their inventory; overbooking within allocated units is minimized.
+  3. **Real-Time Adjustments:**
+     - Hotels adjust allocations based on demand and availability.
+
+- **Advantages:**
+  - **Isolation:** Issues in one aggregator don't affect others.
+  - **Control:** Hotels can prioritize channels based on performance.
+
+- **Challenges:**
+  - **Inefficient Utilization:** Rooms may remain unsold on one platform while in demand on another.
+  - **Manual Adjustments:** Requires active management to rebalance allocations.
+
+---
+
+## **5. Overbooking Policies and Compensation**
+
+- **Description:**
+  - Despite best efforts, overbookings can occur. Clear policies help manage and rectify such situations.
+
+- **Strategies:**
+  - **Alternate Accommodation:** Provide customers with comparable or better accommodation at no extra cost.
+  - **Compensation:** Offer discounts, vouchers, or refunds to affected customers.
+  - **Priority Handling:** Establish protocols to quickly resolve overbooking incidents.
+
+- **Process Flow:**
+  1. **Detection:**
+     - System identifies overbooking situation during confirmation.
+  2. **Resolution:**
+     - Automated or manual processes find alternatives or compensate the user.
+  3. **Communication:**
+     - Immediate and transparent communication with the customer about the issue and resolution.
+
+- **Advantages:**
+  - **Customer Satisfaction:** Proactive handling maintains trust and satisfaction.
+  - **Reputation Management:** Minimizes negative impact on brand reputation.
+
+- **Challenges:**
+  - **Cost Implications:** Alternatives and compensations can be costly.
+  - **Logistical Complexity:** Finding suitable alternatives promptly can be challenging.
+
+---
+
+## **6. Use of Consistency Models**
+
+### **a. Strong Consistency**
+
+- **Description:**
+  - Ensures that all users see the same data at all times.
+  - Necessary for critical operations like booking to prevent conflicts.
+
+- **Implementation:**
+  - **Transactional Systems:** Use ACID-compliant transactions to ensure atomicity and consistency.
+  - **Distributed Locks:** Implement locking mechanisms during booking operations.
+
+- **Advantages:**
+  - **Reliability:** Minimizes conflicts and errors in booking.
+  - **Data Integrity:** Maintains accurate and up-to-date information.
+
+- **Challenges:**
+  - **Performance Overhead:** May introduce latency due to synchronization.
+  - **Scalability:** More complex to scale across distributed systems.
+
+### **b. Eventual Consistency**
+
+- **Description:**
+  - Allows for temporary discrepancies but ensures data consistency over time.
+  - Suitable for less critical operations like updating user reviews or profiles.
+
+- **Implementation:**
+  - **Asynchronous Updates:** Changes propagate through the system over time.
+  - **Conflict Resolution:** Mechanisms to resolve data conflicts when they arise.
+
+- **Advantages:**
+  - **Performance:** Lower latency and higher throughput.
+  - **Scalability:** Easier to scale across distributed systems.
+
+- **Challenges:**
+  - **Temporary Inconsistencies:** Not suitable for critical operations like real-time booking.
+
+---
+
+## **7. Caching Strategies with Invalidation**
+
+- **Description:**
+  - Use of caches to store frequently accessed data like hotel information.
+  - Implement **cache invalidation** or **refresh mechanisms** to ensure data remains current.
+
+- **Process Flow:**
+  1. **Data Retrieval:**
+     - Fetch data from cache for quick access.
+  2. **Update Mechanism:**
+     - When a booking occurs, immediately update or invalidate relevant cache entries.
+  3. **Fallback:**
+     - On cache miss or invalid data, fetch fresh data from the source.
+
+- **Advantages:**
+  - **Performance:** Faster response times for users.
+  - **Reduced Load:** Less frequent direct access to the database or external APIs.
+
+- **Challenges:**
+  - **Stale Data Risk:** Potential for outdated information leading to overbooking.
+  - **Complexity:** Requires efficient invalidation and update strategies.
+
+---
+
+## **8. Monitoring and Alerting Systems**
+
+- **Description:**
+  - Implement real-time monitoring to detect and respond to overbooking incidents promptly.
+
+- **Components:**
+  - **Monitoring Tools:** Track booking confirmations, failures, and discrepancies.
+  - **Alerting Mechanisms:** Notify support teams immediately upon detecting issues.
+  - **Analytics:** Analyze booking patterns to predict and prevent potential conflicts.
+
+- **Advantages:**
+  - **Proactive Issue Resolution:** Quick detection leads to faster resolution.
+  - **Continuous Improvement:** Data-driven insights help refine systems and processes.
+
+- **Challenges:**
+  - **Resource Intensive:** Requires investment in tools and personnel.
+  - **Complexity:** Needs sophisticated systems to process and interpret large volumes of data.
+
+---
+
+## **Summary**
+
+To effectively handle scenarios where the same hotel room could be booked on different aggregators simultaneously, implementing a combination of the above strategies is essential:
+
+- **Real-Time Synchronization:** Through direct integrations and channel managers to maintain up-to-date inventory.
+- **Transactional Booking Processes:** Utilizing strong consistency models and temporary holds during booking transactions.
+- **Robust Error Handling:** Establishing clear protocols for handling overbooking, including customer compensation and alternative arrangements.
+- **Efficient Caching with Invalidation:** Balancing performance and data accuracy through smart caching strategies.
+- **Monitoring and Analytics:** Continuous monitoring to detect issues early and improve system reliability over time.
+
+**Designing the system** with these considerations ensures high reliability, customer satisfaction, and scalability, even as the platform integrates with numerous hotel providers and handles high volumes of bookings.
+
+---
+
+**Visual Diagram Suggestion:**
+
+While creating mermaid diagrams for each of these components would be extensive, here's an example of a **Sequence Diagram** illustrating the booking process with real-time availability check and confirmation:
+
+### **Sequence Diagram: Booking Process with Real-Time Availability Check**
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant AggregatorPlatform
+    participant ChannelManager
+    participant HotelPMS
+    participant PaymentGateway
+    participant NotificationService
+
+    User->>AggregatorPlatform: Search for hotels
+    AggregatorPlatform->>ChannelManager: Fetch available hotels
+    ChannelManager->>HotelPMS: Request current availability
+    HotelPMS-->>ChannelManager: Return available rooms
+    ChannelManager-->>AggregatorPlatform: Provide available hotels
+    AggregatorPlatform-->>User: Display search results
+
+    User->>AggregatorPlatform: Select room and proceed to book
+    AggregatorPlatform->>ChannelManager: Place hold on selected room
+    ChannelManager->>HotelPMS: Request to hold room
+    HotelPMS-->>ChannelManager: Confirm hold
+    ChannelManager-->>AggregatorPlatform: Hold confirmed
+
+    AggregatorPlatform->>PaymentGateway: Process payment
+    PaymentGateway-->>AggregatorPlatform: Payment successful
+
+    AggregatorPlatform->>ChannelManager: Confirm booking
+    ChannelManager->>HotelPMS: Finalize booking
+    HotelPMS-->>ChannelManager: Booking confirmed
+    ChannelManager-->>AggregatorPlatform: Booking confirmed
+
+    AggregatorPlatform->>NotificationService: Send booking confirmation
+    NotificationService-->>User: Booking confirmation sent
+```
+
+This sequence diagram demonstrates how the system interacts with various components to ensure that room availability is accurately maintained across multiple platforms, preventing overbooking scenarios.
+
+---
+
+**Closing Note:**
+Implementing such robust systems requires careful planning, effective integration with external services, and continuous monitoring to handle edge cases efficiently. Employing these strategies helps maintain trust and reliability, which are crucial for the success of any hotel reservation platform.
+
+
 ## Distributed Email Service 
 ## S3-like Object Storage 
 ## Real-time Gaming Leaderboard 
