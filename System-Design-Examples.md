@@ -1905,6 +1905,1107 @@ Error Handling -
 2. Message Retry and Queuing.
 
 
+## Log/Media Storage System
+
+Here’s a more detailed architecture for the **Log/Media Storage System**, broken down into logical components with expanded functionality and diagrams.
+
+---
+
+### **Detailed Architecture Overview**
+
+#### **1. Components**
+1. **Ingestion Layer**:
+   - Handles data intake from multiple sources (APIs, CSV uploads, event streams).
+   - Performs validation and deduplication.
+   - Pushes data to a message broker (e.g., Kafka).
+
+2. **Processing Layer**:
+   - Workers process data from the message broker.
+   - Performs transformations, enrichments, and deduplication checks.
+   - Stores metadata in a relational or NoSQL DB and media/log files in object storage.
+
+3. **Storage Layer**:
+   - **Metadata Storage**: Stores structured metadata in PostgreSQL or MongoDB.
+   - **File Storage**: Stores large log/media files in distributed object storage like AWS S3.
+
+4. **Indexing and Query Layer**:
+   - Indexes metadata for search functionality using Elasticsearch.
+   - Provides APIs to search, filter, and retrieve logs/media efficiently.
+
+5. **Monitoring & Observability**:
+   - Tracks system health and performance using tools like Prometheus and Grafana.
+
+---
+
+### **Expanded System Diagram**
+
+```mermaid
+graph TD
+    subgraph Ingestion Layer
+        A[API Gateway] --> B[Ingestion Services]
+        C[CSV Uploader] --> B
+        D[Event Listeners] --> B
+    end
+    B --> E[Message Broker (Kafka)]
+    E --> F[Processing Workers]
+    
+    subgraph Processing Layer
+        F --> G[Metadata DB]
+        F --> H[Object Storage]
+        F --> I[Search Index (Elasticsearch)]
+    end
+
+    subgraph Query Layer
+        J[Query API] --> I
+        J --> G
+        J --> H
+    end
+
+    subgraph Monitoring & Logging
+        K[Monitoring Services] --> B
+        K --> F
+        K --> J
+    end
+```
+
+---
+
+### **Component Details**
+
+#### **Ingestion Layer**
+- **API Gateway**: Serves as the single entry point for APIs (REST/GraphQL) and routes requests to the ingestion services.
+- **CSV Uploader**: Allows users to upload bulk data in CSV format, which is parsed and normalized before being pushed to Kafka.
+- **Event Listeners**: Consumes real-time event streams from systems like RabbitMQ or IoT devices and forwards normalized data to Kafka.
+
+#### **Message Broker**
+- **Kafka**: Decouples ingestion from processing, providing scalability and reliability. Supports partitioning for high throughput.
+
+---
+
+#### **Processing Layer**
+1. **Workers**:
+   - **Deduplication**: Generates hashes from source, timestamp, and content to identify duplicates.
+   - **Enrichment**: Adds metadata like processing time, source system, and custom tags.
+   - **Validation**: Ensures the data adheres to schema requirements.
+   - **Transformation**: Converts media files (e.g., resizing images, extracting thumbnails).
+
+2. **Database**:
+   - Relational DB (PostgreSQL) for structured metadata.
+   - Uses indexing for efficient filtering (e.g., department, source).
+
+3. **Object Storage**:
+   - Stores raw log/media files.
+   - Uses versioning for updates and redundancy for reliability.
+
+4. **Search Index**:
+   - Elasticsearch provides fast search and filter capabilities.
+   - Metadata fields like `source`, `tags`, and `timestamp` are indexed.
+
+---
+
+#### **Query Layer**
+- **Query API**:
+  - Accepts user queries for logs/media.
+  - Supports filters like `date range`, `source`, and `tags`.
+  - Uses paginated responses to optimize performance.
+
+---
+
+### **Detailed Sequence Diagram**
+#### Ingestion Flow
+```mermaid
+sequenceDiagram
+    participant Client
+    participant API Gateway
+    participant Ingestion Service
+    participant Kafka
+    participant Processing Worker
+    participant Metadata DB
+    participant Object Storage
+    participant Search Index
+    
+    Client->>API Gateway: Send data (API/CSV/Event)
+    API Gateway->>Ingestion Service: Forward data
+    Ingestion Service->>Kafka: Push data to topic
+    Kafka->>Processing Worker: Consume data
+    Processing Worker->>Metadata DB: Store metadata
+    Processing Worker->>Object Storage: Store raw file
+    Processing Worker->>Search Index: Index metadata
+    Processing Worker->>Kafka: Acknowledge message
+```
+
+---
+
+#### Query Flow
+```mermaid
+sequenceDiagram
+    participant User
+    participant Query API
+    participant Search Index
+    participant Metadata DB
+    participant Object Storage
+    
+    User->>Query API: Search for logs/media
+    Query API->>Search Index: Search metadata
+    Search Index->>Query API: Return matching metadata
+    Query API->>Object Storage: Fetch raw files (if requested)
+    Query API->>User: Return search results
+```
+
+---
+
+### **Database Schema**
+
+#### **1. Metadata DB (PostgreSQL)**:
+```sql
+CREATE TABLE logs (
+    id SERIAL PRIMARY KEY,
+    source VARCHAR(255),
+    timestamp TIMESTAMP NOT NULL,
+    log_message TEXT,
+    metadata JSONB,
+    hash VARCHAR(255) UNIQUE NOT NULL
+);
+
+CREATE TABLE media (
+    id SERIAL PRIMARY KEY,
+    source VARCHAR(255),
+    timestamp TIMESTAMP NOT NULL,
+    file_name VARCHAR(255),
+    metadata JSONB,
+    storage_url VARCHAR(255) UNIQUE NOT NULL,
+    hash VARCHAR(255) UNIQUE NOT NULL
+);
+```
+
+#### **2. Search Index (Elasticsearch)**:
+```json
+{
+  "mappings": {
+    "properties": {
+      "source": { "type": "keyword" },
+      "timestamp": { "type": "date" },
+      "tags": { "type": "keyword" },
+      "log_message": { "type": "text" },
+      "metadata": { "type": "object" }
+    }
+  }
+}
+```
+
+---
+
+### **Low-Level Algorithms**
+
+#### Deduplication
+```java
+String generateHash(String source, String logMessage, String timestamp) {
+    String input = source + logMessage + timestamp;
+    return Hashing.sha256().hashString(input, StandardCharsets.UTF_8).toString();
+}
+```
+
+#### Query Handling
+```java
+public List<Log> searchLogs(String keyword, String source, Date startDate, Date endDate) {
+    BoolQueryBuilder query = QueryBuilders.boolQuery()
+        .must(QueryBuilders.matchQuery("log_message", keyword))
+        .filter(QueryBuilders.termQuery("source", source))
+        .filter(QueryBuilders.rangeQuery("timestamp").gte(startDate).lte(endDate));
+    
+    SearchResponse response = elasticsearchClient.search(
+        new SearchRequest("logs").source(new SearchSourceBuilder().query(query))
+    );
+    return parseResponse(response);
+}
+```
+
+#### File Storage
+```java
+public String uploadFile(String fileName, InputStream fileStream) {
+    String storagePath = "s3://bucket-name/" + UUID.randomUUID().toString() + "-" + fileName;
+    s3Client.putObject(new PutObjectRequest(storagePath, fileStream));
+    return storagePath;
+}
+```
+
+---
+
+### **Scaling and Optimizations**
+- **Ingestion Scaling**:
+  - Scale horizontally by adding more ingestion services and Kafka partitions.
+- **Processing Optimization**:
+  - Use batch processing to reduce individual write operations.
+- **Search Index Tuning**:
+  - Shard Elasticsearch index based on high-cardinality fields like `source`.
+- **Storage Optimization**:
+  - Use lifecycle policies in object storage to move older files to cheaper storage tiers.
+
+## Payments
+
+To design a **payment system**, we need to address the requirements systematically while ensuring scalability, reliability, and fault tolerance. Below, I’ll break down the **architecture**, **database schema**, and key considerations for both functional and non-functional requirements. I'll also incorporate diagrams for better visualization.
+
+---
+
+### **System Architecture**
+
+#### **High-Level Design**
+1. **API Gateway**
+   - Entry point for external systems to interact with the payment system.
+   - Routes incoming requests to appropriate services (e.g., Payment Processing, Configuration Service).
+
+2. **Configuration Service**
+   - Manages hotel-level or global payment configurations.
+   - Provides configuration data to the payment processing service.
+
+3. **Payment Processing Service**
+   - Core service that handles payment initiation and interaction with payment gateways.
+   - Handles both synchronous and asynchronous communication with gateways.
+   - Implements retry mechanisms and failure handling.
+
+4. **Reconciliation Service**
+   - Ensures consistency by reconciling payments during system outages or gateway failures.
+   - Processes refunds or adjustments in cases of overcharges or partial payments.
+
+5. **Fraud Detection and Risk Engine**
+   - Detects blocked, insufficient funds, or fraudulent card usage.
+   - Integrates with third-party fraud detection services.
+
+6. **Payment Gateway Connector**
+   - Abstracts the interaction with third-party gateways.
+   - Supports multiple gateways for redundancy and load balancing.
+
+7. **Database**
+   - Stores payment transactions, configurations, and logs for auditing.
+
+8. **Notification Service**
+   - Notifies users about payment statuses, retries, or refunds.
+
+---
+
+#### **Detailed Architecture**
+```mermaid
+graph TD
+    A[API Gateway] --> B[Configuration Service]
+    A --> C[Payment Processing Service]
+    B --> C
+    C --> D[Payment Gateway Connector]
+    D --> E[Primary Gateway]
+    D --> F[Secondary Gateway]
+    C --> G[Reconciliation Service]
+    C --> H[Fraud Detection Engine]
+    G --> I[Database]
+    C --> I
+    H --> I
+    C --> J[Notification Service]
+    G --> J
+```
+
+---
+
+### **Database Schema**
+We use an RDBMS (e.g., PostgreSQL) for strong consistency and indexing.
+
+#### **Tables**
+1. **Payments Table**
+   - `id` (PK): Unique identifier for each payment.
+   - `hotel_id`: Reference to the hotel for hotel-specific configurations.
+   - `user_id`: Customer initiating the payment.
+   - `amount`: Payment amount.
+   - `currency`: Currency of the payment.
+   - `status`: Payment status (`PENDING`, `SUCCESS`, `FAILED`, `REFUNDED`).
+   - `payment_gateway_id`: Gateway used for the payment.
+   - `created_at` and `updated_at`: Timestamps for record keeping.
+
+2. **Configurations Table**
+   - `hotel_id` (PK): Unique identifier for the hotel.
+   - `gateway_priority`: Priority list of gateways.
+   - `retry_policy`: Retry policies for failures (e.g., retry count, delay).
+   - `webhook_url`: URL for async notifications.
+
+3. **Fraud Checks Table**
+   - `payment_id` (FK): Associated payment.
+   - `is_fraudulent`: Boolean flag.
+   - `reason`: Reason for flagging.
+
+4. **Reconciliation Table**
+   - `id` (PK): Unique identifier for reconciliation.
+   - `payment_id` (FK): Associated payment.
+   - `status`: `PENDING`, `COMPLETED`.
+   - `remarks`: Details of reconciliation.
+
+---
+
+### **Handling Questions**
+
+1. **Payment Configurations**
+   - Store at the **hotel level** in the **Configurations Table** for flexibility.
+   - Global fallback configurations can be applied when hotel-specific settings are unavailable.
+
+2. **Interacting with the Payment Gateway**
+   - **Async preferred:** Webhooks for status updates, reduces thread blocking.
+   - **Sync for immediate operations:** Save responses and retry immediately if required.
+
+3. **Latency with Third-Party Gateway**
+   - **Sync:** Save response and retry immediately; ensure timeout mechanisms.
+   - **Async:** Use webhooks and queue payment updates. Status updates are polled/retrieved asynchronously.
+
+4. **Gateway Downtime**
+   - **Retry logic:** Use exponential backoff and a retry queue.
+   - **Failover mechanism:** Switch to secondary gateways.
+   - **Reconciliation Service:** Periodically verify pending transactions with the gateway once it's back online.
+
+5. **High Volume of Transactions**
+   - Use sharded databases and distributed queues like **Kafka** to handle 2,000,000 transactions/day.
+   - Implement rate-limiting at the API Gateway.
+
+---
+
+### **Soft Algorithms**
+
+#### **Payment Processing (Async)**
+1. Validate payment request using configurations.
+2. Check fraud engine for risks.
+3. Enqueue request to a processing queue (e.g., RabbitMQ or Kafka).
+4. Send request to the primary gateway.
+5. On webhook response:
+   - Update the payment status in the database.
+   - Trigger notifications.
+
+#### **Retry Mechanism**
+1. Use a retry queue for failed transactions.
+2. Apply exponential backoff logic for retries.
+3. Mark the transaction as `FAILED` after retry limits are exhausted.
+
+#### **Reconciliation**
+1. Fetch all `PENDING` payments.
+2. Query the gateway or reconcile using webhook callbacks.
+3. Update the status to `SUCCESS`, `FAILED`, or `REFUNDED`.
+4. Trigger refund API if overcharges are detected.
+
+---
+
+### **Non-Functional Considerations**
+1. **Highly Available:** 
+   - Use active-active gateway configurations.
+   - Deploy services across multiple regions.
+2. **Write Heavy:** 
+   - Optimize database writes with batching and sharding.
+   - Use caching (e.g., Redis) for frequently accessed data.
+3. **Low Latency Not Required:** 
+   - Prioritize reliability over speed.
+   - Use asynchronous processing where possible.
+
+
+## Fraud Detection
+
+Here’s how we can design a system for **bookings.com-like functionality**, addressing the requirements and constraints.
+
+---
+
+### **System Architecture**
+We design the architecture to handle the following key components:
+1. **Credit Card Validation**
+   - API to check if a credit card is invalid or not.
+   - Updates the fraud credit card list and notifies users with fraudulent bookings.
+
+2. **Third-Party Gateway Integration**
+   - Handles payment validation with external services (sync/async).
+
+3. **Active Booking Updates**
+   - Ensures fraudulent credit card usage triggers reservation status updates.
+
+4. **Data Durability**
+   - All updates to fraud credit cards and booking data are persisted reliably.
+
+---
+
+#### **High-Level System Components**
+```mermaid
+graph TD
+    A[API Gateway] --> B[CC Validation Service]
+    B --> C[Fraud Detection Service]
+    B --> D[Third-Party Gateway Integration]
+    C --> E[Fraud CC Database]
+    C --> F[Active Reservations Service]
+    F --> G[Bookings Database]
+    G --> H[Notification Service]
+```
+
+---
+
+### **Detailed Architecture**
+#### **Key Components**
+1. **API Gateway**
+   - Acts as the entry point for all client requests.
+   - Routes requests to the appropriate service (e.g., CC Validation, Booking Updates).
+
+2. **Credit Card Validation Service**
+   - Validates credit cards using rules and integration with a third-party gateway.
+   - Flags invalid or fraudulent cards.
+
+3. **Fraud Detection Service**
+   - Compares incoming credit cards against the fraud database.
+   - Updates the fraud database with newly detected fraud credit cards.
+
+4. **Third-Party Gateway Integration**
+   - Handles interaction with external payment gateways for validation.
+   - Uses asynchronous communication (webhooks) to reduce latency.
+
+5. **Active Reservations Service**
+   - Updates the status of active reservations if fraudulent credit card usage is detected.
+
+6. **Databases**
+   - **Fraud CC Database:** Stores a list of all known fraudulent credit cards.
+   - **Bookings Database:** Manages active bookings and their status.
+   - **Encrypted CC Database:** Maps credit card IDs to their encrypted counterparts for secure storage.
+
+7. **Notification Service**
+   - Alerts users when reservations are updated due to fraud detection.
+
+---
+
+### **Storage and Throughput Considerations**
+| **Component**           | **Data Volume**              | **Query Rate** |
+|--------------------------|------------------------------|----------------|
+| Fraud Credit Cards (T2)  | 320 MB (5 years)            | Low (< 10 QPS) |
+| Active Bookings (T1)     | ~33 GB                      | High (Read/Write-heavy) |
+| Encrypted CC (T3)        | ~16 GB                      | Medium (Read-heavy)     |
+
+---
+
+#### **Database Schema**
+1. **Fraud_Credit_Cards**
+   - `credit_card_id` (PK): Unique identifier.
+   - `reason`: Reason for marking as fraud.
+   - `created_at`: Timestamp of fraud detection.
+
+2. **Bookings**
+   - `reservation_id` (PK): Unique reservation ID.
+   - `credit_card_id`: Associated credit card.
+   - `check_in`: Check-in date.
+   - `status`: Status of the reservation (`CONFIRMED`, `CANCELLED`, `FRAUD`).
+
+3. **Encrypted_CC**
+   - `credit_card_id` (PK): Unique identifier.
+   - `encrypted_cc`: Encrypted credit card details.
+
+---
+
+### **Fault Tolerance and Availability**
+1. **Highly Available**
+   - Deploy services across multiple regions using load balancers.
+   - Use multi-AZ databases for replication and failover.
+
+2. **Low Latency**
+   - Cache fraud CC checks using **Redis** or **Memcached** for fast reads.
+   - Leverage asynchronous payment validation with webhooks to avoid blocking threads.
+
+3. **Data Durability**
+   - Use distributed databases (e.g., PostgreSQL, DynamoDB) with strong consistency for bookings.
+   - Implement write-ahead logging (WAL) for durability.
+
+---
+
+### **Mermaid Diagrams**
+
+#### **Credit Card Validation Flow**
+```mermaid
+graph TD
+    A[API Gateway] --> B[CC Validation Service]
+    B --> C{Fraud Check?}
+    C -- Yes --> D[Fraud Detection Service]
+    D --> E[Update Fraud DB]
+    D --> F[Active Reservations Service]
+    F --> G[Bookings Database]
+    C -- No --> H[Third-Party Gateway]
+    H --> I[Response to Client]
+```
+
+---
+
+#### **Fraud Detection and Booking Update Flow**
+```mermaid
+graph TD
+    A[Fraud Detection Service] --> B[Fraud CC Database]
+    A --> C[Active Reservations Service]
+    C --> D{Is Reservation Active?}
+    D -- Yes --> E[Update Booking Status]
+    D -- No --> F[Skip Update]
+    E --> G[Bookings Database]
+    G --> H[Notification Service]
+```
+## Sync with Partners
+
+### Design for Syncing Room Availability with Partners
+
+This system will manage room availability syncing across Online Travel Agencies (OTAs), ensuring fresh data and seamless availability handling under varying conditions, while also addressing potential outages and special constraints like the celebrity problem.
+
+---
+
+### **Core Functional Requirements and Design**
+
+#### 1. **Sync Hotel Room Availability with OTAs**
+- **Solution**: Use an event-driven architecture with **message queues** for asynchronous updates to partners.
+- **Flow**:
+  - Updates to availability are triggered by changes in the source system.
+  - Changes are published to a queue (e.g., Kafka or RabbitMQ).
+  - Each OTA subscribes to relevant events for processing.
+
+---
+
+#### 2. **Show Availability for a Hotel**
+- **Solution**: Use a **read-optimized cache layer** (e.g., Redis) for fetching availability data by `hotel_id` and `date`.
+- **Flow**:
+  - On request, fetch data from the cache.
+  - If unavailable, fetch from the database and update the cache.
+
+---
+
+#### 3. **Handle OTA Downtime**
+- **Solution**: Implement a **retry mechanism** with exponential backoff.
+- **Flow**:
+  - If an OTA is down, mark it in a downtime registry.
+  - Retry syncing at increasing intervals, but don't delay other OTA updates.
+
+---
+
+#### 4. **Solve Celebrity Problem**
+- **Problem**: Handling high-profile bookings to prevent overexposure.
+- **Solution**:
+  - Use **special flagging** for high-profile customers in the system.
+  - Sync availability for flagged rooms through a **separate queue** with stricter access controls.
+
+---
+
+#### 5. **Rate Limiter**
+- **Solution**: Use a **rate-limiting service** (e.g., Redis with sliding window counters) to ensure compliance with OTA APIs.
+- **Flow**:
+  - Track request counts per partner in a rolling time window.
+  - Throttle requests exceeding thresholds.
+
+---
+
+#### 6. **Handle Unavailability**
+- **Solution**: Fallback mechanisms:
+  - Serve cached data with an appropriate staleness warning.
+  - Use historical patterns to estimate availability as a temporary measure.
+
+---
+
+### **Non-Functional Requirements**
+
+1. **Data Freshness**:
+   - Use **real-time event streams** for updates.
+   - Use short-lived cache TTL (e.g., a few minutes) to avoid stale data.
+
+2. **High Availability**:
+   - Deploy the service in **multi-AZ clusters** with failover mechanisms.
+   - Use replication in the database and message queues.
+
+3. **Low Latency**:
+   - Cache frequently accessed data (e.g., popular hotels).
+   - Optimize read paths with indexes and denormalized data structures.
+
+---
+
+### **Traffic and Storage Considerations**
+
+1. **Unique Platforms**: 1,500
+2. **Partners**: 350,000
+3. **Data**:
+   - Availability per hotel: \(10^6\) hotels × \(10 \, \text{dates}\) × 64 bytes ≈ 640 MB per batch.
+   - Cached availability: Store only hot data in Redis with eviction policies.
+
+4. **QPS**:
+   - Sync updates: Assume \(100 \, \text{QPS}\).
+   - Read requests: \(10^4 \, \text{QPS}\) with caching.
+
+---
+
+### **System Architecture**
+
+#### **Components**
+
+1. **API Gateway**:
+   - Handles incoming availability sync and query requests.
+   - Performs basic rate limiting.
+
+2. **Availability Sync Service**:
+   - Processes room availability updates.
+   - Publishes changes to the **Message Queue** for partner-specific updates.
+
+3. **Availability Query Service**:
+   - Reads from the cache or database for availability data.
+
+4. **Cache Layer**:
+   - Stores frequently accessed availability data (e.g., Redis).
+
+5. **Database**:
+   - Stores all availability data.
+   - Partitioned by hotel and date for efficient querying.
+
+6. **Message Queue**:
+   - Manages update distribution to OTAs (e.g., Kafka).
+
+7. **Rate Limiter**:
+   - Enforces OTA-specific rate limits.
+
+---
+
+### **Mermaid Diagrams**
+
+#### **High-Level Architecture**
+```mermaid
+graph TD
+    A[API Gateway] --> B[Availability Sync Service]
+    B --> C[Cache Layer (Redis)]
+    B --> D[Database (PostgreSQL)]
+    B --> E[Message Queue (Kafka)]
+    E --> F[Partner Sync Workers]
+    G[Availability Query Service] --> C
+    G --> D
+```
+
+---
+
+#### **Availability Sync Workflow**
+```mermaid
+sequenceDiagram
+    participant Source as Source System
+    participant Sync as Sync Service
+    participant MQ as Message Queue
+    participant Partner as Partner OTA
+    Source->>Sync: Trigger room availability update
+    Sync->>MQ: Publish availability change
+    MQ->>Partner: Notify with availability data
+    Partner->>MQ: ACK/Retry on failure
+```
+
+---
+
+#### **Availability Query Workflow**
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant API as Query API
+    participant Cache as Cache Layer
+    participant DB as Database
+    User->>API: Request availability (hotel_id, date)
+    API->>Cache: Lookup availability
+    Cache-->>API: Cache hit? Return result
+    API->>DB: On cache miss, query DB
+    DB-->>API: Return availability
+    API-->>User: Respond with availability
+    API->>Cache: Update cache with result
+```
+
+---
+
+### **Scaling and Fault Tolerance**
+
+1. **Caching**:
+   - Use **Redis Cluster** for horizontal scaling.
+   - Evict stale data to manage memory efficiently.
+
+2. **Database Sharding**:
+   - Partition by `hotel_id` to distribute load across nodes.
+
+3. **Retry Logic**:
+   - Exponential backoff for OTA failures.
+
+4. **Rate Limiting**:
+   - Throttle requests using Redis or NGINX rate limiters.
+
+5. **High Availability**:
+   - Deploy services and queues in multiple regions.
+   - Use circuit breakers for OTA API integrations.
+
+## Design Messaging
+
+### **Design for Messaging Systems**
+
+This design facilitates sending messages related to creation, modification, and cancellation events to partners, while maintaining configurations for communication channels, supporting internationalization, and ensuring secure and reliable delivery.
+
+---
+
+### **Core Functional Requirements and Solutions**
+
+#### 1. **Send Message for Creation, Modification, and Cancellation**
+- **Solution**: Implement an **event-driven architecture**:
+  - Events (creation, modification, cancellation) trigger messages.
+  - Use a **message queue** (e.g., Kafka or RabbitMQ) to decouple producers and consumers.
+
+---
+
+#### 2. **Save Multiple Configurations for Communication Channels**
+- **Solution**:
+  - Store configurations in the `t1` table.
+  - Use a priority field to decide the order of communication channels.
+  - Include retries for failed attempts.
+
+---
+
+#### 3. **Internationalization**
+- **Solution**:
+  - Use a `t3` table to store templates in different languages.
+  - Match the template's `language` field with the partner's preferences.
+
+---
+
+#### 4. **Ensure Only Once Sending of Messages**
+- **Solution**:
+  - Use **idempotency keys** for message deduplication.
+  - Alternatively, wait for an **acknowledgment (ACK)** from the partner before marking a job as complete.
+
+---
+
+#### 5. **Encryption of Sensitive Data**
+- **Solution**:
+  - Encrypt sensitive fields using **AES encryption** before storing or sending.
+  - Manage keys using a secure key management system (KMS).
+
+---
+
+### **Non-Functional Requirements**
+
+1. **High Availability**:
+   - Deploy the system across **multi-region clusters**.
+   - Use replication in message queues and databases.
+
+2. **Defined Latency**:
+   - Leverage **caching** for templates and configurations.
+   - Optimize the processing pipeline with distributed workers.
+
+---
+
+### **Database Design**
+
+1. **Table Definitions**:
+   - `t1`: Stores partner-specific communication configurations.
+   - `t2`: Logs messages sent to partners with retry and status tracking.
+   - `t3`: Maintains templates for messages in different languages.
+
+2. **Schemas**:
+   ```sql
+   CREATE TABLE t1 (
+       hotel_id BIGINT NOT NULL,
+       communication_channel VARCHAR(255) NOT NULL,
+       communication_address VARCHAR(255) NOT NULL,
+       priority INT NOT NULL,
+       retries INT DEFAULT 0
+   );
+
+   CREATE TABLE t2 (
+       job_id BIGINT PRIMARY KEY,
+       hotel_id BIGINT NOT NULL,
+       template_id BIGINT NOT NULL,
+       template_data JSONB,
+       communication_channel VARCHAR(255) NOT NULL,
+       status VARCHAR(50) DEFAULT 'pending'
+   );
+
+   CREATE TABLE t3 (
+       template_id BIGINT PRIMARY KEY,
+       language VARCHAR(10) NOT NULL,
+       message TEXT NOT NULL
+   );
+   ```
+
+---
+
+### **System Architecture**
+
+#### **Components**
+
+1. **Event Producer**:
+   - Generates events (creation, modification, cancellation) and sends them to the message queue.
+
+2. **Messaging Service**:
+   - Consumes events and processes messages.
+   - Fetches configurations from `t1` and templates from `t3`.
+   - Sends messages to the appropriate channel.
+
+3. **Partner Communication Handler**:
+   - Manages sending messages to partners based on `t1` configurations.
+   - Handles retries and marks jobs as complete upon ACK.
+
+4. **Database**:
+   - Stores configurations, message logs, and templates.
+
+5. **Encryption Service**:
+   - Encrypts sensitive data before transmission or storage.
+
+---
+
+### **Message Flow**
+
+```mermaid
+sequenceDiagram
+    participant Producer as Event Producer
+    participant Queue as Message Queue
+    participant Service as Messaging Service
+    participant Partner as Partner System
+    Producer->>Queue: Publish event (creation/modification/cancellation)
+    Queue->>Service: Consume event
+    Service->>Database: Fetch configurations and templates
+    Service->>Partner: Send message
+    Partner-->>Service: ACK/Retry
+    Service->>Database: Update status in `t2`
+```
+
+---
+
+### **Mermaid Diagram: System Architecture**
+
+```mermaid
+graph TD
+    A[Event Producer] -->|Events| B[Message Queue]
+    B --> C[Messaging Service]
+    C --> D[Database]
+    C --> E[Partner Communication Handler]
+    E --> F[Partner System]
+    D --> C
+```
+
+---
+
+### **Scalability and Fault Tolerance**
+
+1. **Message Queue**:
+   - Use **partitioned queues** (e.g., Kafka) for scalability.
+   - Enable **replication** for fault tolerance.
+
+2. **Database**:
+   - Use **read replicas** for scaling reads.
+   - Partition `t2` by `hotel_id` for better write performance.
+
+3. **Messaging Service**:
+   - Deploy multiple instances with a load balancer.
+   - Use **retry queues** for failed messages.
+
+4. **Encryption**:
+   - Integrate with a KMS (e.g., AWS KMS) for secure key storage.
+
+5. **Monitoring**:
+   - Use observability tools (e.g., Prometheus, Grafana) to track message delivery and retries.
+
+
+#### Design Booking.com
+
+Designing a system like Booking.com involves creating a scalable, highly available, and low-latency architecture that handles hotel room availability, user bookings, search, payments, and communication with multiple partners. Below is a comprehensive system design for Booking.com.
+
+---
+
+### **Functional Requirements**
+
+1. **Search**:
+   - Users can search for hotels by location, date, number of guests, and price range.
+
+2. **Booking**:
+   - Allow users to book available rooms.
+   - Handle overbooking and payment processing.
+
+3. **Room Availability**:
+   - Sync real-time room availability with partner hotels.
+
+4. **Payments**:
+   - Process payments securely and support multiple payment methods.
+
+5. **User Management**:
+   - Allow users to manage their profiles, preferences, and booking history.
+
+6. **Partner Integration**:
+   - Sync data (room availability, pricing) with partner systems.
+
+---
+
+### **Non-Functional Requirements**
+
+1. **Scalability**:
+   - Handle millions of daily searches, bookings, and updates.
+
+2. **High Availability**:
+   - Ensure minimal downtime for a seamless user experience.
+
+3. **Low Latency**:
+   - Fast response times for search and booking.
+
+4. **Data Consistency**:
+   - Ensure accurate room availability across systems.
+
+5. **Security**:
+   - Secure user data and payment transactions.
+
+---
+
+### **Core Components**
+
+1. **Frontend Services**:
+   - **Web App** and **Mobile App** for user interactions.
+   - **APIs** for communication with backend services.
+
+2. **Backend Services**:
+   - **Search Service**: Handles search queries and filters.
+   - **Booking Service**: Manages reservations and ensures consistency.
+   - **Payment Service**: Processes payments securely.
+   - **User Service**: Manages user profiles and preferences.
+   - **Partner Service**: Syncs data with hotel systems.
+
+3. **Database**:
+   - **User Data**: Stores user profiles, preferences, and booking history.
+   - **Booking Data**: Stores reservation details.
+   - **Hotel Data**: Stores room availability, pricing, and descriptions.
+   - **Partner Data**: Stores partner configurations and communication logs.
+
+4. **Message Queue**:
+   - For asynchronous communication between services (e.g., Kafka or RabbitMQ).
+
+5. **Caching**:
+   - Use caching for frequently accessed data like hotel details and availability.
+
+6. **Load Balancer**:
+   - Distribute traffic across multiple servers.
+
+7. **Monitoring and Logging**:
+   - Tools like Prometheus and Grafana for monitoring.
+   - ELK Stack for logging and troubleshooting.
+
+---
+
+### **System Architecture**
+
+```mermaid
+graph TD
+    User[User Devices] --> API[Frontend APIs]
+    API --> LB[Load Balancer]
+    LB --> SearchService[Search Service]
+    LB --> BookingService[Booking Service]
+    LB --> PaymentService[Payment Service]
+    LB --> UserService[User Service]
+    LB --> PartnerService[Partner Service]
+    SearchService --> Cache[Cache (Redis/Memcached)]
+    SearchService --> HotelDB[Hotel Database]
+    BookingService --> BookingDB[Booking Database]
+    PaymentService --> PaymentGateway[Payment Gateway]
+    UserService --> UserDB[User Database]
+    PartnerService --> PartnerDB[Partner Database]
+    PartnerService --> MQ[Message Queue]
+    PartnerService --> HotelDB
+```
+
+---
+
+### **Component Details**
+
+#### **1. Search Service**
+- **Input**: Location, dates, number of guests, filters.
+- **Output**: List of hotels with availability and pricing.
+- **Data Sources**:
+  - Cached hotel metadata (Redis/Memcached).
+  - Real-time availability from the hotel database or partner services.
+- **Optimization**: Use inverted indexes and precomputed ranking scores.
+
+#### **2. Booking Service**
+- **Flow**:
+  - Validate availability.
+  - Create a reservation.
+  - Deduct inventory in real-time.
+- **Consistency**:
+  - Use distributed locks to prevent overbooking.
+- **Retry Mechanism**:
+  - Handle transient errors with retries.
+
+#### **3. Payment Service**
+- **Flow**:
+  - Securely process payments via third-party gateways.
+  - Support multiple currencies and payment methods.
+- **Fault Tolerance**:
+  - Use async processing for retries in case of gateway failures.
+
+#### **4. Partner Service**
+- **Functionality**:
+  - Sync room availability and pricing with hotels.
+  - Use rate limiting to prevent overwhelming partner APIs.
+- **Celebrity Problem**:
+  - Implement data partitioning by partner for scalability.
+
+#### **5. User Service**
+- **Functionality**:
+  - Manage user accounts, preferences, and loyalty points.
+  - Handle login and authentication.
+
+---
+
+### **Database Design**
+
+1. **Hotel Database (SQL)**:
+   - `hotels`: `hotel_id`, `name`, `location`, `rating`.
+   - `rooms`: `room_id`, `hotel_id`, `type`, `price`, `availability`.
+
+2. **Booking Database (SQL)**:
+   - `bookings`: `booking_id`, `user_id`, `hotel_id`, `room_id`, `check_in`, `check_out`, `status`.
+
+3. **User Database (SQL)**:
+   - `users`: `user_id`, `name`, `email`, `password_hash`.
+
+4. **Partner Database (SQL)**:
+   - `partners`: `partner_id`, `name`, `configurations`.
+
+---
+
+### **Scaling Strategies**
+
+1. **Read-Heavy Operations**:
+   - Use **read replicas** for search and availability queries.
+   - Preload hotel metadata in cache.
+
+2. **Write Operations**:
+   - Partition the database by region or hotel ID for horizontal scaling.
+
+3. **Message Queues**:
+   - Handle async operations like payment retries or partner updates.
+
+4. **Global Traffic Management**:
+   - Deploy the system across multiple regions with CDNs.
+
+---
+
+### **Fault Tolerance**
+
+1. **Retries**:
+   - For transient errors in partner APIs or payment gateways.
+
+2. **Fallbacks**:
+   - Use cached availability data if real-time updates fail.
+
+3. **Circuit Breakers**:
+   - Prevent cascading failures by disabling problematic services temporarily.
+
+---
+
+### **Mermaid Diagram: Booking Flow**
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant API as Frontend API
+    participant Search as Search Service
+    participant Booking as Booking Service
+    participant Payment as Payment Service
+    participant Partner as Partner Service
+    User->>API: Search Hotels
+    API->>Search: Query Availability
+    Search->>Partner: Fetch Availability (Real-Time)
+    Search-->>API: Return Results
+    User->>API: Make a Booking
+    API->>Booking: Create Reservation
+    Booking->>Partner: Confirm Availability
+    Booking-->>API: Booking Successful
+    API->>Payment: Process Payment
+    Payment->>Partner: Payment Confirmation
+```
+
 
 
 
