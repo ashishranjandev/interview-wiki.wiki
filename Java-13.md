@@ -113,10 +113,10 @@ Result: Lower cloud costs and better resource sharing.
 
 ```mermaid
 xychart-beta
-    title "Heap Memory Usage vs. Time (App goes Idle)"
-    x-axis ["Start", "Peak Load", "Idle (1 min)", "Idle (10 mins)"]
-    y-axis "Memory (GB)" 0 --> 10
-    line [2, 9, 9, 9] "Pre-Java 13 (Hoarding)"
-    line [2, 9, 9, 3] "Java 13 (Uncommitting)"
+  title "Heap Memory Usage vs. Time (App goes Idle)"
+  x-axis ["Start", "Peak Load", "Idle (1 min)", "Idle (10 mins)"]
+  y-axis "Memory (GB)" 0 --> 10
+  line "Pre13Hoarding" [2, 9, 9, 9]
+  line "Java13Uncommitting" [2, 9, 9, 3]
 ```
 
